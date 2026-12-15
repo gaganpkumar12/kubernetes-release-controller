@@ -1,0 +1,733 @@
+[
+  {
+    "eventId": 1,
+    "occurredAt": "2026-12-12T20:17:34.533508+05:30",
+    "eventType": "REQUESTED",
+    "details": {
+      "cellId": "cell-01",
+      "gitopsSha": "84b8616cb1e1832e409220f5fa745b1ae03439a2",
+      "releaseId": "f3542cb0-f118-46ae-bf9e-97b3415fc2a1",
+      "schemaMax": 2,
+      "schemaMin": 1,
+      "application": "orders",
+      "environment": "kind",
+      "correlationId": "f3542cb0-f118-46ae-bf9e-97b3415fc2a1",
+      "policyVersion": "standard-v1",
+      "previousDigest": "sha256:d60b347fe17f62beb5b777ac41ca497d4428b06eb50f76450b83da1bb79b8594",
+      "rollbackDigest": "sha256:d60b347fe17f62beb5b777ac41ca497d4428b06eb50f76450b83da1bb79b8594",
+      "candidateDigest": "sha256:45f1d845373e6187a33d9f244b9fd09121e973fc39b1e1bece8544a6ec3f8a4c",
+      "previousGitopsSha": "16d5da33868e04d8b2bc292974854e54892cf620"
+    }
+  },
+  {
+    "eventId": 2,
+    "occurredAt": "2026-12-12T20:20:23.60666+05:30",
+    "eventType": "SYNCED",
+    "details": {
+      "gitopsSha": "84b8616cb1e1832e409220f5fa745b1ae03439a2"
+    }
+  },
+  {
+    "eventId": 3,
+    "occurredAt": "2026-12-12T20:20:23.60666+05:30",
+    "eventType": "STAGE_STARTED",
+    "details": {
+      "ready": true,
+      "weight": 5,
+      "binding": {
+        "runUid": "61bf93de-8820-44d7-a1fd-a683b8a2a5d4",
+        "runName": "orders-6b7c7f55f6-2-2",
+        "namespace": "release-system",
+        "generation": 3,
+        "rolloutUid": "1acf2212-fc13-45e5-af00-c7e5d54fb03d",
+        "stableHash": "85ff449fc",
+        "stableDigest": "sha256:d60b347fe17f62beb5b777ac41ca497d4428b06eb50f76450b83da1bb79b8594",
+        "candidateHash": "6b7c7f55f6",
+        "canaryOrdersUrl": "http://orders-canary.release-system.svc.cluster.local:8080",
+        "candidateDigest": "sha256:45f1d845373e6187a33d9f244b9fd09121e973fc39b1e1bece8544a6ec3f8a4c",
+        "stableOrdersUrl": "http://orders-stable.release-system.svc.cluster.local:8080",
+        "counterpartDigest": "sha256:21ece553d93b8cc79d791ad775c504cc0f704a9bfc5cb472beb7ee9189476cd6"
+      },
+      "gitopsSha": "84b8616cb1e1832e409220f5fa745b1ae03439a2",
+      "observedAt": "2026-12-12T14:50:23.606660376Z",
+      "resourceVersion": "2667/2669"
+    }
+  },
+  {
+    "eventId": 4,
+    "occurredAt": "2026-12-12T20:21:03.921033+05:30",
+    "eventType": "TARGET_NOT_READY",
+    "details": {
+      "ready": false,
+      "weight": 5,
+      "binding": {
+        "runUid": "61bf93de-8820-44d7-a1fd-a683b8a2a5d4",
+        "runName": "orders-6b7c7f55f6-2-2",
+        "namespace": "release-system",
+        "generation": 3,
+        "rolloutUid": "1acf2212-fc13-45e5-af00-c7e5d54fb03d",
+        "stableHash": "85ff449fc",
+        "stableDigest": "sha256:d60b347fe17f62beb5b777ac41ca497d4428b06eb50f76450b83da1bb79b8594",
+        "candidateHash": "6b7c7f55f6",
+        "canaryOrdersUrl": "http://orders-canary.release-system.svc.cluster.local:8080",
+        "candidateDigest": "sha256:45f1d845373e6187a33d9f244b9fd09121e973fc39b1e1bece8544a6ec3f8a4c",
+        "stableOrdersUrl": "http://orders-stable.release-system.svc.cluster.local:8080",
+        "counterpartDigest": "sha256:21ece553d93b8cc79d791ad775c504cc0f704a9bfc5cb472beb7ee9189476cd6"
+      },
+      "gitopsSha": "84b8616cb1e1832e409220f5fa745b1ae03439a2",
+      "observedAt": "2026-12-12T14:51:03.921032589Z",
+      "resourceVersion": "2686/2729"
+    }
+  },
+  {
+    "eventId": 5,
+    "occurredAt": "2026-12-12T20:21:18.31848+05:30",
+    "eventType": "TARGET_READY",
+    "details": {
+      "ready": true,
+      "weight": 5,
+      "binding": {
+        "runUid": "61bf93de-8820-44d7-a1fd-a683b8a2a5d4",
+        "runName": "orders-6b7c7f55f6-2-2",
+        "namespace": "release-system",
+        "generation": 3,
+        "rolloutUid": "1acf2212-fc13-45e5-af00-c7e5d54fb03d",
+        "stableHash": "85ff449fc",
+        "stableDigest": "sha256:d60b347fe17f62beb5b777ac41ca497d4428b06eb50f76450b83da1bb79b8594",
+        "candidateHash": "6b7c7f55f6",
+        "canaryOrdersUrl": "http://orders-canary.release-system.svc.cluster.local:8080",
+        "candidateDigest": "sha256:45f1d845373e6187a33d9f244b9fd09121e973fc39b1e1bece8544a6ec3f8a4c",
+        "stableOrdersUrl": "http://orders-stable.release-system.svc.cluster.local:8080",
+        "counterpartDigest": "sha256:21ece553d93b8cc79d791ad775c504cc0f704a9bfc5cb472beb7ee9189476cd6"
+      },
+      "gitopsSha": "84b8616cb1e1832e409220f5fa745b1ae03439a2",
+      "observedAt": "2026-12-12T14:51:18.318480180Z",
+      "resourceVersion": "2686/2756"
+    }
+  },
+  {
+    "eventId": 6,
+    "occurredAt": "2026-12-12T20:22:27.878187+05:30",
+    "eventType": "WAIT",
+    "details": {
+      "stage": 5,
+      "binding": {
+        "runUid": "61bf93de-8820-44d7-a1fd-a683b8a2a5d4",
+        "runName": "orders-6b7c7f55f6-2-2",
+        "namespace": "release-system",
+        "generation": 3,
+        "rolloutUid": "1acf2212-fc13-45e5-af00-c7e5d54fb03d",
+        "stableHash": "85ff449fc",
+        "stableDigest": "sha256:d60b347fe17f62beb5b777ac41ca497d4428b06eb50f76450b83da1bb79b8594",
+        "candidateHash": "6b7c7f55f6",
+        "canaryOrdersUrl": "http://orders-canary.release-system.svc.cluster.local:8080",
+        "candidateDigest": "sha256:45f1d845373e6187a33d9f244b9fd09121e973fc39b1e1bece8544a6ec3f8a4c",
+        "stableOrdersUrl": "http://orders-stable.release-system.svc.cluster.local:8080",
+        "counterpartDigest": "sha256:21ece553d93b8cc79d791ad775c504cc0f704a9bfc5cb472beb7ee9189476cd6"
+      },
+      "decision": {
+        "status": "WAIT",
+        "reasons": [
+          "MISSING_METRIC",
+          "INSUFFICIENT_SAMPLES"
+        ],
+        "windowEnd": "2026-12-12T14:52:00Z",
+        "passStreak": 0,
+        "unavailable": true,
+        "breachStreaks": {}
+      },
+      "evidence": {
+        "end": "2026-12-12T14:52:00Z",
+        "ready": true,
+        "start": "2026-12-12T14:51:30Z",
+        "canary": null,
+        "stable": null,
+        "collectedAt": "2026-12-12T14:52:24.973790085Z",
+        "queryChecksum": "9c9c51b60afc9500b7557ec6d3a92bbf725cd35723dff64cb83f2f9c9a2af6a5",
+        "canaryBusiness": {
+          "attempted": 81,
+          "unavailable": 0,
+          "wrongRevision": 0,
+          "completedByDeadline": 81
+        },
+        "observedWeight": 5,
+        "probeTelemetry": true,
+        "stableBusiness": {
+          "attempted": 81,
+          "unavailable": 0,
+          "wrongRevision": 0,
+          "completedByDeadline": 81
+        }
+      },
+      "policyVersion": "standard-v1"
+    }
+  },
+  {
+    "eventId": 7,
+    "occurredAt": "2026-12-12T20:23:06.268455+05:30",
+    "eventType": "WAIT",
+    "details": {
+      "stage": 5,
+      "binding": {
+        "runUid": "61bf93de-8820-44d7-a1fd-a683b8a2a5d4",
+        "runName": "orders-6b7c7f55f6-2-2",
+        "namespace": "release-system",
+        "generation": 3,
+        "rolloutUid": "1acf2212-fc13-45e5-af00-c7e5d54fb03d",
+        "stableHash": "85ff449fc",
+        "stableDigest": "sha256:d60b347fe17f62beb5b777ac41ca497d4428b06eb50f76450b83da1bb79b8594",
+        "candidateHash": "6b7c7f55f6",
+        "canaryOrdersUrl": "http://orders-canary.release-system.svc.cluster.local:8080",
+        "candidateDigest": "sha256:45f1d845373e6187a33d9f244b9fd09121e973fc39b1e1bece8544a6ec3f8a4c",
+        "stableOrdersUrl": "http://orders-stable.release-system.svc.cluster.local:8080",
+        "counterpartDigest": "sha256:21ece553d93b8cc79d791ad775c504cc0f704a9bfc5cb472beb7ee9189476cd6"
+      },
+      "decision": {
+        "status": "WAIT",
+        "reasons": [
+          "STALE_EVIDENCE"
+        ],
+        "windowEnd": "2026-12-12T14:52:30Z",
+        "passStreak": 0,
+        "unavailable": true,
+        "breachStreaks": {}
+      },
+      "evidence": {
+        "end": "2026-12-12T14:52:30Z",
+        "ready": true,
+        "start": "2026-12-12T14:52:00Z",
+        "canary": null,
+        "stable": {
+          "attempts": 752,
+          "histogram": {
+            "0.1": 343.4014384263426,
+            "0.2": 577.6834759563882,
+            "0.3": 679.7939273607309,
+            "0.5": 725.4580197693069,
+            "1.0": 748.284221574698,
+            "3.0": 750.6867745928481,
+            "+Inf": 751.8861029689574,
+            "0.01": 6.0044344124094735,
+            "0.05": 148.80633275398264,
+            "0.15": 469.607552798949,
+            "0.25": 643.7517358225489,
+            "0.005": 0.0,
+            "0.025": 38.40188563108786,
+            "0.125": 421.529218574429,
+            "0.175": 532.031072345606,
+            "0.225": 612.5263391184608
+          },
+          "p95Millis": 451.09408132373017,
+          "serverErrors": 0,
+          "telemetryAgeSeconds": 2.696000099182129
+        },
+        "collectedAt": "2026-12-12T14:53:06.174327548Z",
+        "queryChecksum": "9c9c51b60afc9500b7557ec6d3a92bbf725cd35723dff64cb83f2f9c9a2af6a5",
+        "canaryBusiness": {
+          "attempted": 113,
+          "unavailable": 0,
+          "wrongRevision": 0,
+          "completedByDeadline": 113
+        },
+        "observedWeight": 5,
+        "probeTelemetry": true,
+        "stableBusiness": {
+          "attempted": 113,
+          "unavailable": 0,
+          "wrongRevision": 0,
+          "completedByDeadline": 113
+        }
+      },
+      "policyVersion": "standard-v1"
+    }
+  },
+  {
+    "eventId": 8,
+    "occurredAt": "2026-12-12T20:23:24.484145+05:30",
+    "eventType": "WAIT",
+    "details": {
+      "stage": 5,
+      "binding": {
+        "runUid": "61bf93de-8820-44d7-a1fd-a683b8a2a5d4",
+        "runName": "orders-6b7c7f55f6-2-2",
+        "namespace": "release-system",
+        "generation": 3,
+        "rolloutUid": "1acf2212-fc13-45e5-af00-c7e5d54fb03d",
+        "stableHash": "85ff449fc",
+        "stableDigest": "sha256:d60b347fe17f62beb5b777ac41ca497d4428b06eb50f76450b83da1bb79b8594",
+        "candidateHash": "6b7c7f55f6",
+        "canaryOrdersUrl": "http://orders-canary.release-system.svc.cluster.local:8080",
+        "candidateDigest": "sha256:45f1d845373e6187a33d9f244b9fd09121e973fc39b1e1bece8544a6ec3f8a4c",
+        "stableOrdersUrl": "http://orders-stable.release-system.svc.cluster.local:8080",
+        "counterpartDigest": "sha256:21ece553d93b8cc79d791ad775c504cc0f704a9bfc5cb472beb7ee9189476cd6"
+      },
+      "decision": {
+        "status": "WAIT",
+        "reasons": [
+          "INSUFFICIENT_SAMPLES"
+        ],
+        "windowEnd": "2026-12-12T14:53:00Z",
+        "passStreak": 0,
+        "unavailable": true,
+        "breachStreaks": {}
+      },
+      "evidence": {
+        "end": "2026-12-12T14:53:00Z",
+        "ready": true,
+        "start": "2026-12-12T14:52:30Z",
+        "canary": {
+          "attempts": 72,
+          "histogram": {
+            "0.1": 7.213176503228787,
+            "0.2": 15.628757816076813,
+            "0.3": 28.851453658428504,
+            "0.5": 51.690883268760814,
+            "1.0": 68.52079353997021,
+            "3.0": 72.12612943709797,
+            "+Inf": 72.12612943709797,
+            "0.01": 0.0,
+            "0.05": 2.2916786985018387,
+            "0.15": 13.224574374081659,
+            "0.25": 18.03294125807197,
+            "0.005": 0.0,
+            "0.025": 0.0,
+            "0.125": 9.617986122467263,
+            "0.175": 13.224574374081659,
+            "0.225": 15.628757816076813
+          },
+          "p95Millis": 999.9711651841423,
+          "serverErrors": 0,
+          "telemetryAgeSeconds": 4.174999952316284
+        },
+        "stable": {
+          "attempts": 1500,
+          "histogram": {
+            "0.1": 500.7678858125146,
+            "0.2": 948.5568821832569,
+            "0.3": 1184.5307505338,
+            "0.5": 1353.083699967392,
+            "1.0": 1480.6634381672502,
+            "3.0": 1498.7280396236752,
+            "+Inf": 1499.9312160093332,
+            "0.01": 6.0184904931449665,
+            "0.05": 191.39764937197077,
+            "0.15": 763.1920704111296,
+            "0.25": 1100.256232240645,
+            "0.005": 0.0,
+            "0.025": 46.94344327707446,
+            "0.125": 635.5927679748645,
+            "0.175": 873.9234263644926,
+            "0.225": 1029.223175601865
+          },
+          "p95Millis": 781.5923447378348,
+          "serverErrors": 0,
+          "telemetryAgeSeconds": 2.763000011444092
+        },
+        "collectedAt": "2026-12-12T14:53:23.768526209Z",
+        "queryChecksum": "9c9c51b60afc9500b7557ec6d3a92bbf725cd35723dff64cb83f2f9c9a2af6a5",
+        "canaryBusiness": {
+          "attempted": 8,
+          "unavailable": 0,
+          "wrongRevision": 0,
+          "completedByDeadline": 8
+        },
+        "observedWeight": 5,
+        "probeTelemetry": true,
+        "stableBusiness": {
+          "attempted": 8,
+          "unavailable": 0,
+          "wrongRevision": 0,
+          "completedByDeadline": 8
+        }
+      },
+      "policyVersion": "standard-v1"
+    }
+  },
+  {
+    "eventId": 9,
+    "occurredAt": "2026-12-12T20:23:51.144334+05:30",
+    "eventType": "WAIT",
+    "details": {
+      "stage": 5,
+      "binding": {
+        "runUid": "61bf93de-8820-44d7-a1fd-a683b8a2a5d4",
+        "runName": "orders-6b7c7f55f6-2-2",
+        "namespace": "release-system",
+        "generation": 3,
+        "rolloutUid": "1acf2212-fc13-45e5-af00-c7e5d54fb03d",
+        "stableHash": "85ff449fc",
+        "stableDigest": "sha256:d60b347fe17f62beb5b777ac41ca497d4428b06eb50f76450b83da1bb79b8594",
+        "candidateHash": "6b7c7f55f6",
+        "canaryOrdersUrl": "http://orders-canary.release-system.svc.cluster.local:8080",
+        "candidateDigest": "sha256:45f1d845373e6187a33d9f244b9fd09121e973fc39b1e1bece8544a6ec3f8a4c",
+        "stableOrdersUrl": "http://orders-stable.release-system.svc.cluster.local:8080",
+        "counterpartDigest": "sha256:21ece553d93b8cc79d791ad775c504cc0f704a9bfc5cb472beb7ee9189476cd6"
+      },
+      "decision": {
+        "status": "WAIT",
+        "reasons": [
+          "MISSING_METRIC",
+          "INSUFFICIENT_SAMPLES"
+        ],
+        "windowEnd": "2026-12-12T14:53:30Z",
+        "passStreak": 0,
+        "unavailable": true,
+        "breachStreaks": {}
+      },
+      "evidence": {
+        "end": "2026-12-12T14:53:30Z",
+        "ready": true,
+        "start": "2026-12-12T14:53:00Z",
+        "canary": {
+          "attempts": 126,
+          "histogram": {
+            "0.1": 13.18740123149094,
+            "0.2": 37.155214126189406,
+            "0.3": 65.90463844414339,
+            "0.5": 107.86138258639528,
+            "1.0": 123.44581408976615,
+            "3.0": 125.84533418574696,
+            "+Inf": 125.84533418574696,
+            "0.01": 0.0,
+            "0.05": 2.3945404477790637,
+            "0.15": 23.97030271879934,
+            "0.25": 52.73217615725767,
+            "0.005": 0.0,
+            "0.025": 0.0,
+            "0.125": 13.18740123149094,
+            "0.175": 35.957943902299874,
+            "0.225": 46.740845389608275
+          },
+          "p95Millis": 875.107840396214,
+          "serverErrors": 0,
+          "telemetryAgeSeconds": 4.11899995803833
+        },
+        "stable": {
+          "attempts": 2372,
+          "histogram": {
+            "0.1": 1149.699992755936,
+            "0.2": 1823.7155101663257,
+            "0.3": 2164.5914446664074,
+            "0.5": 2320.602538115198,
+            "1.0": 2367.4686787251085,
+            "3.0": 2372.2661210200586,
+            "+Inf": 2372.2661210200586,
+            "0.01": 45.531732999335375,
+            "0.05": 571.8531652580059,
+            "0.15": 1564.5845324062157,
+            "0.25": 2021.7827394150213,
+            "0.005": 4.7911610374228495,
+            "0.025": 243.37911823457495,
+            "0.125": 1388.4198563611617,
+            "0.175": 1694.1531619150342,
+            "0.225": 1925.7271121380536
+          },
+          "p95Millis": 414.1731249154817,
+          "serverErrors": 0,
+          "telemetryAgeSeconds": 2.7079999446868896
+        },
+        "collectedAt": "2026-12-12T14:53:50.700425763Z",
+        "queryChecksum": "9c9c51b60afc9500b7557ec6d3a92bbf725cd35723dff64cb83f2f9c9a2af6a5",
+        "canaryBusiness": {
+          "attempted": 0,
+          "unavailable": 0,
+          "wrongRevision": 0,
+          "completedByDeadline": 0
+        },
+        "observedWeight": 5,
+        "probeTelemetry": true,
+        "stableBusiness": {
+          "attempted": 0,
+          "unavailable": 0,
+          "wrongRevision": 0,
+          "completedByDeadline": 0
+        }
+      },
+      "policyVersion": "standard-v1"
+    }
+  },
+  {
+    "eventId": 10,
+    "occurredAt": "2026-12-12T20:26:02.606271+05:30",
+    "eventType": "WAIT",
+    "details": {
+      "stage": 5,
+      "binding": {
+        "runUid": "61bf93de-8820-44d7-a1fd-a683b8a2a5d4",
+        "runName": "orders-6b7c7f55f6-2-2",
+        "namespace": "release-system",
+        "generation": 3,
+        "rolloutUid": "1acf2212-fc13-45e5-af00-c7e5d54fb03d",
+        "stableHash": "85ff449fc",
+        "stableDigest": "sha256:d60b347fe17f62beb5b777ac41ca497d4428b06eb50f76450b83da1bb79b8594",
+        "candidateHash": "6b7c7f55f6",
+        "canaryOrdersUrl": "http://orders-canary.release-system.svc.cluster.local:8080",
+        "candidateDigest": "sha256:45f1d845373e6187a33d9f244b9fd09121e973fc39b1e1bece8544a6ec3f8a4c",
+        "stableOrdersUrl": "http://orders-stable.release-system.svc.cluster.local:8080",
+        "counterpartDigest": "sha256:21ece553d93b8cc79d791ad775c504cc0f704a9bfc5cb472beb7ee9189476cd6"
+      },
+      "decision": {
+        "status": "WAIT",
+        "reasons": [
+          "STALE_EVIDENCE"
+        ],
+        "windowEnd": "2026-12-12T14:55:30Z",
+        "passStreak": 0,
+        "unavailable": true,
+        "breachStreaks": {}
+      },
+      "evidence": {
+        "end": "2026-12-12T14:55:30Z",
+        "ready": true,
+        "start": "2026-12-12T14:55:00Z",
+        "canary": {
+          "attempts": 86,
+          "histogram": {
+            "0.1": 3.599922098569462,
+            "0.2": 26.367113558395115,
+            "0.3": 43.16484912635961,
+            "0.5": 71.93571253452035,
+            "1.0": 85.12782332783641,
+            "3.0": 86.32399557664023,
+            "+Inf": 86.32399557664023,
+            "0.01": 0.0,
+            "0.05": 1.1961722488038278,
+            "0.15": 15.578752614844708,
+            "0.25": 35.95930225314169,
+            "0.005": 0.0,
+            "0.025": 0.0,
+            "0.125": 8.384611093784773,
+            "0.175": 17.976799788531352,
+            "0.225": 33.555552403376055
+          },
+          "p95Millis": 881.746462756779,
+          "serverErrors": 0,
+          "telemetryAgeSeconds": 4.0980000495910645
+        },
+        "stable": {
+          "attempts": 1681,
+          "histogram": {
+            "0.1": 809.9457503962064,
+            "0.2": 1302.1542494415799,
+            "0.3": 1545.2721289927986,
+            "0.5": 1640.327119757829,
+            "1.0": 1675.2426115416763,
+            "3.0": 1681.2663328724666,
+            "+Inf": 1681.2663328724666,
+            "0.01": 25.25799478923869,
+            "0.05": 425.96030975364323,
+            "0.15": 1078.3726061245177,
+            "0.25": 1446.5663687679985,
+            "0.005": 4.818127374834706,
+            "0.025": 156.43407129407214,
+            "0.125": 960.4283239922813,
+            "0.175": 1205.8936647205937,
+            "0.225": 1383.9731973850255
+          },
+          "p95Millis": 409.26493562955415,
+          "serverErrors": 0,
+          "telemetryAgeSeconds": 2.882999897003174
+        },
+        "collectedAt": "2026-12-12T14:56:02.434771462Z",
+        "queryChecksum": "9c9c51b60afc9500b7557ec6d3a92bbf725cd35723dff64cb83f2f9c9a2af6a5",
+        "canaryBusiness": {
+          "attempted": 0,
+          "unavailable": 0,
+          "wrongRevision": 0,
+          "completedByDeadline": 0
+        },
+        "observedWeight": 5,
+        "probeTelemetry": true,
+        "stableBusiness": {
+          "attempted": 0,
+          "unavailable": 0,
+          "wrongRevision": 0,
+          "completedByDeadline": 0
+        }
+      },
+      "policyVersion": "standard-v1"
+    }
+  },
+  {
+    "eventId": 11,
+    "occurredAt": "2026-12-12T20:26:32.259106+05:30",
+    "eventType": "WAIT",
+    "details": {
+      "stage": 5,
+      "binding": {
+        "runUid": "61bf93de-8820-44d7-a1fd-a683b8a2a5d4",
+        "runName": "orders-6b7c7f55f6-2-2",
+        "namespace": "release-system",
+        "generation": 3,
+        "rolloutUid": "1acf2212-fc13-45e5-af00-c7e5d54fb03d",
+        "stableHash": "85ff449fc",
+        "stableDigest": "sha256:d60b347fe17f62beb5b777ac41ca497d4428b06eb50f76450b83da1bb79b8594",
+        "candidateHash": "6b7c7f55f6",
+        "canaryOrdersUrl": "http://orders-canary.release-system.svc.cluster.local:8080",
+        "candidateDigest": "sha256:45f1d845373e6187a33d9f244b9fd09121e973fc39b1e1bece8544a6ec3f8a4c",
+        "stableOrdersUrl": "http://orders-stable.release-system.svc.cluster.local:8080",
+        "counterpartDigest": "sha256:21ece553d93b8cc79d791ad775c504cc0f704a9bfc5cb472beb7ee9189476cd6"
+      },
+      "decision": {
+        "status": "WAIT",
+        "reasons": [
+          "STALE_EVIDENCE"
+        ],
+        "windowEnd": "2026-12-12T14:56:00Z",
+        "passStreak": 0,
+        "unavailable": true,
+        "breachStreaks": {}
+      },
+      "evidence": {
+        "end": "2026-12-12T14:56:00Z",
+        "ready": true,
+        "start": "2026-12-12T14:55:30Z",
+        "canary": {
+          "attempts": 133,
+          "histogram": {
+            "0.1": 32.34457749261639,
+            "0.2": 62.34610862072728,
+            "0.3": 91.21009045095647,
+            "0.5": 117.59513037919595,
+            "1.0": 133.16467059219224,
+            "3.0": 133.16467059219224,
+            "+Inf": 133.16467059219224,
+            "0.01": 0.0,
+            "0.05": 15.569540212996293,
+            "0.15": 47.95941621810742,
+            "0.25": 76.76677490771819,
+            "0.005": 0.0,
+            "0.025": 1.1659899689515167,
+            "0.125": 41.954580141235766,
+            "0.175": 55.158424733479194,
+            "0.225": 71.94478664122298
+          },
+          "p95Millis": 786.1775801172399,
+          "serverErrors": 0,
+          "telemetryAgeSeconds": 4.170000076293945
+        },
+        "stable": {
+          "attempts": 2493,
+          "histogram": {
+            "0.1": 1325.9331711732584,
+            "0.2": 2084.059407214837,
+            "0.3": 2353.219392285814,
+            "0.5": 2463.357399947663,
+            "1.0": 2492.089333899607,
+            "3.0": 2493.281939743376,
+            "+Inf": 2493.281939743376,
+            "0.01": 44.26798453902353,
+            "0.05": 638.601819796399,
+            "0.15": 1768.3298799243257,
+            "0.25": 2252.7058853811404,
+            "0.005": 3.5971223021582737,
+            "0.025": 218.88392684778833,
+            "0.125": 1568.6820847436543,
+            "0.175": 1945.305294226158,
+            "0.225": 2178.577710282579
+          },
+          "p95Millis": 327.96210099908495,
+          "serverErrors": 0,
+          "telemetryAgeSeconds": 2.6659998893737793
+        },
+        "collectedAt": "2026-12-12T14:56:32.200603253Z",
+        "queryChecksum": "9c9c51b60afc9500b7557ec6d3a92bbf725cd35723dff64cb83f2f9c9a2af6a5",
+        "canaryBusiness": {
+          "attempted": 0,
+          "unavailable": 0,
+          "wrongRevision": 0,
+          "completedByDeadline": 0
+        },
+        "observedWeight": 5,
+        "probeTelemetry": true,
+        "stableBusiness": {
+          "attempted": 0,
+          "unavailable": 0,
+          "wrongRevision": 0,
+          "completedByDeadline": 0
+        }
+      },
+      "policyVersion": "standard-v1"
+    }
+  },
+  {
+    "eventId": 12,
+    "occurredAt": "2026-12-12T20:26:40.414867+05:30",
+    "eventType": "WAIT",
+    "details": {
+      "stage": 5,
+      "binding": {
+        "runUid": "61bf93de-8820-44d7-a1fd-a683b8a2a5d4",
+        "runName": "orders-6b7c7f55f6-2-2",
+        "namespace": "release-system",
+        "generation": 3,
+        "rolloutUid": "1acf2212-fc13-45e5-af00-c7e5d54fb03d",
+        "stableHash": "85ff449fc",
+        "stableDigest": "sha256:d60b347fe17f62beb5b777ac41ca497d4428b06eb50f76450b83da1bb79b8594",
+        "candidateHash": "6b7c7f55f6",
+        "canaryOrdersUrl": "http://orders-canary.release-system.svc.cluster.local:8080",
+        "candidateDigest": "sha256:45f1d845373e6187a33d9f244b9fd09121e973fc39b1e1bece8544a6ec3f8a4c",
+        "stableOrdersUrl": "http://orders-stable.release-system.svc.cluster.local:8080",
+        "counterpartDigest": "sha256:21ece553d93b8cc79d791ad775c504cc0f704a9bfc5cb472beb7ee9189476cd6"
+      },
+      "decision": {
+        "status": "WAIT",
+        "reasons": [
+          "MISSING_METRIC",
+          "INSUFFICIENT_SAMPLES"
+        ],
+        "windowEnd": "2026-12-12T14:56:30Z",
+        "passStreak": 0,
+        "unavailable": true,
+        "breachStreaks": {}
+      },
+      "evidence": {
+        "end": "2026-12-12T14:56:30Z",
+        "ready": true,
+        "start": "2026-12-12T14:56:00Z",
+        "canary": {
+          "attempts": 96,
+          "histogram": {
+            "0.1": 19.237320517447497,
+            "0.2": 34.867233866627224,
+            "0.3": 58.91301718609135,
+            "0.5": 82.95918598437558,
+            "1.0": 96.18467519313694,
+            "3.0": 96.18467519313694,
+            "+Inf": 96.18467519313694,
+            "0.01": 0.0,
+            "0.05": 4.8094264990669,
+            "0.15": 27.65338322714195,
+            "0.25": 48.09233759656847,
+            "0.005": 0.0,
+            "0.025": 1.125691382765531,
+            "0.125": 22.84395672807505,
+            "0.175": 31.260019437769508,
+            "0.225": 45.687720716740046
+          },
+          "p95Millis": 818.1831430299409,
+          "serverErrors": 0,
+          "telemetryAgeSeconds": 4.174999952316284
+        },
+        "stable": null,
+        "collectedAt": "2026-12-12T14:56:40.338329965Z",
+        "queryChecksum": "9c9c51b60afc9500b7557ec6d3a92bbf725cd35723dff64cb83f2f9c9a2af6a5",
+        "canaryBusiness": {
+          "attempted": 19,
+          "unavailable": 0,
+          "wrongRevision": 0,
+          "completedByDeadline": 19
+        },
+        "observedWeight": 5,
+        "probeTelemetry": true,
+        "stableBusiness": {
+          "attempted": 19,
+          "unavailable": 0,
+          "wrongRevision": 0,
+          "completedByDeadline": 19
+        }
+      },
+      "policyVersion": "standard-v1"
+    }
+  }
+]

@@ -1,0 +1,45 @@
+environment: sandbox
+cell: cell-01
+replicas: 2
+image:
+  repository: release-controller/fulfillment
+  digest: ""
+  tag: ""
+  revision: ""
+  pullPolicy: IfNotPresent
+allowLocalImages: false
+release:
+  id: 00000000-0000-0000-0000-000000000000
+  gitopsSha: ""
+  renewalToken: ""
+  policyMode: demo
+gate:
+  service: control-plane
+  image:
+    repository: ""
+    digest: ""
+    tag: ""
+  deadlineSeconds: 660
+  benchmarkDeadlineSeconds: 6360
+databaseSecret: release-data-db
+authSecret: release-auth
+routing:
+  mode: traefik
+  host: ""
+  certificateArn: ""
+  accessLogsBucket: ""
+  accessLogsPrefix: ""
+  albScheme: internal
+  albSubnets: ""
+resources:
+  requests: {cpu: 250m, memory: 256Mi}
+  limits: {cpu: "1", memory: 768Mi}
+jdbcPoolSize: 12
+autoscaling:
+  enabled: false
+  minimum: 2
+  maximum: 20
+  cpu: 65
+topologySpread:
+  enabled: true
+  key: topology.kubernetes.io/zone

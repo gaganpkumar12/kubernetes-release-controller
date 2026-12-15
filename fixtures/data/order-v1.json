@@ -1,0 +1,5 @@
+{
+  "order_id": "fixture-v1-1",
+  "contract_version": 1,
+  "items": [{"sku": "paper-clip", "quantity": 2}]
+}

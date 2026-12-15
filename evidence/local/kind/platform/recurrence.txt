@@ -1,0 +1,18 @@
+Captured 2026-12-11T11:48:39Z
+NAME                                                           READY   STATUS    RESTARTS        AGE
+coredns-559f6c778d-qtxrv                                       1/1     Running   1 (2m28s ago)   32m
+coredns-559f6c778d-rfzrp                                       1/1     Running   1 (2m28s ago)   32m
+etcd-release-controller-x20-control-plane                      1/1     Running   1 (2m28s ago)   32m
+kindnet-r9rnl                                                  1/1     Running   1 (2m28s ago)   32m
+kube-apiserver-release-controller-x20-control-plane            1/1     Running   2 (2m28s ago)   32m
+kube-controller-manager-release-controller-x20-control-plane   1/1     Running   8 (59s ago)     32m
+kube-proxy-wcfjk                                               1/1     Running   1 (2m28s ago)   32m
+kube-scheduler-release-controller-x20-control-plane            1/1     Running   8 (56s ago)     32m
+NAME                            READY   STATUS    RESTARTS        AGE
+pod/kind-git-5648fcc57b-wwn5g   1/1     Running   1 (2m29s ago)   24m
+pod/kind-git-6586744f49-jdwbt   1/1     Running   0               2m55s
+pod/postgres-0                  1/1     Running   0               75s
+NAME                         SYNC STATUS   HEALTH STATUS
+kind-cell-01-control-plane                 
+kind-cell-01-fulfillment                   
+kind-cell-01-orders                        

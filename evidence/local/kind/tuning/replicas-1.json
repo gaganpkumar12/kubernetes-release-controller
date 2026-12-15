@@ -1,0 +1,6 @@
+{
+  "replicas": 1,
+  "available": 1,
+  "digest": "sha256:d60b347fe17f62beb5b777ac41ca497d4428b06eb50f76450b83da1bb79b8594",
+  "phase": "Healthy"
+}

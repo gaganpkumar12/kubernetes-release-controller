@@ -1,0 +1,114 @@
+[
+  {
+    "scenario": "stable",
+    "http_status": 200,
+    "ack": {
+      "order_id": "stable-tiny",
+      "status": "ACCEPTED",
+      "accepted_at": "2026-12-11T13:36:30.753798Z"
+    },
+    "effect": {
+      "orders": 1,
+      "work": 1,
+      "effects": 1,
+      "worker_revision": "good-worker",
+      "completed_at": "2026-12-11T19:06:30.818929+05:30"
+    }
+  },
+  {
+    "scenario": "semantic_failure",
+    "http_status": 200,
+    "ack": {
+      "order_id": "sandbox-tiny",
+      "status": "ACCEPTED",
+      "accepted_at": "2026-12-11T13:36:35.276184Z"
+    },
+    "effect": {
+      "orders": 1,
+      "work": 0,
+      "effects": 0,
+      "worker_revision": null,
+      "completed_at": null
+    },
+    "completion_deadline_seconds": 15
+  },
+  {
+    "scenario": "idempotent_repair",
+    "repair": {
+      "repair_id": "cae9a64f-ca40-4c0a-ba2a-f9de438da2bc",
+      "order_id": "sandbox-tiny",
+      "work_id": "18061468-2df0-41d8-9a4b-c4e9dc4fc21b",
+      "repaired_at": "2026-12-11T13:36:50.623010Z"
+    },
+    "effect": {
+      "orders": 1,
+      "work": 1,
+      "effects": 1,
+      "worker_revision": "good-worker",
+      "completed_at": "2026-12-11T19:06:50.68202+05:30"
+    }
+  },
+  {
+    "scenario": "concurrent_duplicate_and_probe_isolation",
+    "attempts": 24,
+    "effect": {
+      "orders": 1,
+      "work": 1,
+      "effects": 1,
+      "worker_revision": "probe-worker",
+      "completed_at": "2026-12-11T19:07:01.768831+05:30"
+    }
+  },
+  {
+    "scenario": "compatibility",
+    "writer": "legacy",
+    "worker": "legacy",
+    "effect": {
+      "orders": 1,
+      "work": 1,
+      "effects": 1,
+      "worker_revision": "legacy-worker",
+      "completed_at": "2026-12-11T19:07:33.525146+05:30"
+    }
+  },
+  {
+    "scenario": "compatibility",
+    "writer": "expanded",
+    "worker": "legacy",
+    "effect": {
+      "orders": 1,
+      "work": 1,
+      "effects": 1,
+      "worker_revision": "legacy-worker",
+      "completed_at": "2026-12-11T19:07:33.525405+05:30"
+    }
+  },
+  {
+    "scenario": "compatibility",
+    "writer": "legacy",
+    "worker": "expanded",
+    "effect": {
+      "orders": 1,
+      "work": 1,
+      "effects": 1,
+      "worker_revision": "expanded-worker",
+      "completed_at": "2026-12-11T19:07:36.470956+05:30"
+    }
+  },
+  {
+    "scenario": "compatibility",
+    "writer": "expanded",
+    "worker": "expanded",
+    "effect": {
+      "orders": 1,
+      "work": 1,
+      "effects": 1,
+      "worker_revision": "expanded-worker",
+      "completed_at": "2026-12-11T19:07:36.471188+05:30"
+    }
+  },
+  {
+    "scenario": "expand_lock_recovery_and_backfill",
+    "passed": true
+  }
+]

@@ -1,0 +1,10 @@
+workloadNamespace: release-system
+prometheus:
+  image: prom/prometheus:v3.17.0
+  retention: 24h
+  storageClass: ""
+  storageSize: ""
+grafana:
+  enabled: true
+  image: grafana/grafana:13.4.0
+  adminSecret: ""

@@ -1,0 +1,31 @@
+api:
+  dashboard: true
+  insecure: true
+service:
+  spec:
+    type: NodePort
+ports:
+  web:
+    nodePort: 30800
+  traefik:
+    expose:
+      default: true
+  websecure:
+    expose:
+      default: false
+providers:
+  kubernetesIngress:
+    enabled: false
+  kubernetesCRD:
+    enabled: true
+    allowEmptyServices: true
+    namespaces: [release-system]
+accessLog:
+  enabled: true
+  format: json
+readinessProbe:
+  timeoutSeconds: 5
+  failureThreshold: 3
+livenessProbe:
+  timeoutSeconds: 5
+  failureThreshold: 5

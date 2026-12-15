@@ -1,0 +1,453 @@
+{
+    "apiVersion": "argoproj.io/v1alpha1",
+    "kind": "Application",
+    "metadata": {
+        "annotations": {
+            "meta.helm.sh/release-name": "release-gitops",
+            "meta.helm.sh/release-namespace": "argocd"
+        },
+        "creationTimestamp": "2026-12-11T11:54:56Z",
+        "generation": 37,
+        "labels": {
+            "app.kubernetes.io/managed-by": "Helm"
+        },
+        "name": "kind-cell-01-orders",
+        "namespace": "argocd",
+        "resourceVersion": "4274",
+        "uid": "be75c1e0-e11b-4db5-8a9a-95561c883e20"
+    },
+    "spec": {
+        "destination": {
+            "namespace": "release-system",
+            "server": "https://kubernetes.default.svc"
+        },
+        "ignoreDifferences": [
+            {
+                "jsonPointers": [
+                    "/spec/selector/rollouts-pod-template-hash"
+                ],
+                "kind": "Service",
+                "name": "orders-stable"
+            },
+            {
+                "jsonPointers": [
+                    "/spec/selector/rollouts-pod-template-hash"
+                ],
+                "kind": "Service",
+                "name": "orders-canary"
+            },
+            {
+                "group": "traefik.io",
+                "jqPathExpressions": [
+                    ".spec.weighted.services[] | select(.name == \"orders-stable\" or .name == \"orders-canary\").weight"
+                ],
+                "kind": "TraefikService",
+                "name": "orders-traffic"
+            },
+            {
+                "group": "argoproj.io",
+                "jqPathExpressions": [
+                    ".spec.template.spec.containers[].ports[].protocol"
+                ],
+                "jsonPointers": [
+                    "/spec/strategy/canary/dynamicStableScale"
+                ],
+                "kind": "Rollout",
+                "name": "orders"
+            }
+        ],
+        "project": "kind-cell-01",
+        "source": {
+            "helm": {
+                "parameters": [
+                    {
+                        "name": "cell",
+                        "value": "cell-01"
+                    },
+                    {
+                        "name": "routing.mode",
+                        "value": "traefik"
+                    }
+                ],
+                "releaseName": "orders",
+                "valueFiles": [
+                    "../../../gitops/envs/kind/orders.yaml"
+                ]
+            },
+            "path": "deploy/charts/orders",
+            "repoURL": "http://kind-git.release-system.svc.cluster.local:8080/kind.git",
+            "targetRevision": "4c0a00d5d659847097dd60c3d34a13ba7323ecec"
+        },
+        "syncPolicy": {
+            "syncOptions": [
+                "RespectIgnoreDifferences=true",
+                "FailOnSharedResource=true"
+            ]
+        }
+    },
+    "status": {
+        "controllerNamespace": "argocd",
+        "health": {
+            "lastTransitionTime": "2026-12-11T12:03:38Z",
+            "status": "Healthy"
+        },
+        "history": [
+            {
+                "deployStartedAt": "2026-12-11T11:55:01Z",
+                "deployedAt": "2026-12-11T11:55:02Z",
+                "id": 0,
+                "initiatedBy": {},
+                "revision": "ac44c7a5c261cb34ef3fea3481079b1a68e1973d",
+                "source": {
+                    "helm": {
+                        "parameters": [
+                            {
+                                "name": "cell",
+                                "value": "cell-01"
+                            },
+                            {
+                                "name": "routing.mode",
+                                "value": "traefik"
+                            }
+                        ],
+                        "releaseName": "orders",
+                        "valueFiles": [
+                            "../../../gitops/envs/kind/orders.yaml"
+                        ]
+                    },
+                    "path": "deploy/charts/orders",
+                    "repoURL": "http://kind-git.release-system.svc.cluster.local:8080/kind.git",
+                    "targetRevision": "main"
+                }
+            },
+            {
+                "deployStartedAt": "2026-12-11T11:55:29Z",
+                "deployedAt": "2026-12-11T11:55:32Z",
+                "id": 1,
+                "initiatedBy": {},
+                "revision": "90b332fa81e7be1817d1cd01dc46274ad8bb5ac4",
+                "source": {
+                    "helm": {
+                        "parameters": [
+                            {
+                                "name": "cell",
+                                "value": "cell-01"
+                            },
+                            {
+                                "name": "routing.mode",
+                                "value": "traefik"
+                            }
+                        ],
+                        "releaseName": "orders",
+                        "valueFiles": [
+                            "../../../gitops/envs/kind/orders.yaml"
+                        ]
+                    },
+                    "path": "deploy/charts/orders",
+                    "repoURL": "http://kind-git.release-system.svc.cluster.local:8080/kind.git",
+                    "targetRevision": "main"
+                }
+            },
+            {
+                "deployStartedAt": "2026-12-11T12:03:35Z",
+                "deployedAt": "2026-12-11T12:03:38Z",
+                "id": 2,
+                "initiatedBy": {},
+                "revision": "4c0a00d5d659847097dd60c3d34a13ba7323ecec",
+                "source": {
+                    "helm": {
+                        "parameters": [
+                            {
+                                "name": "cell",
+                                "value": "cell-01"
+                            },
+                            {
+                                "name": "routing.mode",
+                                "value": "traefik"
+                            }
+                        ],
+                        "releaseName": "orders",
+                        "valueFiles": [
+                            "../../../gitops/envs/kind/orders.yaml"
+                        ]
+                    },
+                    "path": "deploy/charts/orders",
+                    "repoURL": "http://kind-git.release-system.svc.cluster.local:8080/kind.git",
+                    "targetRevision": "4c0a00d5d659847097dd60c3d34a13ba7323ecec"
+                }
+            },
+            {
+                "deployStartedAt": "2026-12-11T12:03:39Z",
+                "deployedAt": "2026-12-11T12:03:41Z",
+                "id": 3,
+                "initiatedBy": {},
+                "revision": "4c0a00d5d659847097dd60c3d34a13ba7323ecec",
+                "source": {
+                    "helm": {
+                        "parameters": [
+                            {
+                                "name": "cell",
+                                "value": "cell-01"
+                            },
+                            {
+                                "name": "routing.mode",
+                                "value": "traefik"
+                            }
+                        ],
+                        "releaseName": "orders",
+                        "valueFiles": [
+                            "../../../gitops/envs/kind/orders.yaml"
+                        ]
+                    },
+                    "path": "deploy/charts/orders",
+                    "repoURL": "http://kind-git.release-system.svc.cluster.local:8080/kind.git",
+                    "targetRevision": "4c0a00d5d659847097dd60c3d34a13ba7323ecec"
+                }
+            }
+        ],
+        "operationState": {
+            "finishedAt": "2026-12-11T12:03:41Z",
+            "message": "successfully synced (all tasks run)",
+            "operation": {
+                "initiatedBy": {},
+                "retry": {},
+                "sync": {
+                    "revision": "4c0a00d5d659847097dd60c3d34a13ba7323ecec"
+                }
+            },
+            "phase": "Succeeded",
+            "startedAt": "2026-12-11T12:03:39Z",
+            "syncResult": {
+                "resources": [
+                    {
+                        "group": "policy",
+                        "hookPhase": "Running",
+                        "kind": "PodDisruptionBudget",
+                        "message": "poddisruptionbudget.policy/orders configured",
+                        "name": "orders",
+                        "namespace": "release-system",
+                        "status": "Synced",
+                        "syncPhase": "Sync",
+                        "version": "v1"
+                    },
+                    {
+                        "group": "",
+                        "hookPhase": "Running",
+                        "kind": "Service",
+                        "message": "service/orders-stable unchanged",
+                        "name": "orders-stable",
+                        "namespace": "release-system",
+                        "status": "Synced",
+                        "syncPhase": "Sync",
+                        "version": "v1"
+                    },
+                    {
+                        "group": "",
+                        "hookPhase": "Running",
+                        "kind": "Service",
+                        "message": "service/orders-canary unchanged",
+                        "name": "orders-canary",
+                        "namespace": "release-system",
+                        "status": "Synced",
+                        "syncPhase": "Sync",
+                        "version": "v1"
+                    },
+                    {
+                        "group": "argoproj.io",
+                        "hookPhase": "Running",
+                        "images": [
+                            "release-controller/orders:stable"
+                        ],
+                        "kind": "Rollout",
+                        "message": "rollout.argoproj.io/orders configured",
+                        "name": "orders",
+                        "namespace": "release-system",
+                        "status": "Synced",
+                        "syncPhase": "Sync",
+                        "version": "v1alpha1"
+                    },
+                    {
+                        "group": "argoproj.io",
+                        "hookPhase": "Running",
+                        "kind": "AnalysisTemplate",
+                        "message": "analysistemplate.argoproj.io/orders-gate unchanged",
+                        "name": "orders-gate",
+                        "namespace": "release-system",
+                        "status": "Synced",
+                        "syncPhase": "Sync",
+                        "version": "v1alpha1"
+                    },
+                    {
+                        "group": "traefik.io",
+                        "hookPhase": "Running",
+                        "kind": "IngressRoute",
+                        "message": "ingressroute.traefik.io/orders-public unchanged",
+                        "name": "orders-public",
+                        "namespace": "release-system",
+                        "status": "Synced",
+                        "syncPhase": "Sync",
+                        "version": "v1alpha1"
+                    },
+                    {
+                        "group": "traefik.io",
+                        "hookPhase": "Running",
+                        "kind": "TraefikService",
+                        "message": "traefikservice.traefik.io/orders-traffic unchanged",
+                        "name": "orders-traffic",
+                        "namespace": "release-system",
+                        "status": "Synced",
+                        "syncPhase": "Sync",
+                        "version": "v1alpha1"
+                    }
+                ],
+                "revision": "4c0a00d5d659847097dd60c3d34a13ba7323ecec",
+                "source": {
+                    "helm": {
+                        "parameters": [
+                            {
+                                "name": "cell",
+                                "value": "cell-01"
+                            },
+                            {
+                                "name": "routing.mode",
+                                "value": "traefik"
+                            }
+                        ],
+                        "releaseName": "orders",
+                        "valueFiles": [
+                            "../../../gitops/envs/kind/orders.yaml"
+                        ]
+                    },
+                    "path": "deploy/charts/orders",
+                    "repoURL": "http://kind-git.release-system.svc.cluster.local:8080/kind.git",
+                    "targetRevision": "4c0a00d5d659847097dd60c3d34a13ba7323ecec"
+                }
+            }
+        },
+        "reconciledAt": "2026-12-11T12:03:41Z",
+        "resourceHealthSource": "appTree",
+        "resources": [
+            {
+                "kind": "Service",
+                "name": "orders-canary",
+                "namespace": "release-system",
+                "status": "Synced",
+                "version": "v1"
+            },
+            {
+                "kind": "Service",
+                "name": "orders-stable",
+                "namespace": "release-system",
+                "status": "Synced",
+                "version": "v1"
+            },
+            {
+                "group": "argoproj.io",
+                "kind": "AnalysisTemplate",
+                "name": "orders-gate",
+                "namespace": "release-system",
+                "status": "Synced",
+                "version": "v1alpha1"
+            },
+            {
+                "group": "argoproj.io",
+                "kind": "Rollout",
+                "name": "orders",
+                "namespace": "release-system",
+                "status": "Synced",
+                "version": "v1alpha1"
+            },
+            {
+                "group": "policy",
+                "kind": "PodDisruptionBudget",
+                "name": "orders",
+                "namespace": "release-system",
+                "status": "Synced",
+                "version": "v1"
+            },
+            {
+                "group": "traefik.io",
+                "kind": "IngressRoute",
+                "name": "orders-public",
+                "namespace": "release-system",
+                "status": "Synced",
+                "version": "v1alpha1"
+            },
+            {
+                "group": "traefik.io",
+                "kind": "TraefikService",
+                "name": "orders-traffic",
+                "namespace": "release-system",
+                "status": "Synced",
+                "version": "v1alpha1"
+            }
+        ],
+        "sourceType": "Helm",
+        "sync": {
+            "comparedTo": {
+                "destination": {
+                    "namespace": "release-system",
+                    "server": "https://kubernetes.default.svc"
+                },
+                "ignoreDifferences": [
+                    {
+                        "jsonPointers": [
+                            "/spec/selector/rollouts-pod-template-hash"
+                        ],
+                        "kind": "Service",
+                        "name": "orders-stable"
+                    },
+                    {
+                        "jsonPointers": [
+                            "/spec/selector/rollouts-pod-template-hash"
+                        ],
+                        "kind": "Service",
+                        "name": "orders-canary"
+                    },
+                    {
+                        "group": "traefik.io",
+                        "jqPathExpressions": [
+                            ".spec.weighted.services[] | select(.name == \"orders-stable\" or .name == \"orders-canary\").weight"
+                        ],
+                        "kind": "TraefikService",
+                        "name": "orders-traffic"
+                    },
+                    {
+                        "group": "argoproj.io",
+                        "jqPathExpressions": [
+                            ".spec.template.spec.containers[].ports[].protocol"
+                        ],
+                        "jsonPointers": [
+                            "/spec/strategy/canary/dynamicStableScale"
+                        ],
+                        "kind": "Rollout",
+                        "name": "orders"
+                    }
+                ],
+                "source": {
+                    "helm": {
+                        "parameters": [
+                            {
+                                "name": "cell",
+                                "value": "cell-01"
+                            },
+                            {
+                                "name": "routing.mode",
+                                "value": "traefik"
+                            }
+                        ],
+                        "releaseName": "orders",
+                        "valueFiles": [
+                            "../../../gitops/envs/kind/orders.yaml"
+                        ]
+                    },
+                    "path": "deploy/charts/orders",
+                    "repoURL": "http://kind-git.release-system.svc.cluster.local:8080/kind.git",
+                    "targetRevision": "4c0a00d5d659847097dd60c3d34a13ba7323ecec"
+                }
+            },
+            "revision": "4c0a00d5d659847097dd60c3d34a13ba7323ecec",
+            "status": "Synced"
+        }
+    }
+}

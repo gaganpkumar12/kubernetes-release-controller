@@ -1,0 +1,10 @@
+**/target/
+**/__pycache__/
+**/.terraform/
+*.tfstate*
+*.tfvars
+.env
+evidence/local/
+.local/
+.kind/
+evidence/aws/

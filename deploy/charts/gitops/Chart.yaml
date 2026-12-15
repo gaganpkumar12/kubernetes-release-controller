@@ -1,0 +1,5 @@
+apiVersion: v2
+name: release-gitops
+description: Restricted Argo CD project and per-application release ownership
+version: 0.1.0
+type: application

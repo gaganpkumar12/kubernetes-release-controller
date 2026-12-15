@@ -1,0 +1,83 @@
+[
+  {
+    "eventId": 18,
+    "occurredAt": "2026-12-11T13:19:30.568505Z",
+    "actor": "watcher",
+    "eventType": "STAGE_STARTED",
+    "details": {
+      "ready": true,
+      "weight": 5,
+      "binding": {
+        "runUid": "34d30714-5089-4190-afba-eb6a74c08851",
+        "runName": "orders-6767d7999b-4-2",
+        "namespace": "release-system",
+        "generation": 4,
+        "rolloutUid": "659cab1d-5421-4a2b-80b4-f45c8ab90e1d",
+        "stableHash": "865785c4cf",
+        "stableDigest": "sha256:d60b347fe17f62beb5b777ac41ca497d4428b06eb50f76450b83da1bb79b8594",
+        "candidateHash": "6767d7999b",
+        "canaryOrdersUrl": "http://orders-canary.release-system.svc.cluster.local:8080",
+        "candidateDigest": "sha256:ee066c84ac7a65a6a7980488b433f7a65a375946e22a9c9b8b594fbe34e0fe15",
+        "stableOrdersUrl": "http://orders-stable.release-system.svc.cluster.local:8080",
+        "counterpartDigest": "sha256:21ece553d93b8cc79d791ad775c504cc0f704a9bfc5cb472beb7ee9189476cd6"
+      },
+      "gitopsSha": "d39803f82b7ae7c2ec03ab53c8cc06f0fd728e2f",
+      "observedAt": "2026-12-11T13:19:30.568504835Z",
+      "resourceVersion": "3328/3337"
+    }
+  },
+  {
+    "eventId": 31,
+    "occurredAt": "2026-12-11T13:26:17.755967Z",
+    "actor": "watcher",
+    "eventType": "TARGET_NOT_READY",
+    "details": {
+      "ready": false,
+      "weight": 5,
+      "binding": {
+        "runUid": "34d30714-5089-4190-afba-eb6a74c08851",
+        "runName": "orders-6767d7999b-4-2",
+        "namespace": "release-system",
+        "generation": 4,
+        "rolloutUid": "659cab1d-5421-4a2b-80b4-f45c8ab90e1d",
+        "stableHash": "865785c4cf",
+        "stableDigest": "sha256:d60b347fe17f62beb5b777ac41ca497d4428b06eb50f76450b83da1bb79b8594",
+        "candidateHash": "6767d7999b",
+        "canaryOrdersUrl": "http://orders-canary.release-system.svc.cluster.local:8080",
+        "candidateDigest": "sha256:ee066c84ac7a65a6a7980488b433f7a65a375946e22a9c9b8b594fbe34e0fe15",
+        "stableOrdersUrl": "http://orders-stable.release-system.svc.cluster.local:8080",
+        "counterpartDigest": "sha256:21ece553d93b8cc79d791ad775c504cc0f704a9bfc5cb472beb7ee9189476cd6"
+      },
+      "gitopsSha": "d39803f82b7ae7c2ec03ab53c8cc06f0fd728e2f",
+      "observedAt": "2026-12-11T13:26:17.755966508Z",
+      "resourceVersion": "3340/3985"
+    }
+  },
+  {
+    "eventId": 32,
+    "occurredAt": "2026-12-11T13:26:37.480252Z",
+    "actor": "watcher",
+    "eventType": "TARGET_READY",
+    "details": {
+      "ready": true,
+      "weight": 5,
+      "binding": {
+        "runUid": "34d30714-5089-4190-afba-eb6a74c08851",
+        "runName": "orders-6767d7999b-4-2",
+        "namespace": "release-system",
+        "generation": 4,
+        "rolloutUid": "659cab1d-5421-4a2b-80b4-f45c8ab90e1d",
+        "stableHash": "865785c4cf",
+        "stableDigest": "sha256:d60b347fe17f62beb5b777ac41ca497d4428b06eb50f76450b83da1bb79b8594",
+        "candidateHash": "6767d7999b",
+        "canaryOrdersUrl": "http://orders-canary.release-system.svc.cluster.local:8080",
+        "candidateDigest": "sha256:ee066c84ac7a65a6a7980488b433f7a65a375946e22a9c9b8b594fbe34e0fe15",
+        "stableOrdersUrl": "http://orders-stable.release-system.svc.cluster.local:8080",
+        "counterpartDigest": "sha256:21ece553d93b8cc79d791ad775c504cc0f704a9bfc5cb472beb7ee9189476cd6"
+      },
+      "gitopsSha": "d39803f82b7ae7c2ec03ab53c8cc06f0fd728e2f",
+      "observedAt": "2026-12-11T13:26:37.480251502Z",
+      "resourceVersion": "4016/3985"
+    }
+  }
+]

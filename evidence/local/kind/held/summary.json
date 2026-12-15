@@ -1,0 +1,13 @@
+{
+  "holdStatus": "WAITING_FOR_SAMPLES",
+  "holdCanaryWeight": 5,
+  "holdReasons": [
+    "MISSING_METRIC",
+    "INSUFFICIENT_SAMPLES"
+  ],
+  "analysisRun": "orders-56c78b7d7c-4-2",
+  "jobDeadlineSeconds": 130,
+  "jobFailureReason": "DeadlineExceeded",
+  "rollbackCanaryWeight": 0,
+  "revertCommit": "951b3a4c2fd9c4a781713dc0bca0d4fc49c2795f"
+}

@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="io.releasecontroller.fulfillment.FulfillmentWorkerIntegrationTest" time="2.411" tests="3" errors="0" skipped="0" failures="0" flakes="0">
+  <testcase name="competingClaimsAndExpiredOwnerCannotComplete" classname="io.releasecontroller.fulfillment.FulfillmentWorkerIntegrationTest" time="0.689">
+    <system-out>19:07:05.703 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [io.releasecontroller.fulfillment.FulfillmentWorkerIntegrationTest]: FulfillmentWorkerIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+19:07:05.791 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration io.releasecontroller.fulfillment.FulfillmentApplication for test class io.releasecontroller.fulfillment.FulfillmentWorkerIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-11T19:07:06.122+05:30  INFO 44627 --- [fulfillment] [           main] i.r.f.FulfillmentWorkerIntegrationTest   : Starting FulfillmentWorkerIntegrationTest using Java 21.0.12.1 with PID 44627 (started by gagan in /Users/gagan/Documents/Codex/2026-12-11/build-this-fully-x20/work/kind-promotion/verified-source/services/fulfillment)
+2026-12-11T19:07:06.123+05:30  INFO 44627 --- [fulfillment] [           main] i.r.f.FulfillmentWorkerIntegrationTest   : No active profile set, falling back to 1 default profile: "default"
+2026-12-11T19:07:07.274+05:30  INFO 44627 --- [fulfillment] [           main] i.r.f.FulfillmentWorkerIntegrationTest   : Started FulfillmentWorkerIntegrationTest in 1.384 seconds (process running for 2.131)
+2026-12-11T19:07:07.805+05:30  INFO 44627 --- [fulfillment] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-11T19:07:07.877+05:30  INFO 44627 --- [fulfillment] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@4fa5cc73
+2026-12-11T19:07:07.880+05:30  INFO 44627 --- [fulfillment] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+</system-out>
+    <system-err>Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (/Users/gagan/.m2/repository/net/bytebuddy/byte-buddy-agent/1.17.8/byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+</system-err>
+  </testcase>
+  <testcase name="failedArtifactInsertRollsBackBatchAndAllowsIndependentRetry" classname="io.releasecontroller.fulfillment.FulfillmentWorkerIntegrationTest" time="0.024" />
+  <testcase name="staleClaimDoesNotPreventValidBatchCompletion" classname="io.releasecontroller.fulfillment.FulfillmentWorkerIntegrationTest" time="0.016" />
+</testsuite>

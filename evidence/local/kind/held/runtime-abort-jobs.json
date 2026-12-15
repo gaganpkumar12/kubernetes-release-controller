@@ -1,0 +1,393 @@
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "apiVersion": "batch/v1",
+            "kind": "Job",
+            "metadata": {
+                "annotations": {
+                    "analysisrun.argoproj.io/metric-name": "release-policy",
+                    "analysisrun.argoproj.io/name": "orders-6c97c4df5-2-2",
+                    "analysisrun.argoproj.io/namespace": "release-system"
+                },
+                "creationTimestamp": "2026-12-11T11:58:53Z",
+                "generation": 1,
+                "labels": {
+                    "analysisrun.argoproj.io/uid": "7d8983bf-cccb-4eaa-8f86-c1e90225d221"
+                },
+                "name": "7d8983bf-cccb-4eaa-8f86-c1e90225d221.release-policy.1",
+                "namespace": "release-system",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "argoproj.io/v1alpha1",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "AnalysisRun",
+                        "name": "orders-6c97c4df5-2-2",
+                        "uid": "7d8983bf-cccb-4eaa-8f86-c1e90225d221"
+                    }
+                ],
+                "resourceVersion": "2691",
+                "uid": "04f3b2a9-b8ec-42ec-b59c-0804a8743906"
+            },
+            "spec": {
+                "activeDeadlineSeconds": 660,
+                "backoffLimit": 0,
+                "completionMode": "NonIndexed",
+                "completions": 1,
+                "manualSelector": false,
+                "parallelism": 1,
+                "podReplacementPolicy": "TerminatingOrFailed",
+                "selector": {
+                    "matchLabels": {
+                        "batch.kubernetes.io/controller-uid": "04f3b2a9-b8ec-42ec-b59c-0804a8743906"
+                    }
+                },
+                "suspend": false,
+                "template": {
+                    "metadata": {
+                        "labels": {
+                            "analysisrun.argoproj.io/uid": "7d8983bf-cccb-4eaa-8f86-c1e90225d221",
+                            "app.kubernetes.io/name": "release-analysis",
+                            "app.kubernetes.io/part-of": "release-controller",
+                            "batch.kubernetes.io/controller-uid": "04f3b2a9-b8ec-42ec-b59c-0804a8743906",
+                            "batch.kubernetes.io/job-name": "7d8983bf-cccb-4eaa-8f86-c1e90225d221.release-policy.1",
+                            "controller-uid": "04f3b2a9-b8ec-42ec-b59c-0804a8743906",
+                            "job-name": "7d8983bf-cccb-4eaa-8f86-c1e90225d221.release-policy.1"
+                        }
+                    },
+                    "spec": {
+                        "automountServiceAccountToken": false,
+                        "containers": [
+                            {
+                                "command": [
+                                    "/bin/sh",
+                                    "-ec",
+                                    ": \"${JOB_NAME:?missing job label}\" \"${RUN_NAMESPACE:?missing namespace}\"\necho \"Checking ${APPLICATION} stage=${STAGE} rollout=${ROLLOUT_UID} generation=${ROLLOUT_GENERATION} cohort=${STABLE_HASH}/${CANDIDATE_HASH}\"\nendpoint=\"${GATE_URL}/internal/releases/${RELEASE_ID}/stages/${STAGE}/decision\"\nwhile :; do\n  response=\"$(curl -fsS --max-time 4 --get \\\n    --data-urlencode \"jobName=${JOB_NAME}\" \\\n    --data-urlencode \"namespace=${RUN_NAMESPACE}\" \\\n    -H \"Authorization: Bearer ${GATE_TOKEN}\" \"${endpoint}\" 2\u003e/dev/null)\" || response=\"\"\n  status=\"$(printf '%s' \"${response}\" | sed -n 's/.*\"status\"[[:space:]]*:[[:space:]]*\"\\([A-Z]*\\)\".*/\\1/p')\"\n  case \"${status}\" in\n    PASS) printf '%s\\n' \"${response}\"; exit 0 ;;\n    FAIL) printf '%s\\n' \"${response}\"; exit 1 ;;\n  esac\n  sleep 3\ndone\n"
+                                ],
+                                "env": [
+                                    {
+                                        "name": "RELEASE_ID",
+                                        "value": "b437ebc1-e0b9-47e6-a5f0-bfa1fe10a1f3"
+                                    },
+                                    {
+                                        "name": "STAGE",
+                                        "value": "5"
+                                    },
+                                    {
+                                        "name": "APPLICATION",
+                                        "value": "orders"
+                                    },
+                                    {
+                                        "name": "ROLLOUT_UID",
+                                        "value": "5eab6be3-bab9-4b81-beb2-6a9fa244bdde"
+                                    },
+                                    {
+                                        "name": "ROLLOUT_GENERATION",
+                                        "value": "4"
+                                    },
+                                    {
+                                        "name": "STABLE_HASH",
+                                        "value": "7664459bf6"
+                                    },
+                                    {
+                                        "name": "CANDIDATE_HASH",
+                                        "value": "6c97c4df5"
+                                    },
+                                    {
+                                        "name": "GATE_URL",
+                                        "value": "http://control-plane.release-system.svc:8080"
+                                    },
+                                    {
+                                        "name": "JOB_NAME",
+                                        "valueFrom": {
+                                            "fieldRef": {
+                                                "apiVersion": "v1",
+                                                "fieldPath": "metadata.labels['batch.kubernetes.io/job-name']"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "name": "RUN_NAMESPACE",
+                                        "valueFrom": {
+                                            "fieldRef": {
+                                                "apiVersion": "v1",
+                                                "fieldPath": "metadata.namespace"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "name": "GATE_TOKEN",
+                                        "valueFrom": {
+                                            "secretKeyRef": {
+                                                "key": "gate-token",
+                                                "name": "release-auth"
+                                            }
+                                        }
+                                    }
+                                ],
+                                "image": "release-controller/control-plane:stable",
+                                "imagePullPolicy": "IfNotPresent",
+                                "name": "gate",
+                                "resources": {
+                                    "limits": {
+                                        "cpu": "200m",
+                                        "memory": "64Mi"
+                                    },
+                                    "requests": {
+                                        "cpu": "25m",
+                                        "memory": "24Mi"
+                                    }
+                                },
+                                "securityContext": {
+                                    "allowPrivilegeEscalation": false,
+                                    "capabilities": {
+                                        "drop": [
+                                            "ALL"
+                                        ]
+                                    },
+                                    "readOnlyRootFilesystem": true
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File"
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "restartPolicy": "Never",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {
+                            "runAsGroup": 10001,
+                            "runAsNonRoot": true,
+                            "runAsUser": 10001,
+                            "seccompProfile": {
+                                "type": "RuntimeDefault"
+                            }
+                        },
+                        "terminationGracePeriodSeconds": 30
+                    }
+                }
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastProbeTime": "2026-12-11T12:01:44Z",
+                        "lastTransitionTime": "2026-12-11T12:01:44Z",
+                        "message": "Job has reached the specified backoff limit",
+                        "reason": "BackoffLimitExceeded",
+                        "status": "True",
+                        "type": "FailureTarget"
+                    },
+                    {
+                        "lastProbeTime": "2026-12-11T12:01:45Z",
+                        "lastTransitionTime": "2026-12-11T12:01:45Z",
+                        "message": "Job has reached the specified backoff limit",
+                        "reason": "BackoffLimitExceeded",
+                        "status": "True",
+                        "type": "Failed"
+                    }
+                ],
+                "failed": 1,
+                "ready": 0,
+                "startTime": "2026-12-11T11:58:54Z",
+                "terminating": 0,
+                "uncountedTerminatedPods": {}
+            }
+        },
+        {
+            "apiVersion": "batch/v1",
+            "kind": "Job",
+            "metadata": {
+                "annotations": {
+                    "analysisrun.argoproj.io/metric-name": "release-policy",
+                    "analysisrun.argoproj.io/name": "orders-56c78b7d7c-4-2",
+                    "analysisrun.argoproj.io/namespace": "release-system"
+                },
+                "creationTimestamp": "2026-12-11T12:05:58Z",
+                "generation": 1,
+                "labels": {
+                    "analysisrun.argoproj.io/uid": "89e92f15-5682-4adb-92c3-e51342e6a434"
+                },
+                "name": "89e92f15-5682-4adb-92c3-e51342e6a434.release-policy.1",
+                "namespace": "release-system",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "argoproj.io/v1alpha1",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "AnalysisRun",
+                        "name": "orders-56c78b7d7c-4-2",
+                        "uid": "89e92f15-5682-4adb-92c3-e51342e6a434"
+                    }
+                ],
+                "resourceVersion": "4915",
+                "uid": "20be2ade-500c-4cd9-853f-dd2befa17c66"
+            },
+            "spec": {
+                "activeDeadlineSeconds": 130,
+                "backoffLimit": 0,
+                "completionMode": "NonIndexed",
+                "completions": 1,
+                "manualSelector": false,
+                "parallelism": 1,
+                "podReplacementPolicy": "TerminatingOrFailed",
+                "selector": {
+                    "matchLabels": {
+                        "batch.kubernetes.io/controller-uid": "20be2ade-500c-4cd9-853f-dd2befa17c66"
+                    }
+                },
+                "suspend": false,
+                "template": {
+                    "metadata": {
+                        "labels": {
+                            "analysisrun.argoproj.io/uid": "89e92f15-5682-4adb-92c3-e51342e6a434",
+                            "app.kubernetes.io/name": "release-analysis",
+                            "app.kubernetes.io/part-of": "release-controller",
+                            "batch.kubernetes.io/controller-uid": "20be2ade-500c-4cd9-853f-dd2befa17c66",
+                            "batch.kubernetes.io/job-name": "89e92f15-5682-4adb-92c3-e51342e6a434.release-policy.1",
+                            "controller-uid": "20be2ade-500c-4cd9-853f-dd2befa17c66",
+                            "job-name": "89e92f15-5682-4adb-92c3-e51342e6a434.release-policy.1"
+                        }
+                    },
+                    "spec": {
+                        "automountServiceAccountToken": false,
+                        "containers": [
+                            {
+                                "command": [
+                                    "/bin/sh",
+                                    "-ec",
+                                    ": \"${JOB_NAME:?missing job label}\" \"${RUN_NAMESPACE:?missing namespace}\"\necho \"Checking ${APPLICATION} stage=${STAGE} rollout=${ROLLOUT_UID} generation=${ROLLOUT_GENERATION} cohort=${STABLE_HASH}/${CANDIDATE_HASH}\"\nendpoint=\"${GATE_URL}/internal/releases/${RELEASE_ID}/stages/${STAGE}/decision\"\nwhile :; do\n  response=\"$(curl -fsS --max-time 4 --get \\\n    --data-urlencode \"jobName=${JOB_NAME}\" \\\n    --data-urlencode \"namespace=${RUN_NAMESPACE}\" \\\n    -H \"Authorization: Bearer ${GATE_TOKEN}\" \"${endpoint}\" 2\u003e/dev/null)\" || response=\"\"\n  status=\"$(printf '%s' \"${response}\" | sed -n 's/.*\"status\"[[:space:]]*:[[:space:]]*\"\\([A-Z]*\\)\".*/\\1/p')\"\n  case \"${status}\" in\n    PASS) printf '%s\\n' \"${response}\"; exit 0 ;;\n    FAIL) printf '%s\\n' \"${response}\"; exit 1 ;;\n  esac\n  sleep 3\ndone\n"
+                                ],
+                                "env": [
+                                    {
+                                        "name": "RELEASE_ID",
+                                        "value": "7696d88a-754a-45ac-bb4f-35ad389d7813"
+                                    },
+                                    {
+                                        "name": "STAGE",
+                                        "value": "5"
+                                    },
+                                    {
+                                        "name": "APPLICATION",
+                                        "value": "orders"
+                                    },
+                                    {
+                                        "name": "ROLLOUT_UID",
+                                        "value": "5eab6be3-bab9-4b81-beb2-6a9fa244bdde"
+                                    },
+                                    {
+                                        "name": "ROLLOUT_GENERATION",
+                                        "value": "9"
+                                    },
+                                    {
+                                        "name": "STABLE_HASH",
+                                        "value": "7664459bf6"
+                                    },
+                                    {
+                                        "name": "CANDIDATE_HASH",
+                                        "value": "56c78b7d7c"
+                                    },
+                                    {
+                                        "name": "GATE_URL",
+                                        "value": "http://control-plane.release-system.svc:8080"
+                                    },
+                                    {
+                                        "name": "JOB_NAME",
+                                        "valueFrom": {
+                                            "fieldRef": {
+                                                "apiVersion": "v1",
+                                                "fieldPath": "metadata.labels['batch.kubernetes.io/job-name']"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "name": "RUN_NAMESPACE",
+                                        "valueFrom": {
+                                            "fieldRef": {
+                                                "apiVersion": "v1",
+                                                "fieldPath": "metadata.namespace"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "name": "GATE_TOKEN",
+                                        "valueFrom": {
+                                            "secretKeyRef": {
+                                                "key": "gate-token",
+                                                "name": "release-auth"
+                                            }
+                                        }
+                                    }
+                                ],
+                                "image": "release-controller/control-plane:stable",
+                                "imagePullPolicy": "IfNotPresent",
+                                "name": "gate",
+                                "resources": {
+                                    "limits": {
+                                        "cpu": "200m",
+                                        "memory": "64Mi"
+                                    },
+                                    "requests": {
+                                        "cpu": "25m",
+                                        "memory": "24Mi"
+                                    }
+                                },
+                                "securityContext": {
+                                    "allowPrivilegeEscalation": false,
+                                    "capabilities": {
+                                        "drop": [
+                                            "ALL"
+                                        ]
+                                    },
+                                    "readOnlyRootFilesystem": true
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File"
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "restartPolicy": "Never",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {
+                            "runAsGroup": 10001,
+                            "runAsNonRoot": true,
+                            "runAsUser": 10001,
+                            "seccompProfile": {
+                                "type": "RuntimeDefault"
+                            }
+                        },
+                        "terminationGracePeriodSeconds": 30
+                    }
+                }
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastProbeTime": "2026-12-11T12:08:08Z",
+                        "lastTransitionTime": "2026-12-11T12:08:08Z",
+                        "message": "Job was active longer than specified deadline",
+                        "reason": "DeadlineExceeded",
+                        "status": "True",
+                        "type": "FailureTarget"
+                    },
+                    {
+                        "lastProbeTime": "2026-12-11T12:08:41Z",
+                        "lastTransitionTime": "2026-12-11T12:08:41Z",
+                        "message": "Job was active longer than specified deadline",
+                        "reason": "DeadlineExceeded",
+                        "status": "True",
+                        "type": "Failed"
+                    }
+                ],
+                "failed": 1,
+                "ready": 0,
+                "startTime": "2026-12-11T12:05:58Z",
+                "terminating": 0,
+                "uncountedTerminatedPods": {}
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}

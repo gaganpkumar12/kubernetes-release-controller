@@ -1,0 +1,12 @@
+environment: production
+cell: cell-01
+image:
+  repository: ""
+  digest: ""
+databaseSecret: release-control-db
+routing:
+  mode: alb
+  traefikUrl: ""
+argo:
+  applicationPrefix: production-cell-01
+  namespace: argocd

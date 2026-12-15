@@ -1,0 +1,12 @@
+environment: sandbox
+cell: cell-01
+image:
+  repository: ""
+  digest: ""
+databaseSecret: release-control-db
+routing:
+  mode: alb
+  traefikUrl: ""
+argo:
+  applicationPrefix: sandbox-cell-01
+  namespace: argocd

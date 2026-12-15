@@ -1,0 +1,10 @@
+apiVersion: v2
+name: fulfillment
+description: Release controller fulfillment workload
+version: 0.1.0
+appVersion: "0.1.0"
+type: application
+dependencies:
+  - name: release-common
+    version: "0.1.0"
+    repository: file://../release-common

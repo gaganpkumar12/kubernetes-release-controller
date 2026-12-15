@@ -1,0 +1,6 @@
+stable
+{"order_id":"kind-retry-stable","status":"ACCEPTED","accepted_at":"2026-12-11T11:59:52.133888Z"}
+HTTP 200
+canary
+{"order_id":"kind-retry-canary","status":"ACCEPTED","accepted_at":"2026-12-11T11:59:58.306217Z"}
+HTTP 200

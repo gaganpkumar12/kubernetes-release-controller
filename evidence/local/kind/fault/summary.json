@@ -1,0 +1,21 @@
+{
+  "stageWeight": 5,
+  "httpStatusBothRevisions": 200,
+  "candidateBusiness": {
+    "attempted": 130,
+    "unavailable": 0,
+    "wrongRevision": 0,
+    "completedByDeadline": 0
+  },
+  "stableBusiness": {
+    "attempted": 130,
+    "unavailable": 0,
+    "wrongRevision": 0,
+    "completedByDeadline": 130
+  },
+  "acceptedToDecisionSeconds": 100.00914,
+  "decisionToStableTrafficSeconds": 18.644732,
+  "revertCommit": "4c0a00d5d659847097dd60c3d34a13ba7323ecec",
+  "twoForcedSyncsConfirmed": true,
+  "httpEvidenceWindowAvailable": false
+}

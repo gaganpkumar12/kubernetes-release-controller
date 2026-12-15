@@ -1,0 +1,67 @@
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "addressType": "IPv4",
+            "apiVersion": "discovery.k8s.io/v1",
+            "endpoints": [
+                {
+                    "addresses": [
+                        "10.244.0.28"
+                    ],
+                    "conditions": {
+                        "ready": false,
+                        "serving": false,
+                        "terminating": false
+                    },
+                    "nodeName": "release-controller-promotion-control-plane",
+                    "targetRef": {
+                        "kind": "Pod",
+                        "name": "prometheus-5cd4b5849b-cm2cf",
+                        "namespace": "monitoring",
+                        "uid": "2597fb58-1b2b-42d3-afe6-50c07dad870c"
+                    }
+                }
+            ],
+            "kind": "EndpointSlice",
+            "metadata": {
+                "annotations": {
+                    "endpoints.kubernetes.io/last-change-trigger-time": "2026-12-11T13:24:17Z"
+                },
+                "creationTimestamp": "2026-12-11T13:07:35Z",
+                "generateName": "prometheus-",
+                "generation": 6,
+                "labels": {
+                    "app.kubernetes.io/managed-by": "Helm",
+                    "endpointslice.kubernetes.io/managed-by": "endpointslice-controller.k8s.io",
+                    "kubernetes.io/service-name": "prometheus"
+                },
+                "name": "prometheus-6xqw2",
+                "namespace": "monitoring",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "v1",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "Service",
+                        "name": "prometheus",
+                        "uid": "7774d0f8-84f8-4fa8-9032-5c43bb2c7ada"
+                    }
+                ],
+                "resourceVersion": "3767",
+                "uid": "0d8810f8-133b-4512-87c0-56dbd572711a"
+            },
+            "ports": [
+                {
+                    "name": "http",
+                    "port": 9090,
+                    "protocol": "TCP"
+                }
+            ]
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}

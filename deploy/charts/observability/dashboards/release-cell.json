@@ -1,0 +1,146 @@
+{
+  "title": "Release cell",
+  "uid": "release-cell",
+  "schemaVersion": 40,
+  "time": {
+    "from": "now-30m",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Orders HTTP requests per second",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "release-prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (revision) (rate(orders_http_request_duration_seconds_count[1m]))"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Orders HTTP 5xx responses per second",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "release-prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (revision) (rate(orders_http_request_duration_seconds_count{status=~\"5..\"}[1m]))"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Orders HTTP p95 by revision",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "release-prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "histogram_quantile(0.95, sum by (le, revision) (rate(orders_http_request_duration_seconds_bucket[1m])))"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Release decision windows",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "release-prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (application, state) (increase(release_gate_decisions_total[5m]))"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Scrape availability",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "release-prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 16
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "min by (app) (up{job=\"release-cell\"})"
+        }
+      ]
+    }
+  ]
+}

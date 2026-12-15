@@ -1,0 +1,67 @@
+[
+  {
+    "attempt": "kind-attempt",
+    "releaseId": "f3542cb0-f118-46ae-bf9e-97b3415fc2a1",
+    "policyVersion": "standard-v1",
+    "stage": 5,
+    "statusAtCapture": "WAITING_FOR_SAMPLES",
+    "offered": 117600,
+    "sent": 15681,
+    "routerObserved": 15681,
+    "routerObservedByService": {
+      "release-system-orders-stable-8080@kubernetescrd": 14897,
+      "release-system-orders-canary-8080@kubernetescrd": 784
+    },
+    "candidateHttpSamplesInRecordedWindows": [
+      72,
+      126,
+      86,
+      133,
+      96
+    ],
+    "candidateHttpMinimumPerWindow": 500
+  },
+  {
+    "attempt": "k3s-attempt",
+    "releaseId": "301743e8-c621-4653-b555-4764ce854b20",
+    "policyVersion": "standard-v1",
+    "stage": 5,
+    "statusAtCapture": "WAITING_FOR_SAMPLES",
+    "offered": 128639,
+    "sent": 64547,
+    "routerObserved": 64546,
+    "routerObservedByService": {
+      "release-system-orders-stable-8080@kubernetescrd": 61319,
+      "release-system-orders-canary-8080@kubernetescrd": 3227
+    },
+    "candidateHttpSamplesInRecordedWindows": [
+      327,
+      299,
+      257,
+      320,
+      347,
+      287
+    ],
+    "candidateHttpMinimumPerWindow": 500
+  },
+  {
+    "attempt": "vm-database-attempt",
+    "releaseId": "ade06312-775f-4f95-8702-2a7db9a5c0e2",
+    "policyVersion": "standard-v1",
+    "stage": 5,
+    "statusAtCapture": "WAITING_FOR_SAMPLES",
+    "offered": 38446,
+    "sent": 14783,
+    "routerObserved": 14783,
+    "routerObservedByService": {
+      "release-system-orders-stable-8080@kubernetescrd": 14044,
+      "release-system-orders-canary-8080@kubernetescrd": 739
+    },
+    "candidateHttpSamplesInRecordedWindows": [
+      248,
+      215,
+      238
+    ],
+    "candidateHttpMinimumPerWindow": 500
+  }
+]

@@ -1,0 +1,6 @@
+dependencies:
+- name: release-common
+  repository: file://../release-common
+  version: 0.1.0
+digest: sha256:2613f1a9ba366ffda890f56eff1b99689aa969005f8891d9aa8b7c00045d77a3
+generated: "2026-12-11T16:50:32.520699+05:30"

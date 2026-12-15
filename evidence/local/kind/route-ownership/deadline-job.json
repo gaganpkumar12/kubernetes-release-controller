@@ -1,0 +1,30 @@
+[
+  {
+    "name": "f38bbc4a-c947-45b5-a70b-a21ba025a26f.release-policy.1",
+    "status": {
+      "conditions": [
+        {
+          "lastProbeTime": "2026-12-11T13:42:03Z",
+          "lastTransitionTime": "2026-12-11T13:42:03Z",
+          "message": "Job was active longer than specified deadline",
+          "reason": "DeadlineExceeded",
+          "status": "True",
+          "type": "FailureTarget"
+        },
+        {
+          "lastProbeTime": "2026-12-11T13:42:34Z",
+          "lastTransitionTime": "2026-12-11T13:42:34Z",
+          "message": "Job was active longer than specified deadline",
+          "reason": "DeadlineExceeded",
+          "status": "True",
+          "type": "Failed"
+        }
+      ],
+      "failed": 1,
+      "ready": 0,
+      "startTime": "2026-12-11T13:39:03Z",
+      "terminating": 0,
+      "uncountedTerminatedPods": {}
+    }
+  }
+]

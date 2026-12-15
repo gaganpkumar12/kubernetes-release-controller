@@ -1,0 +1,5 @@
+Captured 2026-12-11T11:49:05Z
+Deleting cluster "release-controller-x20" ...
+Deleted nodes: ["release-controller-x20-control-plane"]
+No kind clusters found.
+Verified dedicated cluster and node absent.

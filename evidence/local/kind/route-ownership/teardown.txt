@@ -1,0 +1,3 @@
+Deleting cluster "release-controller-ownership" ...
+Deleted nodes: ["release-controller-ownership-control-plane"]
+No kind clusters found.

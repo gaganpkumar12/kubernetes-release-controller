@@ -1,0 +1,131 @@
+{
+  "metadata": {
+    "name": "orders-865785c4cf-pbd6m",
+    "uid": "c82188df-ef75-492a-b851-3252293f67bf",
+    "labels": {
+      "app.kubernetes.io/name": "orders",
+      "app.kubernetes.io/part-of": "release-controller",
+      "release-controller.io/cell": "cell-01",
+      "rollouts-pod-template-hash": "865785c4cf"
+    }
+  },
+  "status": {
+    "allocatedResources": {
+      "cpu": "1",
+      "memory": "192Mi"
+    },
+    "conditions": [
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-11T13:09:54Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "PodReadyToStartContainers"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-11T13:09:53Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "Initialized"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-11T13:27:00Z",
+        "message": "containers with unready status: [orders]",
+        "observedGeneration": 1,
+        "reason": "ContainersNotReady",
+        "status": "False",
+        "type": "Ready"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-11T13:27:00Z",
+        "message": "containers with unready status: [orders]",
+        "observedGeneration": 1,
+        "reason": "ContainersNotReady",
+        "status": "False",
+        "type": "ContainersReady"
+      },
+      {
+        "lastProbeTime": null,
+        "lastTransitionTime": "2026-12-11T13:09:53Z",
+        "observedGeneration": 1,
+        "status": "True",
+        "type": "PodScheduled"
+      }
+    ],
+    "containerStatuses": [
+      {
+        "allocatedResources": {
+          "cpu": "1",
+          "memory": "192Mi"
+        },
+        "containerID": "containerd://3149fcb8a79c1ba21edbeb60551bd93731dfcda182638f28a127b665a5378acd",
+        "image": "docker.io/release-controller/orders:stable",
+        "imageID": "docker.io/library/import-2026-12-11@sha256:10184ca56009c00d8d61272c23db69a90da99643a7c792df2645bf9243718930",
+        "lastState": {},
+        "name": "orders",
+        "ready": false,
+        "resources": {
+          "limits": {
+            "cpu": "3",
+            "memory": "576Mi"
+          },
+          "requests": {
+            "cpu": "1",
+            "memory": "192Mi"
+          }
+        },
+        "restartCount": 0,
+        "started": true,
+        "state": {
+          "running": {
+            "startedAt": "2026-12-11T13:09:54Z"
+          }
+        },
+        "user": {
+          "linux": {
+            "gid": 10001,
+            "supplementalGroups": [
+              10001
+            ],
+            "uid": 10001
+          }
+        },
+        "volumeMounts": [
+          {
+            "mountPath": "/tmp",
+            "name": "temp"
+          }
+        ]
+      }
+    ],
+    "hostIP": "172.19.0.2",
+    "hostIPs": [
+      {
+        "ip": "172.19.0.2"
+      }
+    ],
+    "observedGeneration": 1,
+    "phase": "Running",
+    "podIP": "10.244.0.17",
+    "podIPs": [
+      {
+        "ip": "10.244.0.17"
+      }
+    ],
+    "qosClass": "Burstable",
+    "resources": {
+      "limits": {
+        "cpu": "3",
+        "memory": "576Mi"
+      },
+      "requests": {
+        "cpu": "975m",
+        "memory": "192Mi"
+      }
+    },
+    "startTime": "2026-12-11T13:09:53Z"
+  }
+}

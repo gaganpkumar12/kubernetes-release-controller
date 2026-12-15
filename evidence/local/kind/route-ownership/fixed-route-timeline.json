@@ -1,0 +1,113 @@
+[
+  {
+    "point": "held",
+    "gitCommit": "a9fcc142a5c798cf80207e3b830eb01265cd19cf",
+    "releaseState": "WAITING_FOR_SAMPLES",
+    "rolloutUid": "5f16b0a2-e5fd-494f-89b3-05e54e255e6f",
+    "rolloutGeneration": 2,
+    "analysisName": "orders-6b7c7f55f6-2-2",
+    "analysisUid": "f38bbc4a-c947-45b5-a70b-a21ba025a26f",
+    "analysisPhase": "Running",
+    "traefikServiceUid": "c9919e55-b8d6-4074-a993-db864793bbdb",
+    "traefikServiceVersion": "1588",
+    "traefikServiceWeights": [
+      {
+        "name": "orders-stable",
+        "port": 8080,
+        "weight": 95
+      },
+      {
+        "name": "orders-canary",
+        "port": 8080,
+        "weight": 5
+      }
+    ],
+    "loadedRoute": {
+      "status": "enabled",
+      "weights": [
+        {
+          "name": "release-system-orders-stable-8080",
+          "weight": 95
+        },
+        {
+          "name": "release-system-orders-canary-8080",
+          "weight": 5
+        }
+      ]
+    }
+  },
+  {
+    "point": "held-after-sync",
+    "gitCommit": "a9fcc142a5c798cf80207e3b830eb01265cd19cf",
+    "releaseState": "WAITING_FOR_SAMPLES",
+    "rolloutUid": "5f16b0a2-e5fd-494f-89b3-05e54e255e6f",
+    "rolloutGeneration": 2,
+    "analysisName": "orders-6b7c7f55f6-2-2",
+    "analysisUid": "f38bbc4a-c947-45b5-a70b-a21ba025a26f",
+    "analysisPhase": "Running",
+    "traefikServiceUid": "c9919e55-b8d6-4074-a993-db864793bbdb",
+    "traefikServiceVersion": "1588",
+    "traefikServiceWeights": [
+      {
+        "name": "orders-stable",
+        "port": 8080,
+        "weight": 95
+      },
+      {
+        "name": "orders-canary",
+        "port": 8080,
+        "weight": 5
+      }
+    ],
+    "loadedRoute": {
+      "status": "enabled",
+      "weights": [
+        {
+          "name": "release-system-orders-stable-8080",
+          "weight": 95
+        },
+        {
+          "name": "release-system-orders-canary-8080",
+          "weight": 5
+        }
+      ]
+    }
+  },
+  {
+    "point": "held-after-restart",
+    "gitCommit": "a9fcc142a5c798cf80207e3b830eb01265cd19cf",
+    "releaseState": "WAITING_FOR_SAMPLES",
+    "rolloutUid": "5f16b0a2-e5fd-494f-89b3-05e54e255e6f",
+    "rolloutGeneration": 2,
+    "analysisName": "orders-6b7c7f55f6-2-2",
+    "analysisUid": "f38bbc4a-c947-45b5-a70b-a21ba025a26f",
+    "analysisPhase": "Running",
+    "traefikServiceUid": "c9919e55-b8d6-4074-a993-db864793bbdb",
+    "traefikServiceVersion": "1588",
+    "traefikServiceWeights": [
+      {
+        "name": "orders-stable",
+        "port": 8080,
+        "weight": 95
+      },
+      {
+        "name": "orders-canary",
+        "port": 8080,
+        "weight": 5
+      }
+    ],
+    "loadedRoute": {
+      "status": "enabled",
+      "weights": [
+        {
+          "name": "release-system-orders-stable-8080",
+          "weight": 95
+        },
+        {
+          "name": "release-system-orders-canary-8080",
+          "weight": 5
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,5 @@
+apiVersion: v2
+name: release-observability
+description: Prometheus scrape discovery and release dashboards for a cell
+version: 0.1.0
+type: application

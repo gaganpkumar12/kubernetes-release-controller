@@ -1,0 +1,2 @@
+{"version":2,"prefix":"bench-ce07226a-0395-4556-bed0-da707e456730-","start":"2026-12-12T14:52:14.109215Z","end":"2026-12-12T14:56:29.109215Z","rate":420,"seconds":255,"offered":107100,
+"dropped_before_dispatch":91782,"p95_client_millis":3387,"http_codes":{"0":1,"200":15317},"cells":[{"cell":"cell-01","posted":15318,"acknowledged":15317}]}

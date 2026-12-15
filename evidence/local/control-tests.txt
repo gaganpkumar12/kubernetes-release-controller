@@ -1,0 +1,6 @@
+Command: make test-policy
+
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.481 s -- in io.releasecontroller.control.ReleaseLedgerIT
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in io.releasecontroller.control.EvidenceAdapterTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in io.releasecontroller.control.PolicyEvaluatorTest
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0

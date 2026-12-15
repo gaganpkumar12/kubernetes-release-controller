@@ -1,0 +1,62 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kind-git
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: kind-git}
+  template:
+    metadata:
+      labels: {app: kind-git}
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile: {type: RuntimeDefault}
+      initContainers:
+        - name: unpack
+          image: busybox:1.37.0
+          command: [sh, -ec, 'if [ -f /snapshot/bundle.tgz ]; then tar -xzf /snapshot/bundle.tgz -C /git; fi']
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          volumeMounts:
+            - {name: git, mountPath: /git}
+            - {name: snapshot, mountPath: /snapshot, readOnly: true}
+          resources:
+            requests: {cpu: 10m, memory: 8Mi}
+            limits: {cpu: 100m, memory: 32Mi}
+      containers:
+        - name: git
+          image: busybox:1.37.0
+          command: [httpd, -f, -p, "8080", -h, /git]
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          ports:
+            - {name: http, containerPort: 8080}
+          volumeMounts:
+            - {name: git, mountPath: /git}
+          resources:
+            requests: {cpu: 10m, memory: 8Mi}
+            limits: {cpu: 100m, memory: 32Mi}
+      volumes:
+        - name: git
+          emptyDir: {sizeLimit: 100Mi}
+        - name: snapshot
+          configMap: {name: kind-git-bundle, optional: true}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: kind-git
+spec:
+  selector: {app: kind-git}
+  ports:
+    - {name: http, port: 8080, targetPort: http}

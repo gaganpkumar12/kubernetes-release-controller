@@ -1,0 +1,5 @@
+apiVersion: v2
+name: release-common
+description: Shared release workload and analysis templates
+version: 0.1.0
+type: library

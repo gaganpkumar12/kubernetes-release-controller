@@ -1,0 +1,4 @@
+idle|Client|ClientRead|32
+idle in transaction|Client|ClientRead|3
+active|||1
+idle in transaction|IO|WalSync|1

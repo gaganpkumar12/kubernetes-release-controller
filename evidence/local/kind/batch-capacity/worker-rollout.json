@@ -1,0 +1,453 @@
+{
+    "apiVersion": "argoproj.io/v1alpha1",
+    "kind": "Rollout",
+    "metadata": {
+        "annotations": {
+            "argocd.argoproj.io/tracking-id": "kind-cell-01-fulfillment:argoproj.io/Rollout:release-system/fulfillment",
+            "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"argoproj.io/v1alpha1\",\"kind\":\"Rollout\",\"metadata\":{\"annotations\":{\"argocd.argoproj.io/tracking-id\":\"kind-cell-01-fulfillment:argoproj.io/Rollout:release-system/fulfillment\",\"release-controller.io/gitops-sha\":\"\",\"release-controller.io/release-id\":\"00000000-0000-0000-0000-000000000000\",\"release-controller.io/revision\":\"sha256:21ece553d93b8cc79d791ad775c504cc0f704a9bfc5cb472beb7ee9189476cd6\"},\"labels\":{\"app.kubernetes.io/name\":\"fulfillment\",\"app.kubernetes.io/part-of\":\"release-controller\",\"release-controller.io/cell\":\"cell-01\"},\"name\":\"fulfillment\",\"namespace\":\"release-system\"},\"spec\":{\"progressDeadlineAbort\":true,\"progressDeadlineSeconds\":2700,\"replicas\":1,\"revisionHistoryLimit\":4,\"rollbackWindow\":{\"revisions\":2},\"selector\":{\"matchLabels\":{\"app.kubernetes.io/name\":\"fulfillment\"}},\"strategy\":{\"canary\":{\"abortScaleDownDelaySeconds\":65,\"canaryService\":\"fulfillment-canary\",\"maxSurge\":\"100%\",\"maxUnavailable\":0,\"scaleDownDelayRevisionLimit\":2,\"scaleDownDelaySeconds\":180,\"stableService\":\"fulfillment-stable\",\"steps\":[{\"setCanaryScale\":{\"weight\":100}},{\"setWeight\":5},{\"analysis\":{\"args\":[{\"name\":\"stage\",\"value\":\"5\"},{\"name\":\"release-id\",\"value\":\"00000000-0000-0000-0000-000000000000\"},{\"name\":\"application\",\"value\":\"fulfillment\"},{\"name\":\"rollout-uid\",\"valueFrom\":{\"fieldRef\":{\"fieldPath\":\"metadata.uid\"}}},{\"name\":\"rollout-generation\",\"valueFrom\":{\"fieldRef\":{\"fieldPath\":\"status.observedGeneration\"}}},{\"name\":\"stable-hash\",\"valueFrom\":{\"podTemplateHashValue\":\"Stable\"}},{\"name\":\"candidate-hash\",\"valueFrom\":{\"podTemplateHashValue\":\"Latest\"}}],\"templates\":[{\"templateName\":\"fulfillment-gate\"}]}},{\"setWeight\":25},{\"analysis\":{\"args\":[{\"name\":\"stage\",\"value\":\"25\"},{\"name\":\"release-id\",\"value\":\"00000000-0000-0000-0000-000000000000\"},{\"name\":\"application\",\"value\":\"fulfillment\"},{\"name\":\"rollout-uid\",\"valueFrom\":{\"fieldRef\":{\"fieldPath\":\"metadata.uid\"}}},{\"name\":\"rollout-generation\",\"valueFrom\":{\"fieldRef\":{\"fieldPath\":\"status.observedGeneration\"}}},{\"name\":\"stable-hash\",\"valueFrom\":{\"podTemplateHashValue\":\"Stable\"}},{\"name\":\"candidate-hash\",\"valueFrom\":{\"podTemplateHashValue\":\"Latest\"}}],\"templates\":[{\"templateName\":\"fulfillment-gate\"}]}},{\"setWeight\":100},{\"analysis\":{\"args\":[{\"name\":\"stage\",\"value\":\"100\"},{\"name\":\"release-id\",\"value\":\"00000000-0000-0000-0000-000000000000\"},{\"name\":\"application\",\"value\":\"fulfillment\"},{\"name\":\"rollout-uid\",\"valueFrom\":{\"fieldRef\":{\"fieldPath\":\"metadata.uid\"}}},{\"name\":\"rollout-generation\",\"valueFrom\":{\"fieldRef\":{\"fieldPath\":\"status.observedGeneration\"}}},{\"name\":\"stable-hash\",\"valueFrom\":{\"podTemplateHashValue\":\"Stable\"}},{\"name\":\"candidate-hash\",\"valueFrom\":{\"podTemplateHashValue\":\"Latest\"}}],\"templates\":[{\"templateName\":\"fulfillment-gate\"}]}}],\"trafficRouting\":{\"traefik\":{\"weightedTraefikServiceName\":\"fulfillment-traffic\"}}}},\"template\":{\"metadata\":{\"annotations\":{\"prometheus.io/path\":\"/actuator/prometheus\",\"prometheus.io/port\":\"8080\",\"prometheus.io/scrape\":\"true\"},\"labels\":{\"app.kubernetes.io/name\":\"fulfillment\",\"app.kubernetes.io/part-of\":\"release-controller\",\"release-controller.io/cell\":\"cell-01\"}},\"spec\":{\"automountServiceAccountToken\":false,\"containers\":[{\"env\":[{\"name\":\"JAVA_TOOL_OPTIONS\",\"value\":\"-XX:ActiveProcessorCount=2 -XX:CICompilerCount=2 -Xms48m -Xmx192m\"},{\"name\":\"APP_REVISION\",\"value\":\"sha256:21ece553d93b8cc79d791ad775c504cc0f704a9bfc5cb472beb7ee9189476cd6\"},{\"name\":\"CELL_ID\",\"value\":\"cell-01\"},{\"name\":\"RELEASE_ENVIRONMENT\",\"value\":\"kind\"},{\"name\":\"MANAGEMENT_ENDPOINT_HEALTH_PROBES_ENABLED\",\"value\":\"true\"},{\"name\":\"MANAGEMENT_ENDPOINT_HEALTH_GROUP_READINESS_INCLUDE\",\"value\":\"readinessState,db\"},{\"name\":\"SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE\",\"value\":\"12\"},{\"name\":\"SPRING_DATASOURCE_PASSWORD\",\"valueFrom\":{\"secretKeyRef\":{\"key\":\"password\",\"name\":\"release-data-db\"}}},{\"name\":\"SPRING_DATASOURCE_URL\",\"valueFrom\":{\"secretKeyRef\":{\"key\":\"url\",\"name\":\"release-data-db\"}}},{\"name\":\"SPRING_DATASOURCE_USERNAME\",\"valueFrom\":{\"secretKeyRef\":{\"key\":\"username\",\"name\":\"release-data-db\"}}},{\"name\":\"PROBE_TOKEN\",\"valueFrom\":{\"secretKeyRef\":{\"key\":\"probe-token\",\"name\":\"release-auth\"}}}],\"image\":\"release-controller/fulfillment:batch\",\"imagePullPolicy\":\"IfNotPresent\",\"livenessProbe\":{\"failureThreshold\":3,\"httpGet\":{\"path\":\"/actuator/health/liveness\",\"port\":\"http\"},\"periodSeconds\":10,\"timeoutSeconds\":5},\"name\":\"fulfillment\",\"ports\":[{\"containerPort\":8080,\"name\":\"http\",\"protocol\":\"TCP\"}],\"readinessProbe\":{\"failureThreshold\":3,\"httpGet\":{\"path\":\"/actuator/health/readiness\",\"port\":\"http\"},\"periodSeconds\":3,\"timeoutSeconds\":5},\"resources\":{\"limits\":{\"cpu\":\"1\",\"memory\":\"768Mi\"},\"requests\":{\"cpu\":\"250m\",\"memory\":\"256Mi\"}},\"securityContext\":{\"allowPrivilegeEscalation\":false,\"capabilities\":{\"drop\":[\"ALL\"]},\"readOnlyRootFilesystem\":true},\"startupProbe\":{\"failureThreshold\":80,\"httpGet\":{\"path\":\"/actuator/health/readiness\",\"port\":\"http\"},\"periodSeconds\":3,\"timeoutSeconds\":5},\"volumeMounts\":[{\"mountPath\":\"/tmp\",\"name\":\"temp\"}]}],\"securityContext\":{\"runAsGroup\":10001,\"runAsNonRoot\":true,\"runAsUser\":10001,\"seccompProfile\":{\"type\":\"RuntimeDefault\"}},\"terminationGracePeriodSeconds\":45,\"volumes\":[{\"emptyDir\":{\"sizeLimit\":\"128Mi\"},\"name\":\"temp\"}]}}}}\n",
+            "release-controller.io/gitops-sha": "",
+            "release-controller.io/release-id": "00000000-0000-0000-0000-000000000000",
+            "release-controller.io/revision": "sha256:21ece553d93b8cc79d791ad775c504cc0f704a9bfc5cb472beb7ee9189476cd6",
+            "rollout.argoproj.io/revision": "1"
+        },
+        "creationTimestamp": "2026-12-11T13:17:58Z",
+        "generation": 1,
+        "labels": {
+            "app.kubernetes.io/name": "fulfillment",
+            "app.kubernetes.io/part-of": "release-controller",
+            "release-controller.io/cell": "cell-01"
+        },
+        "name": "fulfillment",
+        "namespace": "release-system",
+        "resourceVersion": "3148",
+        "uid": "57849f4f-cd6d-449e-ac74-0e440d73a7e9"
+    },
+    "spec": {
+        "progressDeadlineAbort": true,
+        "progressDeadlineSeconds": 2700,
+        "replicas": 1,
+        "revisionHistoryLimit": 4,
+        "rollbackWindow": {
+            "revisions": 2
+        },
+        "selector": {
+            "matchLabels": {
+                "app.kubernetes.io/name": "fulfillment"
+            }
+        },
+        "strategy": {
+            "canary": {
+                "abortScaleDownDelaySeconds": 65,
+                "canaryService": "fulfillment-canary",
+                "maxSurge": "100%",
+                "maxUnavailable": 0,
+                "scaleDownDelayRevisionLimit": 2,
+                "scaleDownDelaySeconds": 180,
+                "stableService": "fulfillment-stable",
+                "steps": [
+                    {
+                        "setCanaryScale": {
+                            "weight": 100
+                        }
+                    },
+                    {
+                        "setWeight": 5
+                    },
+                    {
+                        "analysis": {
+                            "args": [
+                                {
+                                    "name": "stage",
+                                    "value": "5"
+                                },
+                                {
+                                    "name": "release-id",
+                                    "value": "00000000-0000-0000-0000-000000000000"
+                                },
+                                {
+                                    "name": "application",
+                                    "value": "fulfillment"
+                                },
+                                {
+                                    "name": "rollout-uid",
+                                    "valueFrom": {
+                                        "fieldRef": {
+                                            "fieldPath": "metadata.uid"
+                                        }
+                                    }
+                                },
+                                {
+                                    "name": "rollout-generation",
+                                    "valueFrom": {
+                                        "fieldRef": {
+                                            "fieldPath": "status.observedGeneration"
+                                        }
+                                    }
+                                },
+                                {
+                                    "name": "stable-hash",
+                                    "valueFrom": {
+                                        "podTemplateHashValue": "Stable"
+                                    }
+                                },
+                                {
+                                    "name": "candidate-hash",
+                                    "valueFrom": {
+                                        "podTemplateHashValue": "Latest"
+                                    }
+                                }
+                            ],
+                            "templates": [
+                                {
+                                    "templateName": "fulfillment-gate"
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "setWeight": 25
+                    },
+                    {
+                        "analysis": {
+                            "args": [
+                                {
+                                    "name": "stage",
+                                    "value": "25"
+                                },
+                                {
+                                    "name": "release-id",
+                                    "value": "00000000-0000-0000-0000-000000000000"
+                                },
+                                {
+                                    "name": "application",
+                                    "value": "fulfillment"
+                                },
+                                {
+                                    "name": "rollout-uid",
+                                    "valueFrom": {
+                                        "fieldRef": {
+                                            "fieldPath": "metadata.uid"
+                                        }
+                                    }
+                                },
+                                {
+                                    "name": "rollout-generation",
+                                    "valueFrom": {
+                                        "fieldRef": {
+                                            "fieldPath": "status.observedGeneration"
+                                        }
+                                    }
+                                },
+                                {
+                                    "name": "stable-hash",
+                                    "valueFrom": {
+                                        "podTemplateHashValue": "Stable"
+                                    }
+                                },
+                                {
+                                    "name": "candidate-hash",
+                                    "valueFrom": {
+                                        "podTemplateHashValue": "Latest"
+                                    }
+                                }
+                            ],
+                            "templates": [
+                                {
+                                    "templateName": "fulfillment-gate"
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "setWeight": 100
+                    },
+                    {
+                        "analysis": {
+                            "args": [
+                                {
+                                    "name": "stage",
+                                    "value": "100"
+                                },
+                                {
+                                    "name": "release-id",
+                                    "value": "00000000-0000-0000-0000-000000000000"
+                                },
+                                {
+                                    "name": "application",
+                                    "value": "fulfillment"
+                                },
+                                {
+                                    "name": "rollout-uid",
+                                    "valueFrom": {
+                                        "fieldRef": {
+                                            "fieldPath": "metadata.uid"
+                                        }
+                                    }
+                                },
+                                {
+                                    "name": "rollout-generation",
+                                    "valueFrom": {
+                                        "fieldRef": {
+                                            "fieldPath": "status.observedGeneration"
+                                        }
+                                    }
+                                },
+                                {
+                                    "name": "stable-hash",
+                                    "valueFrom": {
+                                        "podTemplateHashValue": "Stable"
+                                    }
+                                },
+                                {
+                                    "name": "candidate-hash",
+                                    "valueFrom": {
+                                        "podTemplateHashValue": "Latest"
+                                    }
+                                }
+                            ],
+                            "templates": [
+                                {
+                                    "templateName": "fulfillment-gate"
+                                }
+                            ]
+                        }
+                    }
+                ],
+                "trafficRouting": {
+                    "traefik": {
+                        "weightedTraefikServiceName": "fulfillment-traffic"
+                    }
+                }
+            }
+        },
+        "template": {
+            "metadata": {
+                "annotations": {
+                    "prometheus.io/path": "/actuator/prometheus",
+                    "prometheus.io/port": "8080",
+                    "prometheus.io/scrape": "true"
+                },
+                "labels": {
+                    "app.kubernetes.io/name": "fulfillment",
+                    "app.kubernetes.io/part-of": "release-controller",
+                    "release-controller.io/cell": "cell-01"
+                }
+            },
+            "spec": {
+                "automountServiceAccountToken": false,
+                "containers": [
+                    {
+                        "env": [
+                            {
+                                "name": "JAVA_TOOL_OPTIONS",
+                                "value": "-XX:ActiveProcessorCount=2 -XX:CICompilerCount=2 -Xms48m -Xmx192m"
+                            },
+                            {
+                                "name": "APP_REVISION",
+                                "value": "sha256:21ece553d93b8cc79d791ad775c504cc0f704a9bfc5cb472beb7ee9189476cd6"
+                            },
+                            {
+                                "name": "CELL_ID",
+                                "value": "cell-01"
+                            },
+                            {
+                                "name": "RELEASE_ENVIRONMENT",
+                                "value": "kind"
+                            },
+                            {
+                                "name": "MANAGEMENT_ENDPOINT_HEALTH_PROBES_ENABLED",
+                                "value": "true"
+                            },
+                            {
+                                "name": "MANAGEMENT_ENDPOINT_HEALTH_GROUP_READINESS_INCLUDE",
+                                "value": "readinessState,db"
+                            },
+                            {
+                                "name": "SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE",
+                                "value": "12"
+                            },
+                            {
+                                "name": "SPRING_DATASOURCE_PASSWORD",
+                                "valueFrom": {
+                                    "secretKeyRef": {
+                                        "key": "password",
+                                        "name": "release-data-db"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "SPRING_DATASOURCE_URL",
+                                "valueFrom": {
+                                    "secretKeyRef": {
+                                        "key": "url",
+                                        "name": "release-data-db"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "SPRING_DATASOURCE_USERNAME",
+                                "valueFrom": {
+                                    "secretKeyRef": {
+                                        "key": "username",
+                                        "name": "release-data-db"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "PROBE_TOKEN",
+                                "valueFrom": {
+                                    "secretKeyRef": {
+                                        "key": "probe-token",
+                                        "name": "release-auth"
+                                    }
+                                }
+                            }
+                        ],
+                        "image": "release-controller/fulfillment:batch",
+                        "imagePullPolicy": "IfNotPresent",
+                        "livenessProbe": {
+                            "failureThreshold": 3,
+                            "httpGet": {
+                                "path": "/actuator/health/liveness",
+                                "port": "http"
+                            },
+                            "periodSeconds": 10,
+                            "timeoutSeconds": 5
+                        },
+                        "name": "fulfillment",
+                        "ports": [
+                            {
+                                "containerPort": 8080,
+                                "name": "http",
+                                "protocol": "TCP"
+                            }
+                        ],
+                        "readinessProbe": {
+                            "failureThreshold": 3,
+                            "httpGet": {
+                                "path": "/actuator/health/readiness",
+                                "port": "http"
+                            },
+                            "periodSeconds": 3,
+                            "timeoutSeconds": 5
+                        },
+                        "resources": {
+                            "limits": {
+                                "cpu": "1",
+                                "memory": "768Mi"
+                            },
+                            "requests": {
+                                "cpu": "250m",
+                                "memory": "256Mi"
+                            }
+                        },
+                        "securityContext": {
+                            "allowPrivilegeEscalation": false,
+                            "capabilities": {
+                                "drop": [
+                                    "ALL"
+                                ]
+                            },
+                            "readOnlyRootFilesystem": true
+                        },
+                        "startupProbe": {
+                            "failureThreshold": 80,
+                            "httpGet": {
+                                "path": "/actuator/health/readiness",
+                                "port": "http"
+                            },
+                            "periodSeconds": 3,
+                            "timeoutSeconds": 5
+                        },
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/tmp",
+                                "name": "temp"
+                            }
+                        ]
+                    }
+                ],
+                "securityContext": {
+                    "runAsGroup": 10001,
+                    "runAsNonRoot": true,
+                    "runAsUser": 10001,
+                    "seccompProfile": {
+                        "type": "RuntimeDefault"
+                    }
+                },
+                "terminationGracePeriodSeconds": 45,
+                "volumes": [
+                    {
+                        "emptyDir": {
+                            "sizeLimit": "128Mi"
+                        },
+                        "name": "temp"
+                    }
+                ]
+            }
+        }
+    },
+    "status": {
+        "HPAReplicas": 1,
+        "availableReplicas": 1,
+        "blueGreen": {},
+        "canary": {
+            "weights": {
+                "canary": {
+                    "podTemplateHash": "5755f87ff8",
+                    "serviceName": "fulfillment-canary",
+                    "weight": 0
+                },
+                "stable": {
+                    "podTemplateHash": "5755f87ff8",
+                    "serviceName": "fulfillment-stable",
+                    "weight": 100
+                }
+            }
+        },
+        "conditions": [
+            {
+                "lastTransitionTime": "2026-12-11T13:17:58Z",
+                "lastUpdateTime": "2026-12-11T13:17:58Z",
+                "message": "RolloutCompleted",
+                "reason": "RolloutCompleted",
+                "status": "True",
+                "type": "Completed"
+            },
+            {
+                "lastTransitionTime": "2026-12-11T13:18:22Z",
+                "lastUpdateTime": "2026-12-11T13:18:22Z",
+                "message": "Rollout is healthy",
+                "reason": "RolloutHealthy",
+                "status": "True",
+                "type": "Healthy"
+            },
+            {
+                "lastTransitionTime": "2026-12-11T13:17:58Z",
+                "lastUpdateTime": "2026-12-11T13:18:22Z",
+                "message": "ReplicaSet \"fulfillment-5755f87ff8\" has successfully progressed.",
+                "reason": "NewReplicaSetAvailable",
+                "status": "True",
+                "type": "Progressing"
+            },
+            {
+                "lastTransitionTime": "2026-12-11T13:18:22Z",
+                "lastUpdateTime": "2026-12-11T13:18:22Z",
+                "message": "Rollout has minimum availability",
+                "reason": "AvailableReason",
+                "status": "True",
+                "type": "Available"
+            }
+        ],
+        "currentPodHash": "5755f87ff8",
+        "currentStepHash": "668c979f75",
+        "currentStepIndex": 7,
+        "observedGeneration": "1",
+        "phase": "Healthy",
+        "readyReplicas": 1,
+        "replicas": 1,
+        "selector": "app.kubernetes.io/name=fulfillment",
+        "stableRS": "5755f87ff8",
+        "updatedReplicas": 1
+    }
+}

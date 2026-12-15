@@ -1,0 +1,64 @@
+apiVersion: policies.kyverno.io/v1
+kind: NamespacedImageValidatingPolicy
+metadata:
+  name: verify-release-images
+  namespace: release-system
+spec:
+  failurePolicy: Fail
+  validationActions: [Deny]
+  webhookConfiguration:
+    timeoutSeconds: 25
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: [v1]
+        operations: [CREATE, UPDATE]
+        resources: [pods, pods/ephemeralcontainers]
+  credentials:
+    providers: [amazon]
+  attestors:
+    - name: publisher
+      cosign:
+        keyless:
+          identities:
+            - issuer: https://token.actions.githubusercontent.com
+              subject: https://github.com/__WORKFLOW_REF__
+  validations:
+    - message: Release image signature must match the protected publishing workflow
+      expression: >-
+        images.containers.map(img, verifyImageSignatures(img, [attestors.publisher])).all(count, count > 0)
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: release-image-digests
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: [v1]
+        operations: [CREATE, UPDATE]
+        resources: [pods, pods/ephemeralcontainers]
+  variables:
+    - name: allImages
+      expression: >-
+        object.spec.containers.map(c, c.image)
+        + (has(object.spec.initContainers) ? object.spec.initContainers.map(c, c.image) : [])
+        + (has(object.spec.ephemeralContainers) ? object.spec.ephemeralContainers.map(c, c.image) : [])
+  validations:
+    - message: Release images must come from the approved ECR repositories with an immutable sha256 digest
+      expression: >-
+        variables.allImages.all(image, image.matches('^__REGISTRY_REGEX__/(release-controller/(orders|fulfillment|control-plane)__SANDBOX_REPOSITORY__)@sha256:[0-9a-f]{64}$'))
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: release-image-digests
+spec:
+  policyName: release-image-digests
+  validationActions: [Deny]
+  matchResources:
+    namespaceSelector:
+      matchLabels:
+        kubernetes.io/metadata.name: release-system

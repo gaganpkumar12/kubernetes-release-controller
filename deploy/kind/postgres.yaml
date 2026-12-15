@@ -1,0 +1,69 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: kind-postgres-init
+data:
+  01-create-control.sql: |
+    CREATE DATABASE release_control;
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: postgres
+spec:
+  serviceName: postgres
+  replicas: 1
+  selector:
+    matchLabels: {app: kind-postgres}
+  template:
+    metadata:
+      labels: {app: kind-postgres}
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: postgres
+          image: postgres:18.2-alpine
+          ports:
+            - {name: postgres, containerPort: 5432}
+          env:
+            - {name: POSTGRES_DB, value: release_orders}
+            - {name: POSTGRES_USER, value: release_demo}
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef: {name: release-data-db, key: password}
+          startupProbe:
+            exec:
+              command: [pg_isready, -h, 127.0.0.1, -U, release_demo, -d, release_orders]
+            periodSeconds: 3
+            timeoutSeconds: 5
+            failureThreshold: 55
+          readinessProbe:
+            exec:
+              command: [pg_isready, -h, 127.0.0.1, -U, release_demo, -d, release_orders]
+            periodSeconds: 5
+            timeoutSeconds: 5
+          resources:
+            requests: {cpu: 250m, memory: 200Mi}
+            limits: {cpu: "2", memory: 1Gi}
+          volumeMounts:
+            - {name: init, mountPath: /docker-entrypoint-initdb.d}
+            - {name: data, mountPath: /var/lib/postgresql}
+      volumes:
+        - name: init
+          configMap: {name: kind-postgres-init}
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+      spec:
+        accessModes: [ReadWriteOnce]
+        resources:
+          requests: {storage: 5Gi}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres
+spec:
+  selector: {app: kind-postgres}
+  ports:
+    - {name: postgres, port: 5432, targetPort: postgres}

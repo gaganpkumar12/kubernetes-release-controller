@@ -1,0 +1,24 @@
+Captured 2026-12-11T11:45:45Z
+NAME                                                           READY   STATUS             RESTARTS        AGE
+coredns-559f6c778d-qtxrv                                       1/1     Running            0               29m
+coredns-559f6c778d-rfzrp                                       1/1     Running            0               29m
+etcd-release-controller-x20-control-plane                      1/1     Running            0               29m
+kindnet-r9rnl                                                  1/1     Running            0               29m
+kube-apiserver-release-controller-x20-control-plane            1/1     Running            1               29m
+kube-controller-manager-release-controller-x20-control-plane   1/1     Running            6 (3m23s ago)   29m
+kube-proxy-wcfjk                                               1/1     Running            0               29m
+kube-scheduler-release-controller-x20-control-plane            0/1     CrashLoopBackOff   6 (91s ago)     29m
+{
+  "desiredGeneration": 3,
+  "observedGeneration": 3,
+  "readyReplicas": 1
+}
+I1211 11:43:40.882786       1 leaderelection.go:258] "Attempting to acquire leader lease..." lock="kube-system/kube-scheduler"
+I1211 11:43:41.004654       1 leaderelection.go:272] "Successfully acquired lease" lock="kube-system/kube-scheduler"
+E1211 11:44:10.280719       1 leaderelection.go:473] "Error retrieving lease lock" err="Get \"https://172.19.0.2:6443/apis/coordination.k8s.io/v1/namespaces/kube-system/leases/kube-scheduler?timeout=5s\": context deadline exceeded" lock="kube-system/kube-scheduler"
+I1211 11:44:10.311266       1 leaderelection.go:304] "Failed to renew lease" lock="kube-system/kube-scheduler" err="context deadline exceeded"
+E1211 11:44:15.447826       1 leaderelection.go:331] "error retrieving resource lock" err="Get \"https://172.19.0.2:6443/apis/coordination.k8s.io/v1/namespaces/kube-system/leases/kube-scheduler?timeout=5s\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)" lock="kube-system/kube-scheduler"
+E1211 11:44:16.966994       1 server.go:337] "Leaderelection lost"
+E1211 11:42:24.335229       1 leaderelection.go:473] "Error retrieving lease lock" err="Get \"https://172.19.0.2:6443/apis/coordination.k8s.io/v1/namespaces/kube-system/leases/kube-controller-manager?timeout=5s\": context deadline exceeded" lock="kube-system/kube-controller-manager"
+I1211 11:42:24.344983       1 leaderelection.go:304] "Failed to renew lease" lock="kube-system/kube-controller-manager" err="context deadline exceeded"
+E1211 11:42:25.300367       1 controllermanager.go:413] "leaderelection lost/stopped"

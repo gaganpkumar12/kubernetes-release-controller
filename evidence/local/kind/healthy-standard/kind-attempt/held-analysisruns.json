@@ -1,0 +1,224 @@
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "apiVersion": "argoproj.io/v1alpha1",
+            "kind": "AnalysisRun",
+            "metadata": {
+                "annotations": {
+                    "rollout.argoproj.io/revision": "2"
+                },
+                "creationTimestamp": "2026-12-12T14:50:22Z",
+                "generation": 19,
+                "labels": {
+                    "app.kubernetes.io/name": "orders",
+                    "rollout-type": "Step",
+                    "rollouts-pod-template-hash": "6b7c7f55f6",
+                    "step-index": "2"
+                },
+                "name": "orders-6b7c7f55f6-2-2",
+                "namespace": "release-system",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "argoproj.io/v1alpha1",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "Rollout",
+                        "name": "orders",
+                        "uid": "1acf2212-fc13-45e5-af00-c7e5d54fb03d"
+                    }
+                ],
+                "resourceVersion": "3019",
+                "uid": "61bf93de-8820-44d7-a1fd-a683b8a2a5d4"
+            },
+            "spec": {
+                "args": [
+                    {
+                        "name": "release-id",
+                        "value": "f3542cb0-f118-46ae-bf9e-97b3415fc2a1"
+                    },
+                    {
+                        "name": "stage",
+                        "value": "5"
+                    },
+                    {
+                        "name": "application",
+                        "value": "orders"
+                    },
+                    {
+                        "name": "rollout-uid",
+                        "value": "1acf2212-fc13-45e5-af00-c7e5d54fb03d"
+                    },
+                    {
+                        "name": "rollout-generation",
+                        "value": "3"
+                    },
+                    {
+                        "name": "stable-hash",
+                        "value": "85ff449fc"
+                    },
+                    {
+                        "name": "candidate-hash",
+                        "value": "6b7c7f55f6"
+                    }
+                ],
+                "metrics": [
+                    {
+                        "consecutiveErrorLimit": 0,
+                        "count": 1,
+                        "failureLimit": 0,
+                        "name": "release-policy",
+                        "provider": {
+                            "job": {
+                                "metadata": {},
+                                "spec": {
+                                    "activeDeadlineSeconds": 660,
+                                    "backoffLimit": 0,
+                                    "template": {
+                                        "metadata": {
+                                            "labels": {
+                                                "app.kubernetes.io/name": "release-analysis",
+                                                "app.kubernetes.io/part-of": "release-controller"
+                                            }
+                                        },
+                                        "spec": {
+                                            "automountServiceAccountToken": false,
+                                            "containers": [
+                                                {
+                                                    "command": [
+                                                        "/bin/sh",
+                                                        "-ec",
+                                                        ": \"${JOB_NAME:?missing job label}\" \"${RUN_NAMESPACE:?missing namespace}\"\necho \"Checking ${APPLICATION} stage=${STAGE} rollout=${ROLLOUT_UID} generation=${ROLLOUT_GENERATION} cohort=${STABLE_HASH}/${CANDIDATE_HASH}\"\nendpoint=\"${GATE_URL}/internal/releases/${RELEASE_ID}/stages/${STAGE}/decision\"\nwhile :; do\n  response=\"$(curl -fsS --max-time 4 --get \\\n    --data-urlencode \"jobName=${JOB_NAME}\" \\\n    --data-urlencode \"namespace=${RUN_NAMESPACE}\" \\\n    -H \"Authorization: Bearer ${GATE_TOKEN}\" \"${endpoint}\" 2\u003e/dev/null)\" || response=\"\"\n  status=\"$(printf '%s' \"${response}\" | sed -n 's/.*\"status\"[[:space:]]*:[[:space:]]*\"\\([A-Z]*\\)\".*/\\1/p')\"\n  case \"${status}\" in\n    PASS) printf '%s\\n' \"${response}\"; exit 0 ;;\n    FAIL) printf '%s\\n' \"${response}\"; exit 1 ;;\n  esac\n  sleep 3\ndone\n"
+                                                    ],
+                                                    "env": [
+                                                        {
+                                                            "name": "RELEASE_ID",
+                                                            "value": "{{args.release-id}}"
+                                                        },
+                                                        {
+                                                            "name": "STAGE",
+                                                            "value": "{{args.stage}}"
+                                                        },
+                                                        {
+                                                            "name": "APPLICATION",
+                                                            "value": "{{args.application}}"
+                                                        },
+                                                        {
+                                                            "name": "ROLLOUT_UID",
+                                                            "value": "{{args.rollout-uid}}"
+                                                        },
+                                                        {
+                                                            "name": "ROLLOUT_GENERATION",
+                                                            "value": "{{args.rollout-generation}}"
+                                                        },
+                                                        {
+                                                            "name": "STABLE_HASH",
+                                                            "value": "{{args.stable-hash}}"
+                                                        },
+                                                        {
+                                                            "name": "CANDIDATE_HASH",
+                                                            "value": "{{args.candidate-hash}}"
+                                                        },
+                                                        {
+                                                            "name": "GATE_URL",
+                                                            "value": "http://control-plane.release-system.svc:8080"
+                                                        },
+                                                        {
+                                                            "name": "JOB_NAME",
+                                                            "valueFrom": {
+                                                                "fieldRef": {
+                                                                    "fieldPath": "metadata.labels['batch.kubernetes.io/job-name']"
+                                                                }
+                                                            }
+                                                        },
+                                                        {
+                                                            "name": "RUN_NAMESPACE",
+                                                            "valueFrom": {
+                                                                "fieldRef": {
+                                                                    "fieldPath": "metadata.namespace"
+                                                                }
+                                                            }
+                                                        },
+                                                        {
+                                                            "name": "GATE_TOKEN",
+                                                            "valueFrom": {
+                                                                "secretKeyRef": {
+                                                                    "key": "gate-token",
+                                                                    "name": "release-auth"
+                                                                }
+                                                            }
+                                                        }
+                                                    ],
+                                                    "image": "release-controller/control-plane:stable",
+                                                    "imagePullPolicy": "IfNotPresent",
+                                                    "name": "gate",
+                                                    "resources": {
+                                                        "limits": {
+                                                            "cpu": "200m",
+                                                            "memory": "64Mi"
+                                                        },
+                                                        "requests": {
+                                                            "cpu": "25m",
+                                                            "memory": "24Mi"
+                                                        }
+                                                    },
+                                                    "securityContext": {
+                                                        "allowPrivilegeEscalation": false,
+                                                        "capabilities": {
+                                                            "drop": [
+                                                                "ALL"
+                                                            ]
+                                                        },
+                                                        "readOnlyRootFilesystem": true
+                                                    }
+                                                }
+                                            ],
+                                            "restartPolicy": "Never",
+                                            "securityContext": {
+                                                "runAsGroup": 10001,
+                                                "runAsNonRoot": true,
+                                                "runAsUser": 10001,
+                                                "seccompProfile": {
+                                                    "type": "RuntimeDefault"
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                ]
+            },
+            "status": {
+                "dryRunSummary": {},
+                "metricResults": [
+                    {
+                        "measurements": [
+                            {
+                                "metadata": {
+                                    "job-name": "61bf93de-8820-44d7-a1fd-a683b8a2a5d4.release-policy.1",
+                                    "job-namespace": "release-system"
+                                },
+                                "phase": "Running",
+                                "resumeAt": "2026-12-12T14:55:05Z",
+                                "startedAt": "2026-12-12T14:50:25Z"
+                            }
+                        ],
+                        "name": "release-policy",
+                        "phase": "Running"
+                    }
+                ],
+                "phase": "Running",
+                "runSummary": {
+                    "count": 1
+                },
+                "startedAt": "2026-12-12T14:50:29Z"
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}

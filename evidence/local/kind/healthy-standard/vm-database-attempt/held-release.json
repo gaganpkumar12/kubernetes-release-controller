@@ -1,0 +1,20 @@
+{
+  "intent": {
+    "cellId": "cell-01",
+    "gitopsSha": "3059841ad421e933049c0932ad1b04075b18faf0",
+    "releaseId": "ade06312-775f-4f95-8702-2a7db9a5c0e2",
+    "schemaMax": 2,
+    "schemaMin": 1,
+    "application": "orders",
+    "environment": "kind",
+    "correlationId": "ade06312-775f-4f95-8702-2a7db9a5c0e2",
+    "policyVersion": "standard-v1",
+    "previousDigest": "sha256:d60b347fe17f62beb5b777ac41ca497d4428b06eb50f76450b83da1bb79b8594",
+    "rollbackDigest": "sha256:d60b347fe17f62beb5b777ac41ca497d4428b06eb50f76450b83da1bb79b8594",
+    "candidateDigest": "sha256:45f1d845373e6187a33d9f244b9fd09121e973fc39b1e1bece8544a6ec3f8a4c",
+    "previousGitopsSha": "77ad13461a0e1dc191fc484e5d194421cb268765"
+  },
+  "status": "WAITING_FOR_SAMPLES",
+  "active": true,
+  "changedAt": "2026-12-12T15:13:21.276301+00:00"
+}

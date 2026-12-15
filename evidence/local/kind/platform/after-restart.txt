@@ -1,0 +1,9 @@
+NAME                                                           READY   STATUS    RESTARTS        AGE
+coredns-559f6c778d-qtxrv                                       0/1     Unknown   0               30m
+coredns-559f6c778d-rfzrp                                       0/1     Unknown   0               30m
+etcd-release-controller-x20-control-plane                      1/1     Running   1 (59s ago)     30m
+kindnet-r9rnl                                                  1/1     Running   1 (59s ago)     30m
+kube-apiserver-release-controller-x20-control-plane            0/1     Running   2 (59s ago)     30m
+kube-controller-manager-release-controller-x20-control-plane   1/1     Running   7 (59s ago)     30m
+kube-proxy-wcfjk                                               1/1     Running   1 (59s ago)     30m
+kube-scheduler-release-controller-x20-control-plane            1/1     Running   7 (2m55s ago)   30m

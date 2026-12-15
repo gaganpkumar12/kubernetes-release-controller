@@ -1,0 +1,2 @@
+{"version":2,"prefix":"bench-d0d842b7-59dc-440c-9f4b-449d7829c684-","start":"2026-12-11T13:19:37.081615Z","end":"2026-12-11T13:21:33.081615Z","rate":400,"seconds":116,"offered":46400,
+"dropped_before_dispatch":28323,"p95_client_millis":1911,"http_codes":{"200":18077},"cells":[{"cell":"cell-01","posted":18077,"acknowledged":18077}]}

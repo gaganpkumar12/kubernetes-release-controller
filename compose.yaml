@@ -1,0 +1,73 @@
+name: release-controller
+x-data: &data
+  SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/release_orders
+  SPRING_DATASOURCE_USERNAME: release_demo
+  SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD:?scripts/compose-local.sh creates the disposable credentials}
+  CELL_ID: cell-1
+  PROBE_TOKEN: ${PROBE_TOKEN:?required}
+  REPAIR_TOKEN: ${REPAIR_TOKEN:?required}
+services:
+  postgres:
+    image: postgres:17.9
+    environment:
+      POSTGRES_USER: release_demo
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?required}
+      POSTGRES_DB: release_orders
+    volumes:
+      - postgres:/var/lib/postgresql/data
+      - ./deploy/compose/postgres-init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U release_demo -d release_orders"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+  orders:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile
+      args: {MODULE: services/orders}
+    environment:
+      <<: *data
+      APP_REVISION: local-orders
+    ports: ["127.0.0.1:${ORDERS_PORT:-8081}:8080"]
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/actuator/health/readiness"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+    depends_on:
+      postgres: {condition: service_healthy}
+  fulfillment:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile
+      args: {MODULE: services/fulfillment}
+    environment:
+      <<: *data
+      APP_REVISION: local-worker
+    ports: ["127.0.0.1:${FULFILLMENT_PORT:-8082}:8080"]
+    depends_on:
+      orders: {condition: service_healthy}
+  control-plane:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile
+      args: {MODULE: control-plane}
+    environment:
+      CONTROL_DB_URL: jdbc:postgresql://postgres:5432/release_control
+      CONTROL_DB_USER: release_demo
+      CONTROL_DB_PASSWORD: ${DB_PASSWORD:?required}
+      RELEASE_TOKEN: ${RELEASE_TOKEN:?required}
+      GATE_TOKEN: ${GATE_TOKEN:?required}
+      OPERATOR_TOKEN: ${OPERATOR_TOKEN:?required}
+      PROMETHEUS_URL: http://prometheus:9090
+    ports: ["127.0.0.1:${CONTROL_PORT:-8083}:8080"]
+    depends_on:
+      postgres: {condition: service_healthy}
+  prometheus:
+    image: prom/prometheus:v3.17.0
+    volumes:
+      - ./deploy/compose/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports: ["127.0.0.1:${PROMETHEUS_PORT:-9090}:9090"]
+volumes:
+  postgres:

@@ -1,0 +1,9 @@
+repository: ""
+ref: main
+environment: sandbox
+cell: cell-01
+destinationNamespace: release-system
+applicationPrefix: sandbox-cell-01
+routingMode: alb
+autoSync: false
+autoscaling: false

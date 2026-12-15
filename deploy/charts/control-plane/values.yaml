@@ -1,0 +1,28 @@
+environment: sandbox
+cell: cell-01
+replicas: 2
+image:
+  repository: release-controller/control-plane
+  digest: ""
+  tag: ""
+  revision: ""
+  pullPolicy: IfNotPresent
+allowLocalImages: false
+databaseSecret: release-control-db
+authSecret: release-auth
+routing:
+  mode: traefik
+  traefikUrl: http://traefik.traefik.svc.cluster.local:8080
+prometheusUrl: http://prometheus.monitoring.svc.cluster.local:9090
+argo:
+  applicationPrefix: ""
+  namespace: argocd
+resources:
+  requests: {cpu: 250m, memory: 256Mi}
+  limits: {cpu: "1", memory: 768Mi}
+jdbcPoolSize: 8
+topologySpread:
+  enabled: true
+  key: topology.kubernetes.io/zone
+emergency:
+  group: ""

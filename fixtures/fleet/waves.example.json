@@ -1,0 +1,26 @@
+{
+  "waves": [
+    [
+      {
+        "cell": "cell-a",
+        "app": "sandbox-cell-a-orders",
+        "argo_context": "student-cell-a",
+        "revision": "1111111111111111111111111111111111111111",
+        "release_id": "00000000-0000-4000-a000-000000000001",
+        "control_url_env": "CELL_A_CONTROL_URL",
+        "token_env": "CELL_A_RELEASE_TOKEN"
+      }
+    ],
+    [
+      {
+        "cell": "cell-b",
+        "app": "sandbox-cell-b-orders",
+        "argo_context": "student-cell-b",
+        "revision": "2222222222222222222222222222222222222222",
+        "release_id": "00000000-0000-4000-a000-000000000002",
+        "control_url_env": "CELL_B_CONTROL_URL",
+        "token_env": "CELL_B_RELEASE_TOKEN"
+      }
+    ]
+  ]
+}

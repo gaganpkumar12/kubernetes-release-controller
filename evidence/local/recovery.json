@@ -1,0 +1,32 @@
+[
+  {
+    "database": "orders",
+    "restore_point_lsn": "0/3000FA0",
+    "restore_point_at": "2026-12-11T13:37:38.834230+00:00",
+    "fault_after_restore_point_at": "2026-12-11T13:37:38.858290+00:00",
+    "restore_point_to_fault_seconds": 0.02406,
+    "restore_start_to_verified_seconds": 0.36656191699999985,
+    "source_ids": [
+      "pitr-23026b8a-8f03-4008-9c3a-02c31dc45325",
+      "pitr-951a9c51-5cda-45d8-9b15-3f8c28f379ef"
+    ],
+    "restored_ids": [
+      "pitr-951a9c51-5cda-45d8-9b15-3f8c28f379ef"
+    ]
+  },
+  {
+    "database": "audit",
+    "restore_point_lsn": "0/3017CC0",
+    "restore_point_at": "2026-12-11T13:37:41.194522+00:00",
+    "fault_after_restore_point_at": "2026-12-11T13:37:41.215197+00:00",
+    "restore_point_to_fault_seconds": 0.020675,
+    "restore_start_to_verified_seconds": 0.25940754199999994,
+    "source_ids": [
+      "16ca19f4-cf4e-4eab-b5e8-d760cf69ea5c",
+      "3604c522-7889-446d-8c10-b0092a495b20"
+    ],
+    "restored_ids": [
+      "16ca19f4-cf4e-4eab-b5e8-d760cf69ea5c"
+    ]
+  }
+]

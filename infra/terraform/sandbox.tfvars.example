@@ -1,0 +1,13 @@
+account_id                  = "123456789012"
+region                      = "ap-south-1"
+environment                 = "sandbox"
+capacity_profile            = "student"
+cell_id                     = "cell-a"
+vpc_cidr                    = "10.64.0.0/16"
+cluster_admin_principal_arn = "arn:aws:iam::123456789012:role/example-eks-bootstrap"
+cluster_api_public_cidrs    = []
+github_repository           = "example/release-controller"
+github_oidc_provider_arn    = "arn:aws:iam::123456789012:oidc-provider/token.actions.githubusercontent.com"
+publish_repositories        = true
+dns_zone_id                 = "ZREPLACEME"
+orders_host                 = "orders-cell-a.sandbox.example.com"

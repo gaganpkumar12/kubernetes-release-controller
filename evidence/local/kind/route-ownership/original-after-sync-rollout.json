@@ -1,0 +1,16 @@
+{
+  "generation": 4,
+  "stage": 2,
+  "weights": {
+    "canary": {
+      "podTemplateHash": "6767d7999b",
+      "serviceName": "orders-canary",
+      "weight": 5
+    },
+    "stable": {
+      "podTemplateHash": "865785c4cf",
+      "serviceName": "orders-stable",
+      "weight": 95
+    }
+  }
+}

@@ -1,0 +1,17 @@
+environment: production
+cell: cell-01
+image:
+  repository: ""
+  digest: ""
+release:
+  id: 00000000-0000-0000-0000-000000000000
+  policyMode: demo
+gate:
+  image:
+    repository: ""
+    digest: ""
+databaseSecret: release-fulfillment-db
+routing:
+  mode: alb
+  host: ""
+  certificateArn: ""

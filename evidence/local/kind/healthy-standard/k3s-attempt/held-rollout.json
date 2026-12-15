@@ -1,0 +1,469 @@
+{
+    "apiVersion": "argoproj.io/v1alpha1",
+    "kind": "Rollout",
+    "metadata": {
+        "annotations": {
+            "argocd.argoproj.io/tracking-id": "kind-cell-01-orders:argoproj.io/Rollout:release-system/orders",
+            "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"argoproj.io/v1alpha1\",\"kind\":\"Rollout\",\"metadata\":{\"annotations\":{\"argocd.argoproj.io/tracking-id\":\"kind-cell-01-orders:argoproj.io/Rollout:release-system/orders\",\"release-controller.io/gitops-sha\":\"\",\"release-controller.io/release-id\":\"301743e8-c621-4653-b555-4764ce854b20\",\"release-controller.io/revision\":\"sha256:45f1d845373e6187a33d9f244b9fd09121e973fc39b1e1bece8544a6ec3f8a4c\"},\"labels\":{\"app.kubernetes.io/name\":\"orders\",\"app.kubernetes.io/part-of\":\"release-controller\",\"release-controller.io/cell\":\"cell-01\"},\"name\":\"orders\",\"namespace\":\"release-system\"},\"spec\":{\"progressDeadlineAbort\":true,\"progressDeadlineSeconds\":2700,\"replicas\":2,\"revisionHistoryLimit\":4,\"rollbackWindow\":{\"revisions\":2},\"selector\":{\"matchLabels\":{\"app.kubernetes.io/name\":\"orders\"}},\"strategy\":{\"canary\":{\"abortScaleDownDelaySeconds\":65,\"canaryService\":\"orders-canary\",\"maxSurge\":\"100%\",\"maxUnavailable\":0,\"scaleDownDelayRevisionLimit\":2,\"scaleDownDelaySeconds\":180,\"stableService\":\"orders-stable\",\"steps\":[{\"setCanaryScale\":{\"weight\":100}},{\"setWeight\":5},{\"analysis\":{\"args\":[{\"name\":\"stage\",\"value\":\"5\"},{\"name\":\"release-id\",\"value\":\"301743e8-c621-4653-b555-4764ce854b20\"},{\"name\":\"application\",\"value\":\"orders\"},{\"name\":\"rollout-uid\",\"valueFrom\":{\"fieldRef\":{\"fieldPath\":\"metadata.uid\"}}},{\"name\":\"rollout-generation\",\"valueFrom\":{\"fieldRef\":{\"fieldPath\":\"status.observedGeneration\"}}},{\"name\":\"stable-hash\",\"valueFrom\":{\"podTemplateHashValue\":\"Stable\"}},{\"name\":\"candidate-hash\",\"valueFrom\":{\"podTemplateHashValue\":\"Latest\"}}],\"templates\":[{\"templateName\":\"orders-gate\"}]}},{\"setWeight\":25},{\"analysis\":{\"args\":[{\"name\":\"stage\",\"value\":\"25\"},{\"name\":\"release-id\",\"value\":\"301743e8-c621-4653-b555-4764ce854b20\"},{\"name\":\"application\",\"value\":\"orders\"},{\"name\":\"rollout-uid\",\"valueFrom\":{\"fieldRef\":{\"fieldPath\":\"metadata.uid\"}}},{\"name\":\"rollout-generation\",\"valueFrom\":{\"fieldRef\":{\"fieldPath\":\"status.observedGeneration\"}}},{\"name\":\"stable-hash\",\"valueFrom\":{\"podTemplateHashValue\":\"Stable\"}},{\"name\":\"candidate-hash\",\"valueFrom\":{\"podTemplateHashValue\":\"Latest\"}}],\"templates\":[{\"templateName\":\"orders-gate\"}]}},{\"setWeight\":100},{\"analysis\":{\"args\":[{\"name\":\"stage\",\"value\":\"100\"},{\"name\":\"release-id\",\"value\":\"301743e8-c621-4653-b555-4764ce854b20\"},{\"name\":\"application\",\"value\":\"orders\"},{\"name\":\"rollout-uid\",\"valueFrom\":{\"fieldRef\":{\"fieldPath\":\"metadata.uid\"}}},{\"name\":\"rollout-generation\",\"valueFrom\":{\"fieldRef\":{\"fieldPath\":\"status.observedGeneration\"}}},{\"name\":\"stable-hash\",\"valueFrom\":{\"podTemplateHashValue\":\"Stable\"}},{\"name\":\"candidate-hash\",\"valueFrom\":{\"podTemplateHashValue\":\"Latest\"}}],\"templates\":[{\"templateName\":\"orders-gate\"}]}}],\"trafficRouting\":{\"traefik\":{\"weightedTraefikServiceName\":\"orders-traffic\"}}}},\"template\":{\"metadata\":{\"annotations\":{\"prometheus.io/path\":\"/actuator/prometheus\",\"prometheus.io/port\":\"8080\",\"prometheus.io/scrape\":\"true\"},\"labels\":{\"app.kubernetes.io/name\":\"orders\",\"app.kubernetes.io/part-of\":\"release-controller\",\"release-controller.io/cell\":\"cell-01\"}},\"spec\":{\"automountServiceAccountToken\":false,\"containers\":[{\"env\":[{\"name\":\"APP_REVISION\",\"value\":\"sha256:45f1d845373e6187a33d9f244b9fd09121e973fc39b1e1bece8544a6ec3f8a4c\"},{\"name\":\"CELL_ID\",\"value\":\"cell-01\"},{\"name\":\"RELEASE_ENVIRONMENT\",\"value\":\"kind\"},{\"name\":\"JAVA_TOOL_OPTIONS\",\"value\":\"-XX:ActiveProcessorCount=2 -XX:CICompilerCount=2 -Xms48m -Xmx144m\"},{\"name\":\"MANAGEMENT_ENDPOINT_HEALTH_PROBES_ENABLED\",\"value\":\"true\"},{\"name\":\"MANAGEMENT_ENDPOINT_HEALTH_GROUP_READINESS_INCLUDE\",\"value\":\"readinessState,db\"},{\"name\":\"SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE\",\"value\":\"12\"},{\"name\":\"SPRING_DATASOURCE_PASSWORD\",\"valueFrom\":{\"secretKeyRef\":{\"key\":\"password\",\"name\":\"release-data-db\"}}},{\"name\":\"SPRING_DATASOURCE_URL\",\"valueFrom\":{\"secretKeyRef\":{\"key\":\"url\",\"name\":\"release-data-db\"}}},{\"name\":\"SPRING_DATASOURCE_USERNAME\",\"valueFrom\":{\"secretKeyRef\":{\"key\":\"username\",\"name\":\"release-data-db\"}}},{\"name\":\"PROBE_TOKEN\",\"valueFrom\":{\"secretKeyRef\":{\"key\":\"probe-token\",\"name\":\"release-auth\"}}},{\"name\":\"SPRING_FLYWAY_ENABLED\",\"value\":\"true\"},{\"name\":\"REPAIR_TOKEN\",\"valueFrom\":{\"secretKeyRef\":{\"key\":\"repair-token\",\"name\":\"release-repair\"}}}],\"image\":\"release-controller/orders:good\",\"imagePullPolicy\":\"IfNotPresent\",\"livenessProbe\":{\"failureThreshold\":3,\"httpGet\":{\"path\":\"/actuator/health/liveness\",\"port\":\"http\"},\"periodSeconds\":10,\"timeoutSeconds\":5},\"name\":\"orders\",\"ports\":[{\"containerPort\":8080,\"name\":\"http\",\"protocol\":\"TCP\"}],\"readinessProbe\":{\"failureThreshold\":3,\"httpGet\":{\"path\":\"/actuator/health/readiness\",\"port\":\"http\"},\"periodSeconds\":3,\"timeoutSeconds\":5},\"resources\":{\"limits\":{\"cpu\":\"3\",\"memory\":\"576Mi\"},\"requests\":{\"cpu\":\"1\",\"memory\":\"192Mi\"}},\"securityContext\":{\"allowPrivilegeEscalation\":false,\"capabilities\":{\"drop\":[\"ALL\"]},\"readOnlyRootFilesystem\":true},\"startupProbe\":{\"failureThreshold\":80,\"httpGet\":{\"path\":\"/actuator/health/readiness\",\"port\":\"http\"},\"periodSeconds\":3,\"timeoutSeconds\":5},\"volumeMounts\":[{\"mountPath\":\"/tmp\",\"name\":\"temp\"}]}],\"securityContext\":{\"runAsGroup\":10001,\"runAsNonRoot\":true,\"runAsUser\":10001,\"seccompProfile\":{\"type\":\"RuntimeDefault\"}},\"terminationGracePeriodSeconds\":45,\"volumes\":[{\"emptyDir\":{\"sizeLimit\":\"128Mi\"},\"name\":\"temp\"}]}}}}\n",
+            "release-controller.io/gitops-sha": "",
+            "release-controller.io/release-id": "301743e8-c621-4653-b555-4764ce854b20",
+            "release-controller.io/revision": "sha256:45f1d845373e6187a33d9f244b9fd09121e973fc39b1e1bece8544a6ec3f8a4c",
+            "rollout.argoproj.io/revision": "2"
+        },
+        "creationTimestamp": "2026-12-12T15:00:30Z",
+        "generation": 2,
+        "labels": {
+            "app.kubernetes.io/name": "orders",
+            "app.kubernetes.io/part-of": "release-controller",
+            "release-controller.io/cell": "cell-01"
+        },
+        "name": "orders",
+        "namespace": "release-system",
+        "resourceVersion": "2139",
+        "uid": "a100c39f-a663-4dae-b744-b1027a9e6ab4"
+    },
+    "spec": {
+        "progressDeadlineAbort": true,
+        "progressDeadlineSeconds": 2700,
+        "replicas": 2,
+        "revisionHistoryLimit": 4,
+        "rollbackWindow": {
+            "revisions": 2
+        },
+        "selector": {
+            "matchLabels": {
+                "app.kubernetes.io/name": "orders"
+            }
+        },
+        "strategy": {
+            "canary": {
+                "abortScaleDownDelaySeconds": 65,
+                "canaryService": "orders-canary",
+                "maxSurge": "100%",
+                "maxUnavailable": 0,
+                "scaleDownDelayRevisionLimit": 2,
+                "scaleDownDelaySeconds": 180,
+                "stableService": "orders-stable",
+                "steps": [
+                    {
+                        "setCanaryScale": {
+                            "weight": 100
+                        }
+                    },
+                    {
+                        "setWeight": 5
+                    },
+                    {
+                        "analysis": {
+                            "args": [
+                                {
+                                    "name": "stage",
+                                    "value": "5"
+                                },
+                                {
+                                    "name": "release-id",
+                                    "value": "301743e8-c621-4653-b555-4764ce854b20"
+                                },
+                                {
+                                    "name": "application",
+                                    "value": "orders"
+                                },
+                                {
+                                    "name": "rollout-uid",
+                                    "valueFrom": {
+                                        "fieldRef": {
+                                            "fieldPath": "metadata.uid"
+                                        }
+                                    }
+                                },
+                                {
+                                    "name": "rollout-generation",
+                                    "valueFrom": {
+                                        "fieldRef": {
+                                            "fieldPath": "status.observedGeneration"
+                                        }
+                                    }
+                                },
+                                {
+                                    "name": "stable-hash",
+                                    "valueFrom": {
+                                        "podTemplateHashValue": "Stable"
+                                    }
+                                },
+                                {
+                                    "name": "candidate-hash",
+                                    "valueFrom": {
+                                        "podTemplateHashValue": "Latest"
+                                    }
+                                }
+                            ],
+                            "templates": [
+                                {
+                                    "templateName": "orders-gate"
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "setWeight": 25
+                    },
+                    {
+                        "analysis": {
+                            "args": [
+                                {
+                                    "name": "stage",
+                                    "value": "25"
+                                },
+                                {
+                                    "name": "release-id",
+                                    "value": "301743e8-c621-4653-b555-4764ce854b20"
+                                },
+                                {
+                                    "name": "application",
+                                    "value": "orders"
+                                },
+                                {
+                                    "name": "rollout-uid",
+                                    "valueFrom": {
+                                        "fieldRef": {
+                                            "fieldPath": "metadata.uid"
+                                        }
+                                    }
+                                },
+                                {
+                                    "name": "rollout-generation",
+                                    "valueFrom": {
+                                        "fieldRef": {
+                                            "fieldPath": "status.observedGeneration"
+                                        }
+                                    }
+                                },
+                                {
+                                    "name": "stable-hash",
+                                    "valueFrom": {
+                                        "podTemplateHashValue": "Stable"
+                                    }
+                                },
+                                {
+                                    "name": "candidate-hash",
+                                    "valueFrom": {
+                                        "podTemplateHashValue": "Latest"
+                                    }
+                                }
+                            ],
+                            "templates": [
+                                {
+                                    "templateName": "orders-gate"
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "setWeight": 100
+                    },
+                    {
+                        "analysis": {
+                            "args": [
+                                {
+                                    "name": "stage",
+                                    "value": "100"
+                                },
+                                {
+                                    "name": "release-id",
+                                    "value": "301743e8-c621-4653-b555-4764ce854b20"
+                                },
+                                {
+                                    "name": "application",
+                                    "value": "orders"
+                                },
+                                {
+                                    "name": "rollout-uid",
+                                    "valueFrom": {
+                                        "fieldRef": {
+                                            "fieldPath": "metadata.uid"
+                                        }
+                                    }
+                                },
+                                {
+                                    "name": "rollout-generation",
+                                    "valueFrom": {
+                                        "fieldRef": {
+                                            "fieldPath": "status.observedGeneration"
+                                        }
+                                    }
+                                },
+                                {
+                                    "name": "stable-hash",
+                                    "valueFrom": {
+                                        "podTemplateHashValue": "Stable"
+                                    }
+                                },
+                                {
+                                    "name": "candidate-hash",
+                                    "valueFrom": {
+                                        "podTemplateHashValue": "Latest"
+                                    }
+                                }
+                            ],
+                            "templates": [
+                                {
+                                    "templateName": "orders-gate"
+                                }
+                            ]
+                        }
+                    }
+                ],
+                "trafficRouting": {
+                    "traefik": {
+                        "weightedTraefikServiceName": "orders-traffic"
+                    }
+                }
+            }
+        },
+        "template": {
+            "metadata": {
+                "annotations": {
+                    "prometheus.io/path": "/actuator/prometheus",
+                    "prometheus.io/port": "8080",
+                    "prometheus.io/scrape": "true"
+                },
+                "labels": {
+                    "app.kubernetes.io/name": "orders",
+                    "app.kubernetes.io/part-of": "release-controller",
+                    "release-controller.io/cell": "cell-01"
+                }
+            },
+            "spec": {
+                "automountServiceAccountToken": false,
+                "containers": [
+                    {
+                        "env": [
+                            {
+                                "name": "APP_REVISION",
+                                "value": "sha256:45f1d845373e6187a33d9f244b9fd09121e973fc39b1e1bece8544a6ec3f8a4c"
+                            },
+                            {
+                                "name": "CELL_ID",
+                                "value": "cell-01"
+                            },
+                            {
+                                "name": "RELEASE_ENVIRONMENT",
+                                "value": "kind"
+                            },
+                            {
+                                "name": "JAVA_TOOL_OPTIONS",
+                                "value": "-XX:ActiveProcessorCount=2 -XX:CICompilerCount=2 -Xms48m -Xmx144m"
+                            },
+                            {
+                                "name": "MANAGEMENT_ENDPOINT_HEALTH_PROBES_ENABLED",
+                                "value": "true"
+                            },
+                            {
+                                "name": "MANAGEMENT_ENDPOINT_HEALTH_GROUP_READINESS_INCLUDE",
+                                "value": "readinessState,db"
+                            },
+                            {
+                                "name": "SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE",
+                                "value": "12"
+                            },
+                            {
+                                "name": "SPRING_DATASOURCE_PASSWORD",
+                                "valueFrom": {
+                                    "secretKeyRef": {
+                                        "key": "password",
+                                        "name": "release-data-db"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "SPRING_DATASOURCE_URL",
+                                "valueFrom": {
+                                    "secretKeyRef": {
+                                        "key": "url",
+                                        "name": "release-data-db"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "SPRING_DATASOURCE_USERNAME",
+                                "valueFrom": {
+                                    "secretKeyRef": {
+                                        "key": "username",
+                                        "name": "release-data-db"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "PROBE_TOKEN",
+                                "valueFrom": {
+                                    "secretKeyRef": {
+                                        "key": "probe-token",
+                                        "name": "release-auth"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "SPRING_FLYWAY_ENABLED",
+                                "value": "true"
+                            },
+                            {
+                                "name": "REPAIR_TOKEN",
+                                "valueFrom": {
+                                    "secretKeyRef": {
+                                        "key": "repair-token",
+                                        "name": "release-repair"
+                                    }
+                                }
+                            }
+                        ],
+                        "image": "release-controller/orders:good",
+                        "imagePullPolicy": "IfNotPresent",
+                        "livenessProbe": {
+                            "failureThreshold": 3,
+                            "httpGet": {
+                                "path": "/actuator/health/liveness",
+                                "port": "http"
+                            },
+                            "periodSeconds": 10,
+                            "timeoutSeconds": 5
+                        },
+                        "name": "orders",
+                        "ports": [
+                            {
+                                "containerPort": 8080,
+                                "name": "http",
+                                "protocol": "TCP"
+                            }
+                        ],
+                        "readinessProbe": {
+                            "failureThreshold": 3,
+                            "httpGet": {
+                                "path": "/actuator/health/readiness",
+                                "port": "http"
+                            },
+                            "periodSeconds": 3,
+                            "timeoutSeconds": 5
+                        },
+                        "resources": {
+                            "limits": {
+                                "cpu": "3",
+                                "memory": "576Mi"
+                            },
+                            "requests": {
+                                "cpu": "1",
+                                "memory": "192Mi"
+                            }
+                        },
+                        "securityContext": {
+                            "allowPrivilegeEscalation": false,
+                            "capabilities": {
+                                "drop": [
+                                    "ALL"
+                                ]
+                            },
+                            "readOnlyRootFilesystem": true
+                        },
+                        "startupProbe": {
+                            "failureThreshold": 80,
+                            "httpGet": {
+                                "path": "/actuator/health/readiness",
+                                "port": "http"
+                            },
+                            "periodSeconds": 3,
+                            "timeoutSeconds": 5
+                        },
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/tmp",
+                                "name": "temp"
+                            }
+                        ]
+                    }
+                ],
+                "securityContext": {
+                    "runAsGroup": 10001,
+                    "runAsNonRoot": true,
+                    "runAsUser": 10001,
+                    "seccompProfile": {
+                        "type": "RuntimeDefault"
+                    }
+                },
+                "terminationGracePeriodSeconds": 45,
+                "volumes": [
+                    {
+                        "emptyDir": {
+                            "sizeLimit": "128Mi"
+                        },
+                        "name": "temp"
+                    }
+                ]
+            }
+        }
+    },
+    "status": {
+        "HPAReplicas": 4,
+        "blueGreen": {},
+        "canary": {
+            "currentStepAnalysisRunStatus": {
+                "name": "orders-54544ff598-2-2",
+                "status": "Running"
+            },
+            "weights": {
+                "canary": {
+                    "podTemplateHash": "54544ff598",
+                    "serviceName": "orders-canary",
+                    "weight": 5
+                },
+                "stable": {
+                    "podTemplateHash": "764dc7c59",
+                    "serviceName": "orders-stable",
+                    "weight": 95
+                }
+            }
+        },
+        "conditions": [
+            {
+                "lastTransitionTime": "2026-12-12T15:02:10Z",
+                "lastUpdateTime": "2026-12-12T15:02:10Z",
+                "message": "Rollout is not healthy",
+                "reason": "RolloutHealthy",
+                "status": "False",
+                "type": "Healthy"
+            },
+            {
+                "lastTransitionTime": "2026-12-12T15:02:10Z",
+                "lastUpdateTime": "2026-12-12T15:02:10Z",
+                "message": "RolloutCompleted",
+                "reason": "RolloutCompleted",
+                "status": "False",
+                "type": "Completed"
+            },
+            {
+                "lastTransitionTime": "2026-12-12T15:00:30Z",
+                "lastUpdateTime": "2026-12-12T15:02:38Z",
+                "message": "ReplicaSet \"orders-54544ff598\" is progressing.",
+                "reason": "ReplicaSetUpdated",
+                "status": "True",
+                "type": "Progressing"
+            },
+            {
+                "lastTransitionTime": "2026-12-12T15:09:13Z",
+                "lastUpdateTime": "2026-12-12T15:09:13Z",
+                "message": "Rollout does not have minimum availability",
+                "reason": "AvailableReason",
+                "status": "False",
+                "type": "Available"
+            }
+        ],
+        "currentPodHash": "54544ff598",
+        "currentStepHash": "7c568cb955",
+        "currentStepIndex": 2,
+        "message": "updated replicas are still becoming available",
+        "observedGeneration": "2",
+        "phase": "Progressing",
+        "replicas": 4,
+        "selector": "app.kubernetes.io/name=orders",
+        "stableRS": "764dc7c59",
+        "updatedReplicas": 2
+    }
+}

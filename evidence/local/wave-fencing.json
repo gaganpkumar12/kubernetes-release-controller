@@ -1,0 +1,101 @@
+[
+  {
+    "scenario": "one_cell_aborts",
+    "exit": 1,
+    "requested_syncs": [
+      "canary-b",
+      "canary-a"
+    ],
+    "events": [
+      {
+        "wave": 1,
+        "cell": "canary-a",
+        "status": "SYNC_REQUESTED",
+        "time": "2026-12-11T12:11:34.971932+00:00"
+      },
+      {
+        "wave": 1,
+        "cell": "canary-b",
+        "status": "SYNC_REQUESTED",
+        "time": "2026-12-11T12:11:34.972699+00:00"
+      },
+      {
+        "wave": 1,
+        "cell": "canary-b",
+        "status": "ABORT_REQUESTED",
+        "time": "2026-12-11T12:11:34.975560+00:00"
+      },
+      {
+        "wave": 1,
+        "cell": "canary-a",
+        "status": "STABLE",
+        "time": "2026-12-11T12:11:34.975697+00:00"
+      },
+      {
+        "wave": 1,
+        "cell": null,
+        "status": "FURTHER_WAVES_FROZEN",
+        "time": "2026-12-11T12:11:34.975992+00:00"
+      }
+    ]
+  },
+  {
+    "scenario": "all_cells_stable",
+    "exit": 0,
+    "requested_syncs": [
+      "canary-a",
+      "canary-b",
+      "next-c"
+    ],
+    "events": [
+      {
+        "wave": 1,
+        "cell": "canary-a",
+        "status": "SYNC_REQUESTED",
+        "time": "2026-12-11T12:11:35.732537+00:00"
+      },
+      {
+        "wave": 1,
+        "cell": "canary-b",
+        "status": "SYNC_REQUESTED",
+        "time": "2026-12-11T12:11:35.734017+00:00"
+      },
+      {
+        "wave": 1,
+        "cell": "canary-a",
+        "status": "STABLE",
+        "time": "2026-12-11T12:11:35.737356+00:00"
+      },
+      {
+        "wave": 1,
+        "cell": "canary-b",
+        "status": "STABLE",
+        "time": "2026-12-11T12:11:35.738712+00:00"
+      },
+      {
+        "wave": 1,
+        "cell": null,
+        "status": "WAVE_STABLE",
+        "time": "2026-12-11T12:11:35.739128+00:00"
+      },
+      {
+        "wave": 2,
+        "cell": "next-c",
+        "status": "SYNC_REQUESTED",
+        "time": "2026-12-11T12:11:35.764276+00:00"
+      },
+      {
+        "wave": 2,
+        "cell": "next-c",
+        "status": "STABLE",
+        "time": "2026-12-11T12:11:35.766751+00:00"
+      },
+      {
+        "wave": 2,
+        "cell": null,
+        "status": "WAVE_STABLE",
+        "time": "2026-12-11T12:11:35.767413+00:00"
+      }
+    ]
+  }
+]

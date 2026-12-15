@@ -1,0 +1,1 @@
+{"version":2,"driver":"k6","prefix":"bench-6b77c0d2-2223-4c5e-9081-f908ba3e9f38-","rate":120,"configured_seconds":15,"offered":1801,"dropped_before_dispatch":78,"p95_client_millis":28.634274399999995,"http_codes":{"0":0,"200":1723,"other":0,"interrupted":0},"cells":[{"cell":"cell-01","posted":1723,"acknowledged":1723}]}

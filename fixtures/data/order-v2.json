@@ -1,0 +1,6 @@
+{
+  "order_id": "fixture-v2-1",
+  "contract_version": 2,
+  "items": [{"sku": "paper-clip", "quantity": 2}],
+  "shipping_method": "EXPRESS"
+}

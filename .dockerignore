@@ -1,0 +1,6 @@
+.git
+.local
+.kind
+**/target
+**/.terraform
+evidence

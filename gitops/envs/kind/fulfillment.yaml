@@ -1,0 +1,17 @@
+environment: kind
+javaToolOptions: "-XX:ActiveProcessorCount=2 -XX:CICompilerCount=2 -Xms48m -Xmx192m"
+cell: cell-01
+replicas: 1
+allowLocalImages: true
+image:
+  repository: release-controller/fulfillment
+  tag: stable
+  revision: ""
+gate:
+  image:
+    repository: release-controller/control-plane
+    tag: stable
+topologySpread:
+  enabled: false
+routing:
+  mode: traefik

@@ -1,0 +1,5 @@
+Captured 2026-12-11T13:03:21Z
+release-controller-retry-router
+Deleting cluster "release-controller-retry" ...
+Deleted nodes: ["release-controller-retry-control-plane"]
+Verified the dedicated node and route proxy are absent.

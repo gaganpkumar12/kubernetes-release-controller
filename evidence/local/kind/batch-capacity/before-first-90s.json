@@ -1,0 +1,13 @@
+{
+  "prefix": "bench-186e3fa7-2dd1-422e-ab03-93ae6f2e26dd-",
+  "intervalStart": "2026-12-11T13:12:06.086418+00:00",
+  "intervalEnd": "2026-12-11T13:13:36.086418+00:00",
+  "acceptedDuringOffer": 24222,
+  "durableDuringOffer": 5443,
+  "eventuallyDurableAtReadback": 24222,
+  "durableWithin15Seconds": 1250,
+  "completionP99MsAtReadback": 203209.42,
+  "offeredPerSecond": 400,
+  "intervalSeconds": 90,
+  "durablePerSecondDuringOffer": 60.478
+}

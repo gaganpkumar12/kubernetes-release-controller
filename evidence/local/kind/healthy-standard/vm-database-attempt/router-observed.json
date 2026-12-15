@@ -1,0 +1,15 @@
+{
+  "load-5": {
+    "observed": 14783,
+    "statuses": {
+      "200": 14751,
+      "499": 32
+    },
+    "services": {
+      "release-system-orders-stable-8080@kubernetescrd": 14044,
+      "release-system-orders-canary-8080@kubernetescrd": 739
+    },
+    "firstSeen": "2026-12-12T15:12:30.50308821Z",
+    "lastSeen": "2026-12-12T15:14:07.185569629Z"
+  }
+}

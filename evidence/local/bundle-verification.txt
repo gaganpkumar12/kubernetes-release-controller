@@ -1,0 +1,37 @@
+Command: make verify-bundle
+Result: exit code 0
+
+./scripts/verify-source.sh
+[INFO] BUILD SUCCESS
+1 chart(s) linted, 0 chart(s) failed
+1 chart(s) linted, 0 chart(s) failed
+1 chart(s) linted, 0 chart(s) failed
+1 chart(s) linted, 0 chart(s) failed
+1 chart(s) linted, 0 chart(s) failed
+./scripts/control-local.sh
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.481 s -- in io.releasecontroller.control.ReleaseLedgerIT
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in io.releasecontroller.control.EvidenceAdapterTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in io.releasecontroller.control.PolicyEvaluatorTest
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+./scripts/data-local.sh test
+[INFO] BUILD SUCCESS
+[INFO] BUILD SUCCESS
+{"scenario": "stable", "http_status": 200, "ack": {"order_id": "stable-tiny", "status": "ACCEPTED", "accepted_at": "2026-12-11T13:36:30.753798Z"}, "effect": {"orders": 1, "work": 1, "effects": 1, "worker_revision": "good-worker", "completed_at": "2026-12-11T19:06:30.818929+05:30"}}
+{"scenario": "semantic_failure", "http_status": 200, "ack": {"order_id": "sandbox-tiny", "status": "ACCEPTED", "accepted_at": "2026-12-11T13:36:35.276184Z"}, "effect": {"orders": 1, "work": 0, "effects": 0, "worker_revision": null, "completed_at": null}, "completion_deadline_seconds": 15}
+{"scenario": "idempotent_repair", "repair": {"repair_id": "cae9a64f-ca40-4c0a-ba2a-f9de438da2bc", "order_id": "sandbox-tiny", "work_id": "18061468-2df0-41d8-9a4b-c4e9dc4fc21b", "repaired_at": "2026-12-11T13:36:50.623010Z"}, "effect": {"orders": 1, "work": 1, "effects": 1, "worker_revision": "good-worker", "completed_at": "2026-12-11T19:06:50.68202+05:30"}}
+{"scenario": "concurrent_duplicate_and_probe_isolation", "attempts": 24, "effect": {"orders": 1, "work": 1, "effects": 1, "worker_revision": "probe-worker", "completed_at": "2026-12-11T19:07:01.768831+05:30"}}
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.411 s -- in io.releasecontroller.fulfillment.FulfillmentWorkerIntegrationTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+        "status": "FURTHER_WAVES_FROZEN",
+./scripts/data-local.sh test-compat
+[INFO] BUILD SUCCESS
+[INFO] BUILD SUCCESS
+{"scenario": "compatibility", "writer": "legacy", "worker": "legacy", "effect": {"orders": 1, "work": 1, "effects": 1, "worker_revision": "legacy-worker", "completed_at": "2026-12-11T19:07:33.525146+05:30"}}
+{"scenario": "compatibility", "writer": "expanded", "worker": "legacy", "effect": {"orders": 1, "work": 1, "effects": 1, "worker_revision": "legacy-worker", "completed_at": "2026-12-11T19:07:33.525405+05:30"}}
+{"scenario": "compatibility", "writer": "legacy", "worker": "expanded", "effect": {"orders": 1, "work": 1, "effects": 1, "worker_revision": "expanded-worker", "completed_at": "2026-12-11T19:07:36.470956+05:30"}}
+{"scenario": "compatibility", "writer": "expanded", "worker": "expanded", "effect": {"orders": 1, "work": 1, "effects": 1, "worker_revision": "expanded-worker", "completed_at": "2026-12-11T19:07:36.471188+05:30"}}
+{"scenario": "expand_lock_recovery_and_backfill", "passed": true}
+python3 scripts/recovery-local.py
+[{"database": "orders", "restore_point_lsn": "0/3000FA0", "restore_point_at": "2026-12-11T13:37:38.834230+00:00", "fault_after_restore_point_at": "2026-12-11T13:37:38.858290+00:00", "restore_point_to_fault_seconds": 0.02406, "restore_start_to_verified_seconds": 0.36656191699999985, "source_ids": ["pitr-23026b8a-8f03-4008-9c3a-02c31dc45325", "pitr-951a9c51-5cda-45d8-9b15-3f8c28f379ef"], "restored_ids": ["pitr-951a9c51-5cda-45d8-9b15-3f8c28f379ef"]}, {"database": "audit", "restore_point_lsn": "0/3017CC0", "restore_point_at": "2026-12-11T13:37:41.194522+00:00", "fault_after_restore_point_at": "2026-12-11T13:37:41.215197+00:00", "restore_point_to_fault_seconds": 0.020675, "restore_start_to_verified_seconds": 0.25940754199999994, "source_ids": ["16ca19f4-cf4e-4eab-b5e8-d760cf69ea5c", "3604c522-7889-446d-8c10-b0092a495b20"], "restored_ids": ["16ca19f4-cf4e-4eab-b5e8-d760cf69ea5c"]}]

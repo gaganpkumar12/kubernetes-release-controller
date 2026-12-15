@@ -1,0 +1,102 @@
+{{- $repo := required "repository is required" .Values.repository -}}
+{{- $prefix := .Values.applicationPrefix -}}
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: {{ $prefix }}
+spec:
+  sourceRepos: [{{ $repo | quote }}]
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: {{ .Values.destinationNamespace }}
+  namespaceResourceWhitelist:
+    - {group: "", kind: Service}
+    - {group: "", kind: ServiceAccount}
+    - {group: apps, kind: Deployment}
+    - {group: batch, kind: Job}
+    - {group: networking.k8s.io, kind: Ingress}
+    - {group: policy, kind: PodDisruptionBudget}
+    - {group: autoscaling, kind: HorizontalPodAutoscaler}
+    - {group: argoproj.io, kind: Rollout}
+    - {group: argoproj.io, kind: AnalysisTemplate}
+    - {group: traefik.io, kind: IngressRoute}
+    - {group: rbac.authorization.k8s.io, kind: Role}
+    - {group: rbac.authorization.k8s.io, kind: RoleBinding}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: {{ $prefix }}-git-observer
+rules:
+  - apiGroups: [argoproj.io]
+    resources: [applications]
+    resourceNames: [{{ $prefix }}-orders, {{ $prefix }}-fulfillment]
+    verbs: [get]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: {{ $prefix }}-git-observer
+subjects:
+  - kind: ServiceAccount
+    name: control-plane
+    namespace: {{ .Values.destinationNamespace }}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: {{ $prefix }}-git-observer}
+{{- range $app := list "orders" "fulfillment" "control-plane" }}
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: {{ $prefix }}-{{ $app }}
+spec:
+  project: {{ $prefix }}
+  source:
+    repoURL: {{ $repo | quote }}
+    targetRevision: {{ $.Values.ref | quote }}
+    path: deploy/charts/{{ $app }}
+    helm:
+      releaseName: {{ $app }}
+      parameters:
+        - {name: cell, value: {{ $.Values.cell | quote }}}
+        - {name: routing.mode, value: {{ $.Values.routingMode | quote }}}
+        {{- if eq $app "control-plane" }}
+        - {name: argo.applicationPrefix, value: {{ $prefix | quote }}}
+        - {name: argo.namespace, value: {{ $.Release.Namespace | quote }}}
+        {{- end }}
+      valueFiles:
+        - ../../../gitops/envs/{{ $.Values.environment }}/{{ $app }}.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: {{ $.Values.destinationNamespace }}
+  syncPolicy:
+    {{- if $.Values.autoSync }}
+    automated:
+      prune: true
+      selfHeal: true
+    {{- end }}
+    syncOptions:
+      - RespectIgnoreDifferences=true
+      - FailOnSharedResource=true
+  {{- if ne $app "control-plane" }}
+  ignoreDifferences:
+    {{- range $slot := list "stable" "canary" }}
+    - kind: Service
+      name: {{ $app }}-{{ $slot }}
+      jsonPointers: [/spec/selector/rollouts-pod-template-hash]
+    {{- end }}
+    {{- if $.Values.autoscaling }}
+    - group: argoproj.io
+      kind: Rollout
+      name: {{ $app }}
+      jsonPointers: [/spec/replicas]
+    {{- end }}
+    {{- if eq $.Values.routingMode "alb" }}
+    - group: networking.k8s.io
+      kind: Ingress
+      name: {{ $app }}-public
+      jsonPointers:
+        - /metadata/annotations/alb.ingress.kubernetes.io~1actions.{{ $app }}-root
+        - /metadata/annotations/rollouts.argoproj.io~1managed-alb-annotations
+    {{- end }}
+  {{- end }}
+{{- end }}

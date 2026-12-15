@@ -1,0 +1,6 @@
+{
+  "synchronousCommit": "on",
+  "fsync": "on",
+  "fullPageWrites": "on",
+  "serverVersion": "18.6"
+}

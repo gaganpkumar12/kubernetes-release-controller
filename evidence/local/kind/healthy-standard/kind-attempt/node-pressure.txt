@@ -1,0 +1,8 @@
+Filename				Type		Size		Used		Priority
+/var/lib/swap                           file		1048572		291296		-1
+some avg10=70.15 avg60=76.94 avg300=69.11 total=615443146
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+some avg10=64.17 avg60=57.45 avg300=45.41 total=305082919
+full avg10=13.23 avg60=8.53 avg300=6.07 total=57000816
+some avg10=20.42 avg60=19.44 avg300=15.99 total=104385971
+full avg10=8.63 avg60=7.05 avg300=5.54 total=42356025

@@ -1,0 +1,109 @@
+name: Propose digest promotion or rollback
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: GitOps action
+        required: true
+        type: choice
+        options: [promote, revert]
+      environment:
+        description: Protected GitOps environment
+        required: true
+        type: choice
+        options: [sandbox, production]
+      application:
+        description: Application target
+        required: true
+        type: choice
+        options: [orders, fulfillment]
+      release_id:
+        description: New release UUID for promotion or failed release UUID for revert
+        required: true
+        type: string
+      image:
+        description: Fully qualified signed digest for promotion or recorded rollback digest for revert
+        required: true
+        type: string
+      previous_gitops_sha:
+        description: Currently synced GitOps SHA for promotion
+        required: false
+        type: string
+      policy:
+        description: Release policy
+        required: true
+        type: choice
+        options: [standard-v1, benchmark-v1]
+permissions: {}
+concurrency: gitops-${{ inputs.environment }}-${{ inputs.application }}
+jobs:
+  propose:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: ${{ format('release-gitops-{0}', inputs.environment) }}
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      MODE: ${{ inputs.mode }}
+      ENVIRONMENT: ${{ inputs.environment }}
+      APPLICATION: ${{ inputs.application }}
+      RELEASE_ID: ${{ inputs.release_id }}
+      IMAGE: ${{ inputs.image }}
+      PREVIOUS_GITOPS_SHA: ${{ inputs.previous_gitops_sha }}
+      POLICY: ${{ inputs.policy }}
+      REGISTRY: ${{ vars.ECR_REGISTRY }}
+    steps:
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Scope image and prepare changes
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/gitops-venv"
+          "$RUNNER_TEMP/gitops-venv/bin/pip" install PyYAML==6.0.2
+          "$RUNNER_TEMP/gitops-venv/bin/python" scripts/aws-gitops.py "$MODE" "$ENVIRONMENT" "$APPLICATION" "$RELEASE_ID" \
+            --registry "$REGISTRY" --image "$IMAGE" --previous-gitops-sha "$PREVIOUS_GITOPS_SHA" --policy "$POLICY"
+      - uses: aws-actions/configure-aws-credentials@61815dcd50bd041e203e49132bacad1fd04d2708 # v5.1.1
+        with:
+          role-to-assume: ${{ vars.AWS_GITOPS_READ_ROLE }}
+          aws-region: ${{ vars.AWS_REGION }}
+          allowed-account-ids: ${{ vars.AWS_ACCOUNT_ID }}
+      - uses: sigstore/cosign-installer@faadad0cce49287aee09b3a48701e75088a2c6ad # v4.0.0
+        with:
+          cosign-release: v3.0.2
+      - name: Verify signature and signed provenance
+        run: |
+          set -euo pipefail
+          aws ecr get-login-password | docker login --username AWS --password-stdin "$REGISTRY"
+          identity="https://github.com/$GITHUB_REPOSITORY/.github/workflows/publish.yml@$GITHUB_REF"
+          opts=(--new-bundle-format=false --certificate-identity "$identity" --certificate-oidc-issuer https://token.actions.githubusercontent.com)
+          cosign verify "${opts[@]}" "$IMAGE" > /dev/null
+          cosign verify-attestation "${opts[@]}" --type slsaprovenance1 "$IMAGE" > /dev/null
+          cosign verify-attestation "${opts[@]}" --type spdxjson "$IMAGE" > /dev/null
+      - uses: actions/create-github-app-token@7e473efe3cb98aa54f8d4bac15400b15fad77d94 # v2.2.0
+        id: gitops-app
+        with:
+          app-id: ${{ vars.RELEASE_GITOPS_APP_ID }}
+          private-key: ${{ secrets.RELEASE_GITOPS_APP_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+      - name: Open reviewed GitOps PR
+        env:
+          GH_TOKEN: ${{ steps.gitops-app.outputs.token }}
+        run: |
+          set -euo pipefail
+          gh auth setup-git
+          case "$GITHUB_REF" in refs/heads/*) ;; *) exit 2 ;; esac
+          branch="release/$ENVIRONMENT/$APPLICATION/$MODE-$RELEASE_ID"
+          git checkout -b "$branch"
+          git config user.name 'release-gitops[bot]'
+          git config user.email 'release-gitops[bot]@users.noreply.github.com'
+          git add -- gitops/
+          git commit -m "$MODE $ENVIRONMENT $APPLICATION $RELEASE_ID"
+          git push origin "HEAD:refs/heads/$branch"
+          printf 'Release `%s` for `%s/%s`\n\nSigned image `%s`\n\nRegister the exact merged SHA before the first sync.\n' \
+            "$RELEASE_ID" "$ENVIRONMENT" "$APPLICATION" "$IMAGE" > "$RUNNER_TEMP/gitops-pr.md"
+          gh pr create --base "${GITHUB_REF#refs/heads/}" --head "$branch" \
+            --title "$MODE $ENVIRONMENT $APPLICATION $RELEASE_ID" --body-file "$RUNNER_TEMP/gitops-pr.md"

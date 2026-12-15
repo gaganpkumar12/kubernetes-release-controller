@@ -1,0 +1,2 @@
+Checking orders stage=5 rollout=5eab6be3-bab9-4b81-beb2-6a9fa244bdde generation=4 cohort=7664459bf6/6c97c4df5
+{"status":"FAIL","reasons":["BUSINESS_COMPLETION_BREACH"],"windowEnd":"2026-12-11T12:01:30Z","passStreak":0,"breachStreaks":{"BUSINESS_COMPLETION_BREACH":1},"unavailable":false}

@@ -1,0 +1,4 @@
+{
+  "cell-a": "CELL_A_READ_ONLY_PG_URL",
+  "cell-b": "CELL_B_READ_ONLY_PG_URL"
+}

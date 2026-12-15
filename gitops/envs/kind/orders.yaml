@@ -1,0 +1,23 @@
+environment: kind
+javaToolOptions: "-XX:ActiveProcessorCount=2 -XX:CICompilerCount=2 -Xms48m -Xmx192m"
+jdbcPoolSize: 24
+resources:
+  requests: {cpu: "1", memory: 192Mi}
+  limits: {cpu: "3", memory: 576Mi}
+cell: cell-01
+replicas: 1
+allowLocalImages: true
+image:
+  repository: release-controller/orders
+  tag: stable
+  revision: ""
+gate:
+  image:
+    repository: release-controller/control-plane
+    tag: stable
+topologySpread:
+  enabled: false
+routing:
+  mode: traefik
+runtimeFlyway: true
+repairAuthSecret: release-repair
