@@ -1,0 +1,200 @@
+[
+  {
+    "eventType": "WAIT",
+    "occurredAt": "2026-01-01T00:00:30Z",
+    "details": {
+      "stage": 5,
+      "context": {
+        "weight": 5,
+        "verifiedSince": "2026-01-01T00:00:00Z",
+        "unavailableSince": null,
+        "now": "2026-01-01T00:00:30Z",
+        "benchmark": false,
+        "previous": null
+      },
+      "evidence": {
+        "start": "2026-01-01T00:00:00Z",
+        "end": "2026-01-01T00:00:30Z",
+        "collectedAt": "2026-01-01T00:00:30Z",
+        "observedWeight": 5,
+        "ready": true,
+        "probeTelemetry": true,
+        "stable": {
+          "attempts": 10000,
+          "serverErrors": 0,
+          "p95Millis": 160,
+          "histogram": {},
+          "telemetryAgeSeconds": null
+        },
+        "canary": {
+          "attempts": 620,
+          "serverErrors": 1,
+          "p95Millis": 180,
+          "histogram": {},
+          "telemetryAgeSeconds": null
+        },
+        "canaryBusiness": {
+          "attempted": 100,
+          "completedByDeadline": 99,
+          "wrongRevision": 1,
+          "unavailable": 0
+        },
+        "stableBusiness": {
+          "attempted": 150,
+          "completedByDeadline": 150,
+          "wrongRevision": 0,
+          "unavailable": 0
+        },
+        "queryChecksum": "synthetic"
+      },
+      "decision": {
+        "status": "WAIT",
+        "reasons": [
+          "COLLECTING_PASSING_WINDOWS"
+        ],
+        "windowEnd": "2026-01-01T00:00:30Z",
+        "passStreak": 1,
+        "breachStreaks": {},
+        "unavailable": false
+      }
+    }
+  },
+  {
+    "eventType": "WAIT",
+    "occurredAt": "2026-01-01T00:01:00Z",
+    "details": {
+      "stage": 5,
+      "context": {
+        "weight": 5,
+        "verifiedSince": "2026-01-01T00:00:00Z",
+        "unavailableSince": null,
+        "now": "2026-01-01T00:01:00Z",
+        "benchmark": false,
+        "previous": {
+          "status": "WAIT",
+          "reasons": [
+            "COLLECTING_PASSING_WINDOWS"
+          ],
+          "windowEnd": "2026-01-01T00:00:30Z",
+          "passStreak": 1,
+          "breachStreaks": {},
+          "unavailable": false
+        }
+      },
+      "evidence": {
+        "start": "2026-01-01T00:00:30Z",
+        "end": "2026-01-01T00:01:00Z",
+        "collectedAt": "2026-01-01T00:01:00Z",
+        "observedWeight": 5,
+        "ready": true,
+        "probeTelemetry": true,
+        "stable": {
+          "attempts": 10000,
+          "serverErrors": 0,
+          "p95Millis": 160,
+          "histogram": {},
+          "telemetryAgeSeconds": null
+        },
+        "canary": {
+          "attempts": 620,
+          "serverErrors": 1,
+          "p95Millis": 180,
+          "histogram": {},
+          "telemetryAgeSeconds": null
+        },
+        "canaryBusiness": {
+          "attempted": 100,
+          "completedByDeadline": 99,
+          "wrongRevision": 1,
+          "unavailable": 0
+        },
+        "stableBusiness": {
+          "attempted": 150,
+          "completedByDeadline": 150,
+          "wrongRevision": 0,
+          "unavailable": 0
+        },
+        "queryChecksum": "synthetic"
+      },
+      "decision": {
+        "status": "WAIT",
+        "reasons": [
+          "COLLECTING_PASSING_WINDOWS"
+        ],
+        "windowEnd": "2026-01-01T00:01:00Z",
+        "passStreak": 2,
+        "breachStreaks": {},
+        "unavailable": false
+      }
+    }
+  },
+  {
+    "eventType": "PASS",
+    "occurredAt": "2026-01-01T00:01:30Z",
+    "details": {
+      "stage": 5,
+      "context": {
+        "weight": 5,
+        "verifiedSince": "2026-01-01T00:00:00Z",
+        "unavailableSince": null,
+        "now": "2026-01-01T00:01:30Z",
+        "benchmark": false,
+        "previous": {
+          "status": "WAIT",
+          "reasons": [
+            "COLLECTING_PASSING_WINDOWS"
+          ],
+          "windowEnd": "2026-01-01T00:01:00Z",
+          "passStreak": 2,
+          "breachStreaks": {},
+          "unavailable": false
+        }
+      },
+      "evidence": {
+        "start": "2026-01-01T00:01:00Z",
+        "end": "2026-01-01T00:01:30Z",
+        "collectedAt": "2026-01-01T00:01:30Z",
+        "observedWeight": 5,
+        "ready": true,
+        "probeTelemetry": true,
+        "stable": {
+          "attempts": 10000,
+          "serverErrors": 0,
+          "p95Millis": 160,
+          "histogram": {},
+          "telemetryAgeSeconds": null
+        },
+        "canary": {
+          "attempts": 620,
+          "serverErrors": 1,
+          "p95Millis": 180,
+          "histogram": {},
+          "telemetryAgeSeconds": null
+        },
+        "canaryBusiness": {
+          "attempted": 100,
+          "completedByDeadline": 99,
+          "wrongRevision": 1,
+          "unavailable": 0
+        },
+        "stableBusiness": {
+          "attempted": 150,
+          "completedByDeadline": 150,
+          "wrongRevision": 0,
+          "unavailable": 0
+        },
+        "queryChecksum": "synthetic"
+      },
+      "decision": {
+        "status": "PASS",
+        "reasons": [
+          "POLICY_PASS"
+        ],
+        "windowEnd": "2026-01-01T00:01:30Z",
+        "passStreak": 3,
+        "breachStreaks": {},
+        "unavailable": false
+      }
+    }
+  }
+]

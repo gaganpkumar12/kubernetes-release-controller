@@ -1,0 +1,11 @@
+# Keep every order and both correlation headers from traefik-values.yaml.
+accessLog:
+  bufferingSize: 256
+  fields:
+    defaultMode: drop
+    names:
+      StartUTC: keep
+      RequestMethod: keep
+      RequestPath: keep
+      ServiceName: keep
+      DownstreamStatus: keep

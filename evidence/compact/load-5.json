@@ -1,0 +1,90 @@
+{
+  "version": 2,
+  "prefix": "bench-3c09204b-d25e-49dc-9109-39f48b7a87d3-",
+  "start": "2026-12-27T14:11:17.146784089Z",
+  "end": "2026-12-27T14:13:31.146784089Z",
+  "rate": 395,
+  "seconds": 134,
+  "offered": 52930,
+  "max_inflight": 22,
+  "preconnected": false,
+  "min_dispatch_pct": 22,
+  "capacity_stop": false,
+  "dropped_before_dispatch": 6410,
+  "dropped_late": 510,
+  "dropped_inflight_full": 5900,
+  "windows": [
+    {
+      "start": "2026-12-27T14:11:00Z",
+      "offered": 5078,
+      "posted": 4523,
+      "http_200": 4523,
+      "late": 0,
+      "inflight_full": 555,
+      "p95_dispatch_delay_ms": 4,
+      "p95_http_ms": 91
+    },
+    {
+      "start": "2026-12-27T14:11:30Z",
+      "offered": 11850,
+      "posted": 10473,
+      "http_200": 10473,
+      "late": 0,
+      "inflight_full": 1377,
+      "p95_dispatch_delay_ms": 4,
+      "p95_http_ms": 89
+    },
+    {
+      "start": "2026-12-27T14:12:00Z",
+      "offered": 11850,
+      "posted": 10455,
+      "http_200": 10454,
+      "late": 150,
+      "inflight_full": 1245,
+      "p95_dispatch_delay_ms": 3,
+      "p95_http_ms": 87
+    },
+    {
+      "start": "2026-12-27T14:12:30Z",
+      "offered": 11850,
+      "posted": 10793,
+      "http_200": 10793,
+      "late": 6,
+      "inflight_full": 1051,
+      "p95_dispatch_delay_ms": 3,
+      "p95_http_ms": 79
+    },
+    {
+      "start": "2026-12-27T14:13:00Z",
+      "offered": 11850,
+      "posted": 9898,
+      "http_200": 9898,
+      "late": 354,
+      "inflight_full": 1598,
+      "p95_dispatch_delay_ms": 4,
+      "p95_http_ms": 99
+    },
+    {
+      "start": "2026-12-27T14:13:30Z",
+      "offered": 452,
+      "posted": 378,
+      "http_200": 378,
+      "late": 0,
+      "inflight_full": 74,
+      "p95_dispatch_delay_ms": 3,
+      "p95_http_ms": 123
+    }
+  ],
+  "p95_client_millis": 94,
+  "http_codes": {
+    "0": 1,
+    "200": 46519
+  },
+  "cells": [
+    {
+      "cell": "cell-01",
+      "posted": 46520,
+      "acknowledged": 46519
+    }
+  ]
+}

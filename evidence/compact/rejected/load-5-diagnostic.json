@@ -1,0 +1,185 @@
+{
+  "stage": 5,
+  "drivers": [
+    {
+      "prefix": "bench-2723768d-3d33-44a0-9c36-c11c8960f7f2-",
+      "offered": 82555,
+      "posted": 75863,
+      "dropped": 6692,
+      "late": 151,
+      "inflight_full": 6541,
+      "client_http_codes": {
+        "0": 2,
+        "200": 75861
+      },
+      "capacity_stop": false,
+      "p95_client_ms": 75
+    }
+  ],
+  "posted": 75863,
+  "offered": 82555,
+  "expected_route_rps_for_500_candidates": 333.33,
+  "router_observed": 75863,
+  "dispatch_minus_router": 0,
+  "candidate_share_pct": 5.158,
+  "windows": [
+    {
+      "end": "2026-12-27T14:00:30Z",
+      "decision": "WAIT",
+      "reasons": [
+        "MISSING_METRIC",
+        "INSUFFICIENT_SAMPLES"
+      ],
+      "canary_count": null,
+      "stable_count": null,
+      "canary_p95_ms": null,
+      "stable_p95_ms": null,
+      "both_counts_sufficient": false,
+      "candidate_gap": null
+    },
+    {
+      "end": "2026-12-27T14:01:00Z",
+      "decision": "WAIT",
+      "reasons": [
+        "MISSING_METRIC"
+      ],
+      "canary_count": null,
+      "stable_count": null,
+      "canary_p95_ms": null,
+      "stable_p95_ms": null,
+      "both_counts_sufficient": false,
+      "candidate_gap": null
+    },
+    {
+      "end": "2026-12-27T14:01:30Z",
+      "decision": "WAIT",
+      "reasons": [
+        "INSUFFICIENT_SAMPLES"
+      ],
+      "canary_count": 370,
+      "stable_count": 8392,
+      "canary_p95_ms": 49.732142857142854,
+      "stable_p95_ms": 68.10843373493962,
+      "both_counts_sufficient": false,
+      "candidate_gap": 130
+    },
+    {
+      "end": "2026-12-27T14:02:00Z",
+      "decision": "WAIT",
+      "reasons": [
+        "COLLECTING_PASSING_WINDOWS"
+      ],
+      "canary_count": 518,
+      "stable_count": 9883,
+      "canary_p95_ms": 43.85714285714286,
+      "stable_p95_ms": 54.41520467836256,
+      "both_counts_sufficient": true,
+      "candidate_gap": 0
+    },
+    {
+      "end": "2026-12-27T14:02:30Z",
+      "decision": "WAIT",
+      "reasons": [
+        "MISSING_METRIC"
+      ],
+      "canary_count": 575,
+      "stable_count": null,
+      "canary_p95_ms": 23.855769230769248,
+      "stable_p95_ms": null,
+      "both_counts_sufficient": false,
+      "candidate_gap": 0
+    },
+    {
+      "end": "2026-12-27T14:03:00Z",
+      "decision": "WAIT",
+      "reasons": [
+        "COLLECTING_PASSING_WINDOWS"
+      ],
+      "canary_count": 500,
+      "stable_count": 9327,
+      "canary_p95_ms": 54.10714285714277,
+      "stable_p95_ms": 84.38692098092653,
+      "both_counts_sufficient": true,
+      "candidate_gap": 0
+    },
+    {
+      "end": "2026-12-27T14:03:30Z",
+      "decision": "WAIT",
+      "reasons": [
+        "COLLECTING_PASSING_WINDOWS"
+      ],
+      "canary_count": 582,
+      "stable_count": 11007,
+      "canary_p95_ms": 22.47448979591837,
+      "stable_p95_ms": 22.584632516703785,
+      "both_counts_sufficient": true,
+      "candidate_gap": 0
+    },
+    {
+      "end": "2026-12-27T14:04:00Z",
+      "decision": "PASS",
+      "reasons": [
+        "POLICY_PASS"
+      ],
+      "canary_count": 561,
+      "stable_count": 10731,
+      "canary_p95_ms": 37.977941176470594,
+      "stable_p95_ms": 36.173218673218706,
+      "both_counts_sufficient": true,
+      "candidate_gap": 0
+    }
+  ],
+  "router_http_codes": {
+    "200": 75863
+  },
+  "router_windows": [
+    {
+      "start": "2026-12-27T14:01:00Z",
+      "routed": 7766,
+      "candidate": 389,
+      "expected_candidate_at_weight": 388.3
+    },
+    {
+      "start": "2026-12-27T14:01:30Z",
+      "routed": 10625,
+      "candidate": 531,
+      "expected_candidate_at_weight": 531.25
+    },
+    {
+      "start": "2026-12-27T14:02:00Z",
+      "routed": 11495,
+      "candidate": 575,
+      "expected_candidate_at_weight": 574.75
+    },
+    {
+      "start": "2026-12-27T14:02:30Z",
+      "routed": 10155,
+      "candidate": 507,
+      "expected_candidate_at_weight": 507.75
+    },
+    {
+      "start": "2026-12-27T14:03:00Z",
+      "routed": 11537,
+      "candidate": 577,
+      "expected_candidate_at_weight": 576.85
+    },
+    {
+      "start": "2026-12-27T14:03:30Z",
+      "routed": 11311,
+      "candidate": 566,
+      "expected_candidate_at_weight": 565.55
+    },
+    {
+      "start": "2026-12-27T14:04:00Z",
+      "routed": 10858,
+      "candidate": 543,
+      "expected_candidate_at_weight": 542.9
+    },
+    {
+      "start": "2026-12-27T14:04:30Z",
+      "routed": 2116,
+      "candidate": 225,
+      "expected_candidate_at_weight": 105.8
+    }
+  ]
+}

@@ -1,0 +1,900 @@
+{
+  "scope": "single-node K3s, isolated Linux client pod, synthetic orders",
+  "started_utc": "2026-12-28T09:45:55.401318+00:00",
+  "kernel": "7.0.14-linuxkit",
+  "filter": "iptables v1.8.13 (nf_tables)",
+  "probe_interval_ms": 200,
+  "socket_timeout_ms": 600,
+  "baseline_order": "baseline",
+  "trials": [
+    {
+      "case": "dns",
+      "started_utc": "2026-12-28T09:45:56.885823+00:00",
+      "injected_us": 424205,
+      "detected_us": 2624270,
+      "repair_us": 2761768,
+      "recovered_us": 3192349,
+      "evidence": {
+        "service_ip_healthy": true,
+        "drops": {
+          "udp": 4,
+          "tcp": 0
+        },
+        "rules_restored": true,
+        "ready_during": 1,
+        "ready_after": 1
+      },
+      "samples": [
+        {
+          "phase": "baseline",
+          "start_us": 14713,
+          "end_us": 20050,
+          "result": "ok"
+        },
+        {
+          "phase": "baseline",
+          "start_us": 219036,
+          "end_us": 228257,
+          "result": "ok"
+        },
+        {
+          "phase": "baseline",
+          "start_us": 419694,
+          "end_us": 424201,
+          "result": "ok"
+        },
+        {
+          "phase": "fault",
+          "start_us": 620852,
+          "end_us": 1622535,
+          "result": "dns_error"
+        },
+        {
+          "phase": "fault",
+          "start_us": 1622645,
+          "end_us": 2624270,
+          "result": "dns_error"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 2779935,
+          "end_us": 2786105,
+          "result": "ok"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 2979991,
+          "end_us": 2989765,
+          "result": "ok"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 3183100,
+          "end_us": 3192349,
+          "result": "ok"
+        }
+      ],
+      "order": "incident-f51d80bec6-dns-1",
+      "artifact_count": 1,
+      "verified_utc": "2026-12-28T09:46:00.711941+00:00"
+    },
+    {
+      "case": "connections",
+      "started_utc": "2026-12-28T09:46:01.060696+00:00",
+      "injected_us": 421134,
+      "detected_us": 818860,
+      "repair_us": 1030689,
+      "recovered_us": 1447428,
+      "evidence": {
+        "soft_limit": 16,
+        "connected_sockets": 13,
+        "limit_restored": true,
+        "ready_during": 1,
+        "ready_after": 1,
+        "other_process_healthy": true
+      },
+      "samples": [
+        {
+          "phase": "baseline",
+          "start_us": 7742,
+          "end_us": 12799,
+          "result": "ok"
+        },
+        {
+          "phase": "baseline",
+          "start_us": 207924,
+          "end_us": 212863,
+          "result": "ok"
+        },
+        {
+          "phase": "baseline",
+          "start_us": 413076,
+          "end_us": 421128,
+          "result": "ok"
+        },
+        {
+          "phase": "fault",
+          "start_us": 617943,
+          "end_us": 618935,
+          "result": "EMFILE"
+        },
+        {
+          "phase": "fault",
+          "start_us": 818386,
+          "end_us": 818860,
+          "result": "EMFILE"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 1031196,
+          "end_us": 1034340,
+          "result": "ok"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 1231846,
+          "end_us": 1236830,
+          "result": "ok"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 1432388,
+          "end_us": 1447428,
+          "result": "ok"
+        }
+      ],
+      "order": "incident-f51d80bec6-connections-1",
+      "artifact_count": 1,
+      "verified_utc": "2026-12-28T09:46:03.047604+00:00"
+    },
+    {
+      "case": "loss",
+      "started_utc": "2026-12-28T09:46:03.314932+00:00",
+      "injected_us": 414842,
+      "detected_us": 1813828,
+      "repair_us": 1945661,
+      "recovered_us": 2379386,
+      "evidence": {
+        "dns_healthy": true,
+        "direct_pod_healthy": true,
+        "drops": {
+          "tcp": 2
+        },
+        "rules_restored": true,
+        "ready_during": 1,
+        "ready_after": 1
+      },
+      "samples": [
+        {
+          "phase": "baseline",
+          "start_us": 8185,
+          "end_us": 11684,
+          "result": "ok"
+        },
+        {
+          "phase": "baseline",
+          "start_us": 209133,
+          "end_us": 216420,
+          "result": "ok"
+        },
+        {
+          "phase": "baseline",
+          "start_us": 409269,
+          "end_us": 414836,
+          "result": "ok"
+        },
+        {
+          "phase": "fault",
+          "start_us": 609697,
+          "end_us": 1212190,
+          "result": "timeout"
+        },
+        {
+          "phase": "fault",
+          "start_us": 1212284,
+          "end_us": 1813828,
+          "result": "timeout"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 1955031,
+          "end_us": 1959445,
+          "result": "ok"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 2160265,
+          "end_us": 2172147,
+          "result": "ok"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 2361354,
+          "end_us": 2379386,
+          "result": "ok"
+        }
+      ],
+      "order": "incident-f51d80bec6-loss-1",
+      "artifact_count": 1,
+      "verified_utc": "2026-12-28T09:46:06.219496+00:00"
+    },
+    {
+      "case": "endpoints",
+      "started_utc": "2026-12-28T09:46:06.588699+00:00",
+      "injected_us": 427074,
+      "detected_us": 818222,
+      "repair_us": 928825,
+      "recovered_us": 2033726,
+      "evidence": {
+        "dns_healthy": true,
+        "direct_pod_healthy": true,
+        "ready_during": 0,
+        "ready_after": 1
+      },
+      "samples": [
+        {
+          "phase": "baseline",
+          "start_us": 7394,
+          "end_us": 12622,
+          "result": "ok"
+        },
+        {
+          "phase": "baseline",
+          "start_us": 210358,
+          "end_us": 217864,
+          "result": "ok"
+        },
+        {
+          "phase": "baseline",
+          "start_us": 411880,
+          "end_us": 427065,
+          "result": "ok"
+        },
+        {
+          "phase": "fault",
+          "start_us": 614574,
+          "end_us": 616143,
+          "result": "refused"
+        },
+        {
+          "phase": "fault",
+          "start_us": 817445,
+          "end_us": 818222,
+          "result": "refused"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 1018149,
+          "end_us": 1018944,
+          "result": "refused"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 1223378,
+          "end_us": 1224647,
+          "result": "refused"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 1423545,
+          "end_us": 1424379,
+          "result": "refused"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 1623708,
+          "end_us": 1634751,
+          "result": "ok"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 1824133,
+          "end_us": 1830683,
+          "result": "ok"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 2024346,
+          "end_us": 2033726,
+          "result": "ok"
+        }
+      ],
+      "order": "incident-f51d80bec6-endpoints-1",
+      "artifact_count": 1,
+      "verified_utc": "2026-12-28T09:46:09.236781+00:00"
+    },
+    {
+      "case": "dns",
+      "started_utc": "2026-12-28T09:46:09.535671+00:00",
+      "injected_us": 421339,
+      "detected_us": 2626479,
+      "repair_us": 2795312,
+      "recovered_us": 3228539,
+      "evidence": {
+        "service_ip_healthy": true,
+        "drops": {
+          "udp": 4,
+          "tcp": 0
+        },
+        "rules_restored": true,
+        "ready_during": 1,
+        "ready_after": 1
+      },
+      "samples": [
+        {
+          "phase": "baseline",
+          "start_us": 8947,
+          "end_us": 14247,
+          "result": "ok"
+        },
+        {
+          "phase": "baseline",
+          "start_us": 211440,
+          "end_us": 216048,
+          "result": "ok"
+        },
+        {
+          "phase": "baseline",
+          "start_us": 411560,
+          "end_us": 421329,
+          "result": "ok"
+        },
+        {
+          "phase": "fault",
+          "start_us": 611731,
+          "end_us": 1617654,
+          "result": "dns_error"
+        },
+        {
+          "phase": "fault",
+          "start_us": 1617821,
+          "end_us": 2626479,
+          "result": "dns_error"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 2814436,
+          "end_us": 2824385,
+          "result": "ok"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 3015366,
+          "end_us": 3025605,
+          "result": "ok"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 3215491,
+          "end_us": 3228539,
+          "result": "ok"
+        }
+      ],
+      "order": "incident-f51d80bec6-dns-2",
+      "artifact_count": 1,
+      "verified_utc": "2026-12-28T09:46:13.380367+00:00"
+    },
+    {
+      "case": "connections",
+      "started_utc": "2026-12-28T09:46:13.687240+00:00",
+      "injected_us": 414182,
+      "detected_us": 811860,
+      "repair_us": 992926,
+      "recovered_us": 1422645,
+      "evidence": {
+        "soft_limit": 16,
+        "connected_sockets": 13,
+        "limit_restored": true,
+        "ready_during": 1,
+        "ready_after": 1,
+        "other_process_healthy": true
+      },
+      "samples": [
+        {
+          "phase": "baseline",
+          "start_us": 8000,
+          "end_us": 11405,
+          "result": "ok"
+        },
+        {
+          "phase": "baseline",
+          "start_us": 208150,
+          "end_us": 217137,
+          "result": "ok"
+        },
+        {
+          "phase": "baseline",
+          "start_us": 408366,
+          "end_us": 414176,
+          "result": "ok"
+        },
+        {
+          "phase": "fault",
+          "start_us": 610118,
+          "end_us": 610506,
+          "result": "EMFILE"
+        },
+        {
+          "phase": "fault",
+          "start_us": 810955,
+          "end_us": 811860,
+          "result": "EMFILE"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 1011103,
+          "end_us": 1014561,
+          "result": "ok"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 1211223,
+          "end_us": 1214932,
+          "result": "ok"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 1411598,
+          "end_us": 1422645,
+          "result": "ok"
+        }
+      ],
+      "order": "incident-f51d80bec6-connections-2",
+      "artifact_count": 1,
+      "verified_utc": "2026-12-28T09:46:15.690038+00:00"
+    },
+    {
+      "case": "loss",
+      "started_utc": "2026-12-28T09:46:15.988660+00:00",
+      "injected_us": 417441,
+      "detected_us": 1818468,
+      "repair_us": 1960169,
+      "recovered_us": 2384569,
+      "evidence": {
+        "dns_healthy": true,
+        "direct_pod_healthy": true,
+        "drops": {
+          "tcp": 2
+        },
+        "rules_restored": true,
+        "ready_during": 1,
+        "ready_after": 1
+      },
+      "samples": [
+        {
+          "phase": "baseline",
+          "start_us": 7959,
+          "end_us": 16710,
+          "result": "ok"
+        },
+        {
+          "phase": "baseline",
+          "start_us": 208108,
+          "end_us": 214111,
+          "result": "ok"
+        },
+        {
+          "phase": "baseline",
+          "start_us": 408256,
+          "end_us": 417435,
+          "result": "ok"
+        },
+        {
+          "phase": "fault",
+          "start_us": 608680,
+          "end_us": 1210775,
+          "result": "timeout"
+        },
+        {
+          "phase": "fault",
+          "start_us": 1210875,
+          "end_us": 1818468,
+          "result": "timeout"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 1972936,
+          "end_us": 1977544,
+          "result": "ok"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 2173174,
+          "end_us": 2181647,
+          "result": "ok"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 2373797,
+          "end_us": 2384569,
+          "result": "ok"
+        }
+      ],
+      "order": "incident-f51d80bec6-loss-2",
+      "artifact_count": 1,
+      "verified_utc": "2026-12-28T09:46:18.992295+00:00"
+    },
+    {
+      "case": "endpoints",
+      "started_utc": "2026-12-28T09:46:19.248924+00:00",
+      "injected_us": 420279,
+      "detected_us": 816531,
+      "repair_us": 935893,
+      "recovered_us": 2022651,
+      "evidence": {
+        "dns_healthy": true,
+        "direct_pod_healthy": true,
+        "ready_during": 0,
+        "ready_after": 1
+      },
+      "samples": [
+        {
+          "phase": "baseline",
+          "start_us": 8641,
+          "end_us": 11138,
+          "result": "ok"
+        },
+        {
+          "phase": "baseline",
+          "start_us": 213082,
+          "end_us": 219518,
+          "result": "ok"
+        },
+        {
+          "phase": "baseline",
+          "start_us": 414646,
+          "end_us": 420274,
+          "result": "ok"
+        },
+        {
+          "phase": "fault",
+          "start_us": 614960,
+          "end_us": 615924,
+          "result": "refused"
+        },
+        {
+          "phase": "fault",
+          "start_us": 815243,
+          "end_us": 816531,
+          "result": "refused"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 1015405,
+          "end_us": 1016565,
+          "result": "refused"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 1215625,
+          "end_us": 1218286,
+          "result": "refused"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 1416644,
+          "end_us": 1417658,
+          "result": "refused"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 1616762,
+          "end_us": 1623563,
+          "result": "ok"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 1817034,
+          "end_us": 1821853,
+          "result": "ok"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 2017134,
+          "end_us": 2022651,
+          "result": "ok"
+        }
+      ],
+      "order": "incident-f51d80bec6-endpoints-2",
+      "artifact_count": 1,
+      "verified_utc": "2026-12-28T09:46:21.840205+00:00"
+    },
+    {
+      "case": "dns",
+      "started_utc": "2026-12-28T09:46:22.196790+00:00",
+      "injected_us": 419524,
+      "detected_us": 2621436,
+      "repair_us": 2912394,
+      "recovered_us": 3495256,
+      "evidence": {
+        "service_ip_healthy": true,
+        "drops": {
+          "udp": 4,
+          "tcp": 0
+        },
+        "rules_restored": true,
+        "ready_during": 1,
+        "ready_after": 1
+      },
+      "samples": [
+        {
+          "phase": "baseline",
+          "start_us": 9173,
+          "end_us": 22428,
+          "result": "ok"
+        },
+        {
+          "phase": "baseline",
+          "start_us": 210502,
+          "end_us": 219442,
+          "result": "ok"
+        },
+        {
+          "phase": "baseline",
+          "start_us": 410682,
+          "end_us": 419519,
+          "result": "ok"
+        },
+        {
+          "phase": "fault",
+          "start_us": 611021,
+          "end_us": 1613462,
+          "result": "dns_error"
+        },
+        {
+          "phase": "fault",
+          "start_us": 1613638,
+          "end_us": 2621436,
+          "result": "dns_error"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 2946425,
+          "end_us": 2984440,
+          "result": "ok"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 3149455,
+          "end_us": 3380970,
+          "result": "ok"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 3381160,
+          "end_us": 3495256,
+          "result": "ok"
+        }
+      ],
+      "order": "incident-f51d80bec6-dns-3",
+      "artifact_count": 1,
+      "verified_utc": "2026-12-28T09:46:26.606129+00:00"
+    },
+    {
+      "case": "connections",
+      "started_utc": "2026-12-28T09:46:27.095529+00:00",
+      "injected_us": 441595,
+      "detected_us": 833713,
+      "repair_us": 1090948,
+      "recovered_us": 1506163,
+      "evidence": {
+        "soft_limit": 16,
+        "connected_sockets": 13,
+        "limit_restored": true,
+        "ready_during": 1,
+        "ready_after": 1,
+        "other_process_healthy": true
+      },
+      "samples": [
+        {
+          "phase": "baseline",
+          "start_us": 22772,
+          "end_us": 52478,
+          "result": "ok"
+        },
+        {
+          "phase": "baseline",
+          "start_us": 226488,
+          "end_us": 237989,
+          "result": "ok"
+        },
+        {
+          "phase": "baseline",
+          "start_us": 431641,
+          "end_us": 441587,
+          "result": "ok"
+        },
+        {
+          "phase": "fault",
+          "start_us": 633187,
+          "end_us": 633946,
+          "result": "EMFILE"
+        },
+        {
+          "phase": "fault",
+          "start_us": 833473,
+          "end_us": 833713,
+          "result": "EMFILE"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 1093735,
+          "end_us": 1098905,
+          "result": "ok"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 1293957,
+          "end_us": 1307965,
+          "result": "ok"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 1494982,
+          "end_us": 1506163,
+          "result": "ok"
+        }
+      ],
+      "order": "incident-f51d80bec6-connections-3",
+      "artifact_count": 1,
+      "verified_utc": "2026-12-28T09:46:28.917855+00:00"
+    },
+    {
+      "case": "loss",
+      "started_utc": "2026-12-28T09:46:29.273482+00:00",
+      "injected_us": 421904,
+      "detected_us": 1825047,
+      "repair_us": 1973818,
+      "recovered_us": 2398439,
+      "evidence": {
+        "dns_healthy": true,
+        "direct_pod_healthy": true,
+        "drops": {
+          "tcp": 2
+        },
+        "rules_restored": true,
+        "ready_during": 1,
+        "ready_after": 1
+      },
+      "samples": [
+        {
+          "phase": "baseline",
+          "start_us": 11547,
+          "end_us": 15128,
+          "result": "ok"
+        },
+        {
+          "phase": "baseline",
+          "start_us": 213888,
+          "end_us": 218915,
+          "result": "ok"
+        },
+        {
+          "phase": "baseline",
+          "start_us": 416379,
+          "end_us": 421901,
+          "result": "ok"
+        },
+        {
+          "phase": "fault",
+          "start_us": 619819,
+          "end_us": 1221912,
+          "result": "timeout"
+        },
+        {
+          "phase": "fault",
+          "start_us": 1222031,
+          "end_us": 1825047,
+          "result": "timeout"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 1986719,
+          "end_us": 1989648,
+          "result": "ok"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 2186847,
+          "end_us": 2197305,
+          "result": "ok"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 2387153,
+          "end_us": 2398439,
+          "result": "ok"
+        }
+      ],
+      "order": "incident-f51d80bec6-loss-3",
+      "artifact_count": 1,
+      "verified_utc": "2026-12-28T09:46:32.564474+00:00"
+    },
+    {
+      "case": "endpoints",
+      "started_utc": "2026-12-28T09:46:33.002981+00:00",
+      "injected_us": 419634,
+      "detected_us": 814969,
+      "repair_us": 952707,
+      "recovered_us": 2035822,
+      "evidence": {
+        "dns_healthy": true,
+        "direct_pod_healthy": true,
+        "ready_during": 0,
+        "ready_after": 1
+      },
+      "samples": [
+        {
+          "phase": "baseline",
+          "start_us": 7742,
+          "end_us": 17528,
+          "result": "ok"
+        },
+        {
+          "phase": "baseline",
+          "start_us": 208398,
+          "end_us": 217972,
+          "result": "ok"
+        },
+        {
+          "phase": "baseline",
+          "start_us": 408702,
+          "end_us": 419626,
+          "result": "ok"
+        },
+        {
+          "phase": "fault",
+          "start_us": 613107,
+          "end_us": 614817,
+          "result": "refused"
+        },
+        {
+          "phase": "fault",
+          "start_us": 813641,
+          "end_us": 814969,
+          "result": "refused"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 1013810,
+          "end_us": 1014666,
+          "result": "refused"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 1213943,
+          "end_us": 1215312,
+          "result": "refused"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 1418872,
+          "end_us": 1420304,
+          "result": "refused"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 1619726,
+          "end_us": 1637744,
+          "result": "ok"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 1820893,
+          "end_us": 1832022,
+          "result": "ok"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 2024582,
+          "end_us": 2035822,
+          "result": "ok"
+        }
+      ],
+      "order": "incident-f51d80bec6-endpoints-3",
+      "artifact_count": 1,
+      "verified_utc": "2026-12-28T09:46:35.685717+00:00"
+    }
+  ],
+  "finished_utc": "2026-12-28T09:46:35.686210+00:00"
+}

@@ -1,0 +1,109 @@
+{
+  "version": 2,
+  "prefix": "bench-ea96feb1-e78c-4571-8e94-ee173c50c1ab-",
+  "start": "2026-12-27T14:04:43.561411462Z",
+  "end": "2026-12-27T14:08:21.561411462Z",
+  "rate": 125,
+  "seconds": 218,
+  "offered": 27250,
+  "max_inflight": 22,
+  "preconnected": false,
+  "min_dispatch_pct": 22,
+  "capacity_stop": false,
+  "dropped_before_dispatch": 1140,
+  "dropped_late": 60,
+  "dropped_inflight_full": 1080,
+  "windows": [
+    {
+      "start": "2026-12-27T14:04:30Z",
+      "offered": 2055,
+      "posted": 1631,
+      "http_200": 1631,
+      "late": 37,
+      "inflight_full": 387,
+      "p95_dispatch_delay_ms": 26,
+      "p95_http_ms": 393
+    },
+    {
+      "start": "2026-12-27T14:05:00Z",
+      "offered": 3750,
+      "posted": 3589,
+      "http_200": 3589,
+      "late": 4,
+      "inflight_full": 157,
+      "p95_dispatch_delay_ms": 8,
+      "p95_http_ms": 186
+    },
+    {
+      "start": "2026-12-27T14:05:30Z",
+      "offered": 3750,
+      "posted": 3577,
+      "http_200": 3577,
+      "late": 16,
+      "inflight_full": 157,
+      "p95_dispatch_delay_ms": 2,
+      "p95_http_ms": 48
+    },
+    {
+      "start": "2026-12-27T14:06:00Z",
+      "offered": 3750,
+      "posted": 3698,
+      "http_200": 3698,
+      "late": 0,
+      "inflight_full": 52,
+      "p95_dispatch_delay_ms": 2,
+      "p95_http_ms": 26
+    },
+    {
+      "start": "2026-12-27T14:06:30Z",
+      "offered": 3750,
+      "posted": 3691,
+      "http_200": 3691,
+      "late": 3,
+      "inflight_full": 56,
+      "p95_dispatch_delay_ms": 2,
+      "p95_http_ms": 33
+    },
+    {
+      "start": "2026-12-27T14:07:00Z",
+      "offered": 3750,
+      "posted": 3687,
+      "http_200": 3687,
+      "late": 0,
+      "inflight_full": 63,
+      "p95_dispatch_delay_ms": 2,
+      "p95_http_ms": 21
+    },
+    {
+      "start": "2026-12-27T14:07:30Z",
+      "offered": 3750,
+      "posted": 3731,
+      "http_200": 3731,
+      "late": 0,
+      "inflight_full": 19,
+      "p95_dispatch_delay_ms": 1,
+      "p95_http_ms": 13
+    },
+    {
+      "start": "2026-12-27T14:08:00Z",
+      "offered": 2695,
+      "posted": 2506,
+      "http_200": 2506,
+      "late": 0,
+      "inflight_full": 189,
+      "p95_dispatch_delay_ms": 2,
+      "p95_http_ms": 135
+    }
+  ],
+  "p95_client_millis": 115,
+  "http_codes": {
+    "200": 26110
+  },
+  "cells": [
+    {
+      "cell": "cell-01",
+      "posted": 26110,
+      "acknowledged": 26110
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "name": "kind-cell-01-control-plane",
+    "sync": "Synced",
+    "health": "Healthy",
+    "revision": "e42051a6010625141c5f9b99892e590630e1d911"
+  },
+  {
+    "name": "kind-cell-01-fulfillment",
+    "sync": "Synced",
+    "health": "Healthy",
+    "revision": "e42051a6010625141c5f9b99892e590630e1d911"
+  },
+  {
+    "name": "kind-cell-01-orders",
+    "sync": "Synced",
+    "health": "Healthy",
+    "revision": "0355f71a457460d64d8bfdd45aa4516fa3826d1d"
+  }
+]

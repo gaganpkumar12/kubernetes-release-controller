@@ -1,0 +1,69 @@
+{
+  "settings": {
+    "vary": "inflight",
+    "values": [
+      64,
+      120
+    ],
+    "repeats": 1,
+    "fixed_poll_ms": 10,
+    "rate": 400,
+    "seconds": 30,
+    "preconnect": true,
+    "warmup": 5
+  },
+  "trials": [
+    {
+      "run": "1-64",
+      "poll_ms": 10,
+      "max_inflight": 64,
+      "passes": false,
+      "server": {
+        "observed": 11915,
+        "p95_upper_ms": 5.0
+      },
+      "accepted": 11915,
+      "completed": 11915,
+      "p99_completion_ms": 30.71,
+      "client_p95_ms": 3,
+      "late": 39,
+      "inflight_full": 46,
+      "mid_backlog": 6,
+      "end_backlog": 5,
+      "peak_sampled_queue": 65
+    },
+    {
+      "run": "1-120",
+      "poll_ms": 10,
+      "max_inflight": 120,
+      "passes": false,
+      "server": {
+        "observed": 11992,
+        "p95_upper_ms": 5.0
+      },
+      "accepted": 11992,
+      "completed": 11992,
+      "p99_completion_ms": 27.48,
+      "client_p95_ms": 3,
+      "late": 0,
+      "inflight_full": 8,
+      "mid_backlog": 5,
+      "end_backlog": 4,
+      "peak_sampled_queue": 8
+    }
+  ],
+  "medians": {
+    "64": {
+      "p99_completion_ms": 30.71,
+      "client_p95_ms": 3,
+      "late": 39,
+      "inflight_full": 46
+    },
+    "120": {
+      "p99_completion_ms": 27.48,
+      "client_p95_ms": 3,
+      "late": 0,
+      "inflight_full": 8
+    }
+  }
+}

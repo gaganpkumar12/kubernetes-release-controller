@@ -3,6 +3,7 @@ source "$(dirname "$0")/kind-common.sh"
 require_tools
 cd "$ROOT"
 scenario="${1:-bad}"
+[[ "${KIND_STAGE5_WAIT_SECONDS:-800}" =~ ^[1-9][0-9]{0,4}$ ]] || { echo "Invalid stage wait" >&2; exit 2; }
 case "$scenario" in
   good|bad|held) ;;
   *) echo "Usage: $0 [good|bad|held]" >&2; exit 2 ;;
@@ -24,6 +25,7 @@ release_id="$(uuidgen | tr '[:upper:]' '[:lower:]')"
 evidence="${KIND_EVIDENCE:-$KIND_STATE/evidence}/$scenario-$release_id"
 mkdir -p "$evidence"
 declare -a forwards=()
+router_pid=''
 load_pid=''
 load_stop=''
 stop_load() {
@@ -36,6 +38,37 @@ stop_load() {
 }
 cleanup() {
   stop_load || true
+  local -a route_args=()
+  if [[ -n "$router_pid" ]]; then
+    kill "$router_pid" 2>/dev/null || true
+    wait "$router_pid" 2>/dev/null || true
+    wait "$filter_pid" || true
+    rm -f "$evidence/traffic.pipe"
+    if [[ -s "$evidence/traffic.jsonl" ]]; then route_args=(--router "$evidence/traffic.jsonl"); fi
+  fi
+  if [[ -n "${control_url:-}" && -f "$evidence/created.json" ]] && declare -F audit >/dev/null; then
+    # Keep the last committed window on a hold or an early abort as well as a promotion.
+    audit > "$evidence/final-audit.json" || true
+    for label in load load-5 load-25 load-100; do
+      [[ -s "$evidence/$label.json" ]] || continue
+      local stage="${label#load-}"
+      [[ "$stage" == load ]] && stage=5
+      # Inspect committed effects even when the HTTP client timed out.
+      local prefix
+      prefix="$(jq -er '.prefix' "$evidence/$label.json")" || continue
+      if [[ "$prefix" =~ ^bench-[0-9a-f-]{36}-$ ]]; then
+        cell --request-timeout=12s exec postgres-0 -- psql -XqAt -U release_demo -d release_orders \
+          -v ON_ERROR_STOP=1 -c "SELECT json_build_object('accepted',count(*),'completed',count(a.order_id),
+            'within_deadline',count(*) FILTER (WHERE a.completed_at<=o.accepted_at+interval '15 seconds'),
+            'observed_at',clock_timestamp()) FROM orders.orders o LEFT JOIN fulfillment.artifact a USING(order_id)
+            WHERE o.order_id LIKE '$prefix%'" > "$evidence/$label-effects.json" || true
+      fi
+      if [[ -s "$evidence/final-audit.json" ]]; then
+        python3 bench/diagnose.py --stage "$stage" --audit "$evidence/final-audit.json" \
+          ${route_args[@]+"${route_args[@]}"} "$evidence/$label.json" > "$evidence/$label-diagnostic.json" || true
+      fi
+    done
+  fi
   for pid in "${forwards[@]}"; do kill "$pid" 2>/dev/null || true; done
 }
 trap cleanup EXIT
@@ -61,6 +94,7 @@ router_api="http://127.0.0.1:$forward_port"
 
 tag="$scenario"
 if [[ "$scenario" == held ]]; then tag=good; fi
+if [[ "${KIND_COMPACT:-false}" == true && "$tag" == good ]]; then tag=compact-good; fi
 candidate_digest="$(docker image inspect "release-controller/orders:$tag" --format '{{.Id}}')"
 candidate_history="$(git -C "$fixture" log --all --format=%H -S "$candidate_digest" -- gitops/envs/kind/orders.yaml)"
 if [[ "$candidate_digest" == "$previous_digest" || -n "$candidate_history" ]]; then
@@ -69,7 +103,7 @@ if [[ "$candidate_digest" == "$previous_digest" || -n "$candidate_history" ]]; t
   tag="candidate-$release_id"
   docker build -t "release-controller/orders:$tag" "$temp"
   rm -r "$temp"
-  kind load docker-image --name "$KIND_NAME" "release-controller/orders:$tag"
+  load_local_images "release-controller/orders:$tag"
   candidate_digest="$(docker image inspect "release-controller/orders:$tag" --format '{{.Id}}')"
 fi
 
@@ -112,6 +146,14 @@ route_has_weight() {
 wait_weight() {
   local weight="$1" expiry=$((SECONDS + $2)) checks=0
   while (( SECONDS < expiry )); do
+    if [[ -n "$load_pid" ]] && ! kill -0 "$load_pid" 2>/dev/null; then
+      local completed="$load_pid"
+      load_pid=''
+      if ! wait "$completed"; then
+        echo "Load generator stopped before the next stage. Inspect its manifest and log." >&2
+        return 1
+      fi
+    fi
     if curl -fsS --max-time 5 "$router_api/api/http/services" | route_has_weight "$weight"; then
       return 0
     fi
@@ -131,8 +173,9 @@ wait_weight() {
 
 router=''
 if [[ "$scenario" != held && "${KIND_TRAFFIC:-true}" == true ]]; then
-  router_binding="$(docker port "$KIND_NAME-control-plane" 30800/tcp 2>/dev/null || true)"
-  if [[ "$router_binding" =~ ^127\.0\.0\.1:[0-9]+$ ]]; then
+  if [[ -n "${KIND_COMPACT_ROUTER:-}" ]]; then
+    router="$KIND_COMPACT_ROUTER"
+  elif router_binding="$(docker port "$KIND_NAME-control-plane" 30800/tcp 2>/dev/null)" && [[ "$router_binding" =~ ^127\.0\.0\.1:[0-9]+$ ]]; then
     router="http://$router_binding"
   else
     start_forward traefik service/traefik 80 router
@@ -144,19 +187,27 @@ start_load() {
   if [[ -n "$router" ]]; then
     stop_load
     load_stop="$evidence/$label.stop"
-    bench/load.sh --target "cell-01=$router" --rate "$rate" \
+    if [[ -n "${KIND_COMPACT_ROUTER:-}" ]]; then
+      mkdir "$load_stop.d"
+      load_stop="$load_stop.d/stop"
+    fi
+    local stage="${label#load-}"
+    [[ "$stage" == load ]] && stage=5
+    bench/load.sh --min-dispatch-pct "${KIND_MIN_DISPATCH_PCT:-0}" --lab-stage "$stage" --target "cell-01=$router" --rate "$rate" \
       --seconds "${KIND_LOAD_SECONDS:-$seconds}" --max-inflight "${KIND_MAX_INFLIGHT:-120}" \
       --stop-file "$load_stop" --output "$evidence/$label.json" > "$evidence/$label.log" 2>&1 &
     load_pid="$!"
   fi
 }
-wait_weight 5 150
-if [[ "$scenario" == bad ]]; then
-  start_load load "${KIND_REQUESTS_PER_SECOND:-400}" 100
-elif [[ "$scenario" == good ]]; then
-  start_load load-5 "${KIND_REQUESTS_PER_SECOND:-400}" 540
+if [[ -n "$router" ]]; then
+  mkfifo "$evidence/traffic.pipe"
+  python3 bench/route-log.py < "$evidence/traffic.pipe" > "$evidence/traffic.jsonl" &
+  filter_pid="$!"
+  kubectl --context "kind-$KIND_NAME" -n traefik logs -f deployment/traefik --since=1s \
+    > "$evidence/traffic.pipe" 2>"$evidence/router-stream.log" &
+  router_pid="$!"
 fi
-
+wait_weight 5 150
 audit() {
   curl -fsS --max-time 8 -H "Authorization: Bearer $RELEASE_TOKEN" "$control_url/v1/releases/$release_id/audit"
 }
@@ -166,21 +217,36 @@ release() {
 }
 
 snapshot() {
+  local attempt
+  for attempt in 1 2 3; do
+    capture_snapshot "$1" && return 0
+    sleep 2
+  done
+  echo "Failed to snapshot $1" >&2
+  return 1
+}
+
+capture_snapshot() {
   local point="$1"
-  cell get rollout orders -o json > "$evidence/$point-rollout.json"
-  cell get analysisrun -o json > "$evidence/$point-analysisruns.json"
-  cell get job -o json > "$evidence/$point-jobs.json"
-  cell get traefikservice orders-traffic -o json > "$evidence/$point-route-resource.json"
-  cell get endpointslice -o json > "$evidence/$point-endpointslices.json"
-  curl -fsS "$router_api/api/http/services" > "$evidence/$point-routes.json"
-  audit > "$evidence/$point-audit.json"
-  release > "$evidence/$point-release.json"
+  cell get rollout orders -o json > "$evidence/$point-rollout.json" || return 1
+  cell get analysisrun -o json > "$evidence/$point-analysisruns.json" || return 1
+  cell get job -o json > "$evidence/$point-jobs.json" || return 1
+  cell get traefikservice orders-traffic -o json > "$evidence/$point-route-resource.json" || return 1
+  cell get endpointslice -o json > "$evidence/$point-endpointslices.json" || return 1
+  curl -fsS "$router_api/api/http/services" > "$evidence/$point-routes.json" || return 1
+  audit > "$evidence/$point-audit.json" || return 1
+  release > "$evidence/$point-release.json" || return 1
 }
 
 wait_release() {
   local expected="$1" limit="$2" expiry=$((SECONDS + $2))
   while (( SECONDS < expiry )); do
     release > "$evidence/current-release.json" || true
+    if [[ "$expected" == STABLE ]] && jq -e '.status=="ROLLED_BACK" or .status=="CONVERGED"' "$evidence/current-release.json" >/dev/null; then
+      echo "Release rolled back before STABLE" >&2
+      snapshot runtime-abort || true
+      return 1
+    fi
     if jq -e --arg status "$expected" '.status==$status' "$evidence/current-release.json" >/dev/null; then
       return 0
     fi
@@ -204,7 +270,14 @@ active_stage() {
   jq -c '[.metadata.generation, .status.currentStepIndex, .status.canary.currentStepAnalysisRunStatus.name]' "$1"
 }
 
-snapshot stage-5
+# Keep the initial API snapshot out of the compact lab's traffic ramp.
+if [[ "${KIND_COMPACT:-false}" == true ]]; then snapshot stage-5; fi
+if [[ "$scenario" == bad ]]; then
+  start_load load "${KIND_REQUESTS_PER_SECOND:-400}" 100
+elif [[ "$scenario" == good ]]; then
+  start_load load-5 "${KIND_REQUESTS_PER_SECOND:-400}" 540
+fi
+if [[ "${KIND_COMPACT:-false}" != true ]]; then snapshot stage-5; fi
 if [[ "$scenario" == bad ]]; then
   for cohort in stable canary; do
     start_forward "$WORKLOAD_NAMESPACE" "service/orders-$cohort" 8080 "ack-$cohort"
@@ -220,7 +293,10 @@ if [[ "$scenario" == bad ]]; then
   done
 fi
 if [[ "$scenario" == good ]]; then
-  wait_weight 25 800
+  if ! wait_weight 25 "${KIND_STAGE5_WAIT_SECONDS:-800}"; then
+    snapshot last-observation || true
+    exit 1
+  fi
   start_load load-25 "${KIND_STAGE_25_REQUESTS_PER_SECOND:-${KIND_REQUESTS_PER_SECOND:-135}}" 540
   snapshot stage-25-before-sync
   force_sync orders "$sha"
@@ -245,6 +321,10 @@ if [[ "$scenario" == good ]]; then
   snapshot stage-100
   wait_release STABLE 900
   snapshot promoted
+  if [[ "${KIND_COMPACT:-false}" == true ]]; then
+    python3 bench/promotion.py "$evidence" > "$evidence/verification.json"
+    cat "$evidence/verification.json"
+  fi
   jq -e '[.[] | select(.eventType=="PASS") | .details.stage] | unique | length==3' \
     "$evidence/promoted-audit.json" >/dev/null
   stop_load

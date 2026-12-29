@@ -1,0 +1,119 @@
+{
+  "settings": {
+    "vary": "poll",
+    "values": [
+      50,
+      10
+    ],
+    "repeats": 3,
+    "rate": 400,
+    "seconds": 30,
+    "warmup": 5
+  },
+  "trials": [
+    {
+      "run": "1-50",
+      "poll_ms": 50,
+      "max_inflight": 120,
+      "passes": false,
+      "accepted": 11997,
+      "completed": 11997,
+      "p99_completion_ms": 199.26,
+      "client_p95_ms": 52,
+      "late": 3,
+      "inflight_full": 0,
+      "mid_backlog": 14,
+      "end_backlog": 29,
+      "peak_sampled_queue": 28
+    },
+    {
+      "run": "1-10",
+      "poll_ms": 10,
+      "max_inflight": 120,
+      "passes": false,
+      "accepted": 12000,
+      "completed": 12000,
+      "p99_completion_ms": 89.36,
+      "client_p95_ms": 29,
+      "late": 0,
+      "inflight_full": 0,
+      "mid_backlog": 5,
+      "end_backlog": 12,
+      "peak_sampled_queue": 64
+    },
+    {
+      "run": "2-10",
+      "poll_ms": 10,
+      "max_inflight": 120,
+      "passes": true,
+      "accepted": 12000,
+      "completed": 12000,
+      "p99_completion_ms": 26.7,
+      "client_p95_ms": 6,
+      "late": 0,
+      "inflight_full": 0,
+      "mid_backlog": 4,
+      "end_backlog": 4,
+      "peak_sampled_queue": 15
+    },
+    {
+      "run": "2-50",
+      "poll_ms": 50,
+      "max_inflight": 120,
+      "passes": false,
+      "accepted": 11991,
+      "completed": 11991,
+      "p99_completion_ms": 115.83,
+      "client_p95_ms": 54,
+      "late": 0,
+      "inflight_full": 9,
+      "mid_backlog": 6,
+      "end_backlog": 15,
+      "peak_sampled_queue": 104
+    },
+    {
+      "run": "3-50",
+      "poll_ms": 50,
+      "max_inflight": 120,
+      "passes": false,
+      "accepted": 11385,
+      "completed": 11385,
+      "p99_completion_ms": 1666.82,
+      "client_p95_ms": 359,
+      "late": 243,
+      "inflight_full": 372,
+      "mid_backlog": 7,
+      "end_backlog": 298,
+      "peak_sampled_queue": 419
+    },
+    {
+      "run": "3-10",
+      "poll_ms": 10,
+      "max_inflight": 120,
+      "passes": false,
+      "accepted": 11505,
+      "completed": 11505,
+      "p99_completion_ms": 482.11,
+      "client_p95_ms": 380,
+      "late": 97,
+      "inflight_full": 398,
+      "mid_backlog": 8,
+      "end_backlog": 21,
+      "peak_sampled_queue": 165
+    }
+  ],
+  "medians": {
+    "50": {
+      "p99_completion_ms": 199.26,
+      "client_p95_ms": 54,
+      "late": 3,
+      "inflight_full": 9
+    },
+    "10": {
+      "p99_completion_ms": 89.36,
+      "client_p95_ms": 29,
+      "late": 0,
+      "inflight_full": 0
+    }
+  }
+}

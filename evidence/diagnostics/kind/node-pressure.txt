@@ -1,0 +1,270 @@
+2026-12-26T15:04:55Z
+cpu some avg10=60.28 avg60=39.14 avg300=20.13 total=391046050
+io some avg10=9.97 avg60=8.52 avg300=4.01 total=48976450
+memory some avg10=2.40 avg60=2.60 avg300=1.22 total=12509367
+usage_usec 1250709533
+nr_throttled 0
+throttled_usec 0
+MemAvailable:    1665320 kB
+SwapTotal:       1048572 kB
+SwapFree:         837300 kB
+2026-12-26T15:05:06Z
+cpu some avg10=62.09 avg60=43.63 avg300=21.90 total=397667904
+io some avg10=7.11 avg60=8.06 avg300=4.09 total=49679753
+memory some avg10=0.87 avg60=2.18 avg300=1.18 total=12575259
+usage_usec 1309702600
+nr_throttled 0
+throttled_usec 0
+MemAvailable:    1622868 kB
+SwapTotal:       1048572 kB
+SwapFree:         837344 kB
+2026-12-26T15:05:16Z
+cpu some avg10=61.86 avg60=46.46 avg300=23.26 total=404013988
+io some avg10=8.77 avg60=8.14 avg300=4.24 total=50666697
+memory some avg10=1.53 avg60=2.13 avg300=1.21 total=12858224
+usage_usec 1367414148
+nr_throttled 0
+throttled_usec 0
+MemAvailable:    1556052 kB
+SwapTotal:       1048572 kB
+SwapFree:         829296 kB
+2026-12-26T15:05:26Z
+cpu some avg10=69.28 avg60=50.54 avg300=24.94 total=411659661
+io some avg10=8.57 avg60=8.23 avg300=4.39 total=51557937
+memory some avg10=1.41 avg60=2.01 avg300=1.21 total=13004172
+usage_usec 1432015603
+nr_throttled 0
+throttled_usec 0
+MemAvailable:    1531868 kB
+SwapTotal:       1048572 kB
+SwapFree:         833144 kB
+2026-12-26T15:05:36Z
+cpu some avg10=64.96 avg60=52.59 avg300=26.27 total=417949947
+io some avg10=9.40 avg60=8.53 avg300=4.59 total=52664689
+memory some avg10=2.31 avg60=2.16 avg300=1.27 total=13348071
+usage_usec 1491856276
+nr_throttled 0
+throttled_usec 0
+MemAvailable:    1502072 kB
+SwapTotal:       1048572 kB
+SwapFree:         832092 kB
+2026-12-26T15:05:46Z
+cpu some avg10=47.52 avg60=50.20 avg300=26.63 total=421874129
+io some avg10=13.21 avg60=9.43 avg300=4.92 total=54099793
+memory some avg10=3.98 avg60=2.49 avg300=1.37 total=13817229
+usage_usec 1539387769
+nr_throttled 0
+throttled_usec 0
+MemAvailable:    1394844 kB
+SwapTotal:       1048572 kB
+SwapFree:         830692 kB
+2026-12-26T15:05:56Z
+cpu some avg10=50.09 avg60=50.50 avg300=27.49 total=427266433
+io some avg10=10.27 avg60=9.22 avg300=5.02 total=55024204
+memory some avg10=2.40 avg60=2.33 avg300=1.37 total=14030744
+usage_usec 1596325600
+nr_throttled 0
+throttled_usec 0
+MemAvailable:    1292812 kB
+SwapTotal:       1048572 kB
+SwapFree:         818876 kB
+2026-12-26T15:06:07Z
+cpu some avg10=60.39 avg60=53.04 avg300=28.83 total=433946782
+io some avg10=7.79 avg60=8.86 avg300=5.09 total=55695435
+memory some avg10=2.11 avg60=2.27 avg300=1.39 total=14268896
+usage_usec 1657869155
+nr_throttled 0
+throttled_usec 0
+MemAvailable:    1296152 kB
+SwapTotal:       1048572 kB
+SwapFree:         817476 kB
+2026-12-26T15:06:17Z
+cpu some avg10=58.69 avg60=53.85 avg300=29.83 total=440021224
+io some avg10=6.47 avg60=8.44 avg300=5.12 total=56338828
+memory some avg10=1.50 avg60=2.11 avg300=1.39 total=14429365
+usage_usec 1712004800
+nr_throttled 0
+throttled_usec 0
+MemAvailable:    1282180 kB
+SwapTotal:       1048572 kB
+SwapFree:         814144 kB
+2026-12-26T15:06:27Z
+cpu some avg10=44.47 avg60=51.27 avg300=30.08 total=443716067
+io some avg10=8.35 avg60=8.30 avg300=5.20 total=57764040
+memory some avg10=0.73 avg60=1.81 avg300=1.35 total=14512799
+usage_usec 1748373491
+nr_throttled 0
+throttled_usec 0
+MemAvailable:    1237760 kB
+SwapTotal:       1048572 kB
+SwapFree:         811196 kB
+2026-12-26T15:06:37Z
+cpu some avg10=35.87 avg60=48.49 avg300=30.19 total=446642108
+io some avg10=8.07 avg60=8.60 avg300=5.38 total=58161065
+memory some avg10=1.09 avg60=1.72 avg300=1.34 total=14660797
+usage_usec 1773368029
+nr_throttled 0
+throttled_usec 0
+MemAvailable:    1213160 kB
+SwapTotal:       1048572 kB
+SwapFree:         809896 kB
+2026-12-26T15:06:47Z
+cpu some avg10=22.34 avg60=43.12 avg300=29.62 total=448606137
+io some avg10=6.11 avg60=7.95 avg300=5.34 total=58773577
+memory some avg10=1.27 avg60=1.64 avg300=1.34 total=14919562
+usage_usec 1796909238
+nr_throttled 0
+throttled_usec 0
+MemAvailable:    1220980 kB
+SwapTotal:       1048572 kB
+SwapFree:         815448 kB
+2026-12-26T15:06:57Z
+cpu some avg10=47.16 avg60=45.57 avg300=30.60 total=455092969
+io some avg10=8.95 avg60=8.22 avg300=5.49 total=59851734
+memory some avg10=4.51 avg60=2.27 avg300=1.48 total=15564731
+usage_usec 1859332693
+nr_throttled 0
+throttled_usec 0
+MemAvailable:    1137108 kB
+SwapTotal:       1048572 kB
+SwapFree:         806780 kB
+2026-12-26T15:07:08Z
+cpu some avg10=45.76 avg60=45.88 avg300=31.29 total=459975934
+io some avg10=9.28 avg60=8.55 avg300=5.67 total=60962652
+memory some avg10=4.77 avg60=2.86 avg300=1.65 total=16154066
+usage_usec 1908078540
+nr_throttled 0
+throttled_usec 0
+MemAvailable:    1050432 kB
+SwapTotal:       1048572 kB
+SwapFree:         791248 kB
+2026-12-26T15:07:18Z
+cpu some avg10=41.79 avg60=44.95 avg300=31.58 total=463885021
+io some avg10=14.50 avg60=9.75 avg300=6.03 total=62638968
+memory some avg10=5.44 avg60=3.26 avg300=1.78 total=16750220
+usage_usec 1955646124
+nr_throttled 0
+throttled_usec 0
+MemAvailable:    1053200 kB
+SwapTotal:       1048572 kB
+SwapFree:         789024 kB
+2026-12-26T15:07:28Z
+cpu some avg10=28.83 avg60=41.82 avg300=31.36 total=466720091
+io some avg10=18.74 avg60=11.12 avg300=6.45 total=64756085
+memory some avg10=5.52 avg60=3.56 avg300=1.90 total=17411203
+usage_usec 1995324481
+nr_throttled 0
+throttled_usec 0
+MemAvailable:     993140 kB
+SwapTotal:       1048572 kB
+SwapFree:         775820 kB
+2026-12-26T15:07:39Z
+cpu some avg10=51.97 avg60=45.16 avg300=32.44 total=473474080
+io some avg10=34.87 avg60=16.12 avg300=7.70 total=69374543
+memory some avg10=23.19 avg60=7.86 avg300=2.89 total=20718347
+usage_usec 2051082746
+nr_throttled 0
+throttled_usec 0
+MemAvailable:    1068032 kB
+SwapTotal:       1048572 kB
+SwapFree:         726984 kB
+2026-12-26T15:07:49Z
+cpu some avg10=63.39 avg60=48.91 avg300=33.69 total=480827443
+io some avg10=43.39 avg60=20.88 avg300=9.03 total=74225373
+memory some avg10=18.35 avg60=8.99 avg300=3.30 total=22056808
+usage_usec 2105945278
+nr_throttled 0
+throttled_usec 0
+MemAvailable:    1038068 kB
+SwapTotal:       1048572 kB
+SwapFree:         719792 kB
+2026-12-26T15:07:59Z
+cpu some avg10=75.74 avg60=54.11 avg300=35.35 total=489225323
+io some avg10=40.01 avg60=23.79 avg300=10.08 total=78126147
+memory some avg10=15.58 avg60=9.73 avg300=3.66 total=23590858
+usage_usec 2167640697
+nr_throttled 0
+throttled_usec 0
+MemAvailable:     959664 kB
+SwapTotal:       1048572 kB
+SwapFree:         715972 kB
+2026-12-26T15:08:09Z
+cpu some avg10=78.17 avg60=58.17 avg300=36.88 total=497427978
+io some avg10=47.24 avg60=27.72 avg300=11.39 total=83791903
+memory some avg10=21.08 avg60=11.67 avg300=4.28 total=26691335
+usage_usec 2226461659
+nr_throttled 0
+throttled_usec 0
+MemAvailable:    1011140 kB
+SwapTotal:       1048572 kB
+SwapFree:         689700 kB
+2026-12-26T15:08:20Z
+cpu some avg10=78.51 avg60=61.90 avg300=38.58 total=505696101
+io some avg10=51.18 avg60=32.33 avg300=13.09 total=89185890
+memory some avg10=20.65 avg60=13.73 avg300=5.06 total=28640309
+usage_usec 2285245550
+nr_throttled 0
+throttled_usec 0
+MemAvailable:     952148 kB
+SwapTotal:       1048572 kB
+SwapFree:         682472 kB
+2026-12-26T15:08:30Z
+cpu some avg10=82.47 avg60=65.41 avg300=40.14 total=514880936
+io some avg10=56.31 avg60=36.27 avg300=14.60 total=95581163
+memory some avg10=32.58 avg60=17.11 avg300=6.08 total=32504784
+usage_usec 2346724951
+nr_throttled 0
+throttled_usec 0
+MemAvailable:     992780 kB
+SwapTotal:       1048572 kB
+SwapFree:         663748 kB
+2026-12-26T15:08:41Z
+cpu some avg10=82.97 avg60=68.14 avg300=41.59 total=523797036
+io some avg10=59.82 avg60=40.08 avg300=16.16 total=101909945
+memory some avg10=34.14 avg60=19.76 avg300=7.03 total=36104052
+usage_usec 2407875339
+nr_throttled 0
+throttled_usec 0
+MemAvailable:     979408 kB
+SwapTotal:       1048572 kB
+SwapFree:         653744 kB
+2026-12-26T15:08:51Z
+cpu some avg10=79.64 avg60=69.88 avg300=42.88 total=531641199
+io some avg10=61.45 avg60=43.29 avg300=17.67 total=108509491
+memory some avg10=33.76 avg60=21.56 avg300=7.84 total=39200014
+usage_usec 2461440970
+nr_throttled 0
+throttled_usec 0
+MemAvailable:     976232 kB
+SwapTotal:       1048572 kB
+SwapFree:         646268 kB
+2026-12-26T15:09:02Z
+cpu some avg10=77.33 avg60=70.43 avg300=43.90 total=539549543
+io some avg10=59.35 avg60=45.44 avg300=19.00 total=114427213
+memory some avg10=25.75 avg60=21.40 avg300=8.27 total=41689517
+usage_usec 2520674107
+nr_throttled 0
+throttled_usec 0
+MemAvailable:    1051868 kB
+SwapTotal:       1048572 kB
+SwapFree:         643120 kB
+2026-12-26T15:09:12Z
+cpu some avg10=80.50 avg60=72.50 avg300=45.43 total=547946380
+io some avg10=44.97 avg60=44.76 avg300=19.94 total=118209123
+memory some avg10=13.76 avg60=19.33 avg300=8.35 total=42239231
+usage_usec 2584906469
+nr_throttled 0
+throttled_usec 0
+MemAvailable:    1220944 kB
+SwapTotal:       1048572 kB
+SwapFree:         648088 kB
+2026-12-26T15:09:22Z
+cpu some avg10=80.51 avg60=73.71 avg300=46.61 total=556196475
+io some avg10=31.81 avg60=41.58 avg300=20.08 total=120700230
+memory some avg10=6.83 avg60=16.77 avg300=8.15 total=42607759
+usage_usec 2650162784
+nr_throttled 0
+throttled_usec 0
+MemAvailable:    1184464 kB
+SwapTotal:       1048572 kB
+SwapFree:         664560 kB

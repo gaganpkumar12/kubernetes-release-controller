@@ -141,6 +141,222 @@
           "expr": "min by (app) (up{job=\"release-cell\"})"
         }
       ]
+    },
+    {
+      "id": 6,
+      "title": "On-time fulfillment by cohort · latest sampled window",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "release-prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 16
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "release:probe_success:ratio"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Fulfillment error budget burn · 99% objective",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "release-prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 24
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "release:probe_burn:ratio"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Pending orders including leased work",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "release-prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 24
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "max by (cell) (fulfillment_live_pending)"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "title": "Waiting for a database connection",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "release-prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 32
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "max by (app, pod) (hikaricp_connections_pending)"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "title": "Connection acquisition · mean",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "release-prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 32
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (app) (rate(hikaricp_connections_acquire_seconds_sum[1m])) / sum by (app) (rate(hikaricp_connections_acquire_seconds_count[1m]))"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "title": "Candidate samples per 30 seconds by revision",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "release-prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 40
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (cell, revision) (increase(orders_http_request_duration_seconds_count[30s]))"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "title": "Gate failure share · terminal decisions",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "release-prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 40
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (cell) (increase(release_gate_decisions_total{state=\"FAIL\"}[15m])) / sum by (cell) (increase(release_gate_decisions_total{state=~\"PASS|FAIL\"}[15m]))"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "title": "Sampled budget burn · 1 and 5 minute means",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "release-prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 48
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "release:probe_burn:mean1m",
+          "legendFormat": "{{cohort}} · 1m"
+        },
+        {
+          "refId": "B",
+          "expr": "release:probe_burn:mean5m",
+          "legendFormat": "{{cohort}} · 5m"
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,89 @@
+{
+  "version": 2,
+  "prefix": "bench-78536fbc-71bc-4cf0-89e3-18e9b69b2fa1-",
+  "start": "2026-12-27T14:16:58.590341094Z",
+  "end": "2026-12-27T14:19:25.590341094Z",
+  "rate": 85,
+  "seconds": 147,
+  "offered": 12495,
+  "max_inflight": 22,
+  "preconnected": false,
+  "min_dispatch_pct": 22,
+  "capacity_stop": false,
+  "dropped_before_dispatch": 122,
+  "dropped_late": 5,
+  "dropped_inflight_full": 117,
+  "windows": [
+    {
+      "start": "2026-12-27T14:16:30Z",
+      "offered": 120,
+      "posted": 120,
+      "http_200": 120,
+      "late": 0,
+      "inflight_full": 0,
+      "p95_dispatch_delay_ms": 30,
+      "p95_http_ms": 83
+    },
+    {
+      "start": "2026-12-27T14:17:00Z",
+      "offered": 2550,
+      "posted": 2503,
+      "http_200": 2503,
+      "late": 1,
+      "inflight_full": 46,
+      "p95_dispatch_delay_ms": 2,
+      "p95_http_ms": 38
+    },
+    {
+      "start": "2026-12-27T14:17:30Z",
+      "offered": 2550,
+      "posted": 2550,
+      "http_200": 2550,
+      "late": 0,
+      "inflight_full": 0,
+      "p95_dispatch_delay_ms": 2,
+      "p95_http_ms": 15
+    },
+    {
+      "start": "2026-12-27T14:18:00Z",
+      "offered": 2550,
+      "posted": 2516,
+      "http_200": 2516,
+      "late": 0,
+      "inflight_full": 34,
+      "p95_dispatch_delay_ms": 2,
+      "p95_http_ms": 24
+    },
+    {
+      "start": "2026-12-27T14:18:30Z",
+      "offered": 2550,
+      "posted": 2524,
+      "http_200": 2524,
+      "late": 0,
+      "inflight_full": 26,
+      "p95_dispatch_delay_ms": 2,
+      "p95_http_ms": 17
+    },
+    {
+      "start": "2026-12-27T14:19:00Z",
+      "offered": 2175,
+      "posted": 2160,
+      "http_200": 2160,
+      "late": 4,
+      "inflight_full": 11,
+      "p95_dispatch_delay_ms": 2,
+      "p95_http_ms": 71
+    }
+  ],
+  "p95_client_millis": 32,
+  "http_codes": {
+    "200": 12373
+  },
+  "cells": [
+    {
+      "cell": "cell-01",
+      "posted": 12373,
+      "acknowledged": 12373
+    }
+  ]
+}

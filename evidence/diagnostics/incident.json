@@ -1,0 +1,64 @@
+{
+  "scope": "isolated kind namespace, synthetic orders",
+  "baseline": "baseline",
+  "dns": {
+    "observed": "NXDOMAIN",
+    "known_service_resolves": true,
+    "recovery_order": "dns",
+    "drill_seconds_including_checks": 1.15
+  },
+  "selector": {
+    "ready_endpoints_during_fault": 0,
+    "direct_pod_healthy": true,
+    "listening_port": 8080,
+    "service_failed": true,
+    "recovery_order": "selector",
+    "drill_seconds_including_checks": 2.06
+  },
+  "port": {
+    "ready_endpoints_during_fault": 1,
+    "direct_pod_healthy": true,
+    "listening_port": 8080,
+    "service_failed": true,
+    "recovery_order": "port",
+    "drill_seconds_including_checks": 2.25
+  },
+  "cpu": {
+    "compression_32_mib": [
+      {
+        "limit": "1",
+        "throttled_periods": 5,
+        "throttled_us": 28901,
+        "elapsed_s": 0.58
+      },
+      {
+        "limit": "100m",
+        "throttled_periods": 56,
+        "throttled_us": 4113126,
+        "elapsed_s": 7.6
+      },
+      {
+        "limit": "1",
+        "throttled_periods": 5,
+        "throttled_us": 58353,
+        "elapsed_s": 0.56
+      }
+    ],
+    "linux_pressure": [
+      "some avg10=17.27 avg60=14.54 avg300=8.99 total=311872214",
+      "full avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+      "some avg10=0.28 avg60=0.92 avg300=1.01 total=31979467",
+      "full avg10=0.18 avg60=0.51 avg300=0.61 total=19777994"
+    ],
+    "recovery_order": "cpu",
+    "drill_seconds_including_checks": 22.81
+  },
+  "pool": {
+    "postgres_lock_waiters": 3,
+    "hikari_pending": 4.0,
+    "recovered_reads": 6,
+    "recovery_order": "pool",
+    "drill_seconds_including_checks": 13.4
+  },
+  "finished_utc": "2026-12-26T14:58:19.498582+00:00"
+}

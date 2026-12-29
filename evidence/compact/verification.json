@@ -1,0 +1,90 @@
+{
+  "release": "77069406-c639-47bd-95bf-5ef408b89354",
+  "status": "STABLE",
+  "policy": "standard-v1",
+  "candidate": "sha256:103367c9de9934fe72e2fcec7e51ca721798fc8b2b602b32717bbf56f676387a",
+  "git": "0355f71a457460d64d8bfdd45aa4516fa3826d1d",
+  "stages": [
+    {
+      "stage": 5,
+      "run": "eb47a263-0764-4523-954f-f10493498f2a",
+      "windows": [
+        {
+          "end": "2026-12-27T14:12:00Z",
+          "samples": 527,
+          "p95_ms": 45.613,
+          "on_time": 150,
+          "attempts": 150
+        },
+        {
+          "end": "2026-12-27T14:12:30Z",
+          "samples": 522,
+          "p95_ms": 41.852,
+          "on_time": 148,
+          "attempts": 148
+        },
+        {
+          "end": "2026-12-27T14:13:00Z",
+          "samples": 548,
+          "p95_ms": 42.098,
+          "on_time": 147,
+          "attempts": 147
+        }
+      ]
+    },
+    {
+      "stage": 25,
+      "run": "7e905584-705e-4418-a4f1-a6dde84eed84",
+      "windows": [
+        {
+          "end": "2026-12-27T14:15:30Z",
+          "samples": 2367,
+          "p95_ms": 46.361,
+          "on_time": 149,
+          "attempts": 149
+        },
+        {
+          "end": "2026-12-27T14:16:00Z",
+          "samples": 2450,
+          "p95_ms": 30.189,
+          "on_time": 150,
+          "attempts": 150
+        },
+        {
+          "end": "2026-12-27T14:16:30Z",
+          "samples": 2372,
+          "p95_ms": 39.58,
+          "on_time": 147,
+          "attempts": 147
+        }
+      ]
+    },
+    {
+      "stage": 100,
+      "run": "88154376-cd01-40b1-9ad1-8d1c5bfed30e",
+      "windows": [
+        {
+          "end": "2026-12-27T14:18:00Z",
+          "samples": 2551,
+          "p95_ms": 11.439,
+          "on_time": 150,
+          "attempts": 150
+        },
+        {
+          "end": "2026-12-27T14:18:30Z",
+          "samples": 2510,
+          "p95_ms": 20.248,
+          "on_time": 149,
+          "attempts": 149
+        },
+        {
+          "end": "2026-12-27T14:19:00Z",
+          "samples": 2520,
+          "p95_ms": 9.508,
+          "on_time": 149,
+          "attempts": 149
+        }
+      ]
+    }
+  ]
+}

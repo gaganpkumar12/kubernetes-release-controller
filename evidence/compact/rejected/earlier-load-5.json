@@ -1,0 +1,90 @@
+{
+  "version": 2,
+  "prefix": "bench-9580741e-6794-4194-9776-aba875d2737b-",
+  "start": "2026-12-27T13:56:42.408892463Z",
+  "end": "2026-12-27T13:59:02.408892463Z",
+  "rate": 410,
+  "seconds": 140,
+  "offered": 57400,
+  "max_inflight": 38,
+  "preconnected": false,
+  "min_dispatch_pct": 35,
+  "capacity_stop": true,
+  "dropped_before_dispatch": 29064,
+  "dropped_late": 850,
+  "dropped_inflight_full": 28214,
+  "windows": [
+    {
+      "start": "2026-12-27T13:56:30Z",
+      "offered": 7213,
+      "posted": 2463,
+      "http_200": 2463,
+      "late": 54,
+      "inflight_full": 4696,
+      "p95_dispatch_delay_ms": 18,
+      "p95_http_ms": 1026
+    },
+    {
+      "start": "2026-12-27T13:57:00Z",
+      "offered": 12300,
+      "posted": 6168,
+      "http_200": 6168,
+      "late": 68,
+      "inflight_full": 6064,
+      "p95_dispatch_delay_ms": 7,
+      "p95_http_ms": 484
+    },
+    {
+      "start": "2026-12-27T13:57:30Z",
+      "offered": 12300,
+      "posted": 5927,
+      "http_200": 5927,
+      "late": 117,
+      "inflight_full": 6256,
+      "p95_dispatch_delay_ms": 11,
+      "p95_http_ms": 598
+    },
+    {
+      "start": "2026-12-27T13:58:00Z",
+      "offered": 12300,
+      "posted": 8306,
+      "http_200": 8305,
+      "late": 14,
+      "inflight_full": 3980,
+      "p95_dispatch_delay_ms": 11,
+      "p95_http_ms": 308
+    },
+    {
+      "start": "2026-12-27T13:58:30Z",
+      "offered": 12300,
+      "posted": 5331,
+      "http_200": 5331,
+      "late": 17,
+      "inflight_full": 6952,
+      "p95_dispatch_delay_ms": 12,
+      "p95_http_ms": 489
+    },
+    {
+      "start": "2026-12-27T13:59:00Z",
+      "offered": 987,
+      "posted": 141,
+      "http_200": 141,
+      "late": 580,
+      "inflight_full": 266,
+      "p95_dispatch_delay_ms": 99,
+      "p95_http_ms": 1642
+    }
+  ],
+  "p95_client_millis": 501,
+  "http_codes": {
+    "0": 1,
+    "200": 28335
+  },
+  "cells": [
+    {
+      "cell": "cell-01",
+      "posted": 28336,
+      "acknowledged": 28335
+    }
+  ]
+}

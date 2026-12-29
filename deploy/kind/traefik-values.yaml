@@ -23,6 +23,12 @@ providers:
 accessLog:
   enabled: true
   format: json
+  fields:
+    headers:
+      defaultMode: drop
+      names:
+        X-Release-Lab-Stage: keep
+        X-Release-Lab-Run: keep
 readinessProbe:
   timeoutSeconds: 5
   failureThreshold: 3

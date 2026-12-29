@@ -1,0 +1,70 @@
+rule_files: [release.yml]
+evaluation_interval: 5s
+tests:
+  - interval: 5s
+    input_series:
+      - series: 'release_probe_window_attempts{cohort="canary"}'
+        values: '130+0x15'
+      - series: 'release_probe_window_completed{cohort="canary"}'
+        values: '0+0x15'
+      - series: 'release_probe_window_end_seconds{cohort="canary"}'
+        values: '0+0x15'
+      - series: 'release_probe_window_attempts{cohort="stable"}'
+        values: '130+0x15'
+      - series: 'release_probe_window_completed{cohort="stable"}'
+        values: '130+0x15'
+      - series: 'release_probe_window_end_seconds{cohort="stable"}'
+        values: '0+0x15'
+      - series: 'orders_http_request_duration_seconds_count{status="200"}'
+        values: '100+500x15'
+    alert_rule_test:
+      - eval_time: 15s
+        alertname: FulfillmentDeadlineMissed
+        exp_alerts:
+          - exp_labels: {cohort: canary, severity: warning}
+            exp_annotations:
+              summary: "Fewer than 99% of a sampled cohort met the fulfillment deadline"
+      - eval_time: 65s
+        alertname: FulfillmentDeadlineMissed
+        exp_alerts: []
+      - eval_time: 40s
+        alertname: ReleaseTelemetryUnavailable
+        exp_alerts:
+          - exp_labels: {job: release-cell, severity: warning}
+            exp_annotations:
+              summary: "Check pod readiness and Prometheus discovery before promoting"
+    promql_expr_test:
+      - expr: release:probe_burn:ratio
+        eval_time: 15s
+        exp_samples:
+          - labels: 'release:probe_burn:ratio{cohort="canary"}'
+            value: 100
+          - labels: 'release:probe_burn:ratio{cohort="stable"}'
+            value: 0
+  - interval: 5s
+    input_series:
+      - series: 'release_probe_window_attempts{cohort="canary"}'
+        values: '100+0x85'
+      - series: 'release_probe_window_completed{cohort="canary"}'
+        values: '90+0x62 100+0x22'
+      - series: 'release_probe_window_end_seconds{cohort="canary"}'
+        values: '0+5x85'
+      - series: 'release_probe_window_attempts{cohort="stable"}'
+        values: '100+0x85'
+      - series: 'release_probe_window_completed{cohort="stable"}'
+        values: '100+0x55 90+0x29'
+      - series: 'release_probe_window_end_seconds{cohort="stable"}'
+        values: '0+5x85'
+    alert_rule_test:
+      - eval_time: 290s
+        alertname: SustainedFulfillmentBudgetBurn
+        exp_alerts: []
+      - eval_time: 310s
+        alertname: SustainedFulfillmentBudgetBurn
+        exp_alerts:
+          - exp_labels: {cohort: canary, severity: warning}
+            exp_annotations:
+              summary: 'Sampled fulfillment burn above 6x in both windows for canary'
+      - eval_time: 380s
+        alertname: SustainedFulfillmentBudgetBurn
+        exp_alerts: []

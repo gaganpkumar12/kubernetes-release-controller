@@ -1,0 +1,144 @@
+{
+  "settings": {
+    "vary": "inflight",
+    "values": [
+      64,
+      120
+    ],
+    "repeats": 3,
+    "fixed_poll_ms": 10,
+    "rate": 400,
+    "seconds": 30,
+    "warmup": 5
+  },
+  "trials": [
+    {
+      "run": "1-64",
+      "poll_ms": 10,
+      "max_inflight": 64,
+      "passes": false,
+      "server": {
+        "observed": 11933,
+        "p95_upper_ms": 5.0
+      },
+      "accepted": 11933,
+      "completed": 11933,
+      "p99_completion_ms": 28.84,
+      "client_p95_ms": 3,
+      "late": 13,
+      "inflight_full": 54,
+      "mid_backlog": 2,
+      "end_backlog": 4,
+      "peak_sampled_queue": 10
+    },
+    {
+      "run": "1-120",
+      "poll_ms": 10,
+      "max_inflight": 120,
+      "passes": false,
+      "server": {
+        "observed": 11960,
+        "p95_upper_ms": 5.0
+      },
+      "accepted": 11960,
+      "completed": 11960,
+      "p99_completion_ms": 28.35,
+      "client_p95_ms": 3,
+      "late": 12,
+      "inflight_full": 28,
+      "mid_backlog": 4,
+      "end_backlog": 7,
+      "peak_sampled_queue": 9
+    },
+    {
+      "run": "2-120",
+      "poll_ms": 10,
+      "max_inflight": 120,
+      "passes": false,
+      "server": {
+        "observed": 11989,
+        "p95_upper_ms": 5.0
+      },
+      "accepted": 11989,
+      "completed": 11989,
+      "p99_completion_ms": 75.63,
+      "client_p95_ms": 5,
+      "late": 11,
+      "inflight_full": 0,
+      "mid_backlog": 4,
+      "end_backlog": 2,
+      "peak_sampled_queue": 31
+    },
+    {
+      "run": "2-64",
+      "poll_ms": 10,
+      "max_inflight": 64,
+      "passes": false,
+      "server": {
+        "observed": 11877,
+        "p95_upper_ms": 5.0
+      },
+      "accepted": 11877,
+      "completed": 11877,
+      "p99_completion_ms": 40.11,
+      "client_p95_ms": 3,
+      "late": 4,
+      "inflight_full": 119,
+      "mid_backlog": 6,
+      "end_backlog": 3,
+      "peak_sampled_queue": 61
+    },
+    {
+      "run": "3-64",
+      "poll_ms": 10,
+      "max_inflight": 64,
+      "passes": false,
+      "server": {
+        "observed": 11949,
+        "p95_upper_ms": 5.0
+      },
+      "accepted": 11949,
+      "completed": 11949,
+      "p99_completion_ms": 41.41,
+      "client_p95_ms": 4,
+      "late": 0,
+      "inflight_full": 51,
+      "mid_backlog": 5,
+      "end_backlog": 5,
+      "peak_sampled_queue": 11
+    },
+    {
+      "run": "3-120",
+      "poll_ms": 10,
+      "max_inflight": 120,
+      "passes": true,
+      "server": {
+        "observed": 12000,
+        "p95_upper_ms": 5.0
+      },
+      "accepted": 12000,
+      "completed": 12000,
+      "p99_completion_ms": 19.28,
+      "client_p95_ms": 2,
+      "late": 0,
+      "inflight_full": 0,
+      "mid_backlog": 5,
+      "end_backlog": 2,
+      "peak_sampled_queue": 8
+    }
+  ],
+  "medians": {
+    "64": {
+      "p99_completion_ms": 40.11,
+      "client_p95_ms": 3,
+      "late": 4,
+      "inflight_full": 54
+    },
+    "120": {
+      "p99_completion_ms": 28.35,
+      "client_p95_ms": 3,
+      "late": 11,
+      "inflight_full": 0
+    }
+  }
+}

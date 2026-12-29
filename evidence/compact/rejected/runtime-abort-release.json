@@ -1,0 +1,23 @@
+{
+  "intent": {
+    "releaseId": "ad4bfb56-1bfe-4330-91ce-451dde668aa6",
+    "environment": "kind",
+    "cellId": "cell-01",
+    "application": "orders",
+    "candidateDigest": "sha256:609c2867fc6b5cf89451b6395cd480b7b1848ada96b6636594c738b4421b5cfe",
+    "previousDigest": "sha256:761320ee38bce8f9e9797a8082e3230f6ad75919042e75de1593eb5f980bbb53",
+    "rollbackDigest": "sha256:761320ee38bce8f9e9797a8082e3230f6ad75919042e75de1593eb5f980bbb53",
+    "gitopsSha": "ad20356d9e4045edafeaaba8767f476aced95654",
+    "previousGitopsSha": "e42051a6010625141c5f9b99892e590630e1d911",
+    "schemaMin": 1,
+    "schemaMax": 2,
+    "policyVersion": "standard-v1",
+    "correlationId": "ad4bfb56-1bfe-4330-91ce-451dde668aa6"
+  },
+  "actor": "ci",
+  "status": "ROLLED_BACK",
+  "active": true,
+  "expectedRevertSha": null,
+  "createdAt": "2026-12-27T13:55:09.476218Z",
+  "changedAt": "2026-12-27T14:09:50.576390Z"
+}

@@ -23,7 +23,8 @@ cell() {
 }
 
 require_tools() {
-  for tool in docker git helm jq kind kubectl openssl curl tar python3 uuidgen; do
+  if [[ "${KIND_COMPACT:-false}" != true ]]; then command -v kind >/dev/null || return 2; fi
+  for tool in docker git helm jq kubectl openssl curl tar python3 uuidgen; do
     command -v "$tool" >/dev/null || { echo "$tool is required" >&2; exit 2; }
   done
 }
@@ -83,4 +84,45 @@ force_sync() {
   done
   kube -n argocd get application "$app" -o yaml >&2
   return 1
+}
+
+# Docker Desktop can retain an index with only the local architecture's blobs.
+# Use a native-only archive when requested rather than importing missing platforms.
+load_local_images() {
+  if [[ "${KIND_COMPACT:-false}" == true ]]; then
+    local platform
+    platform="$(kube get node "$KIND_NAME-control-plane" -o jsonpath='{.status.nodeInfo.architecture}')"
+    docker image save --platform "linux/$platform" "$@" |
+      docker exec -i "$KIND_NAME-control-plane" ctr --address /run/k3s/containerd/containerd.sock \
+        --namespace k8s.io images import --platform "linux/$platform" -
+    return
+  fi
+  if [[ "${KIND_NATIVE_IMPORT:-false}" != true ]]; then
+    kind load docker-image --name "$KIND_NAME" "$@"
+    return
+  fi
+  local arch image
+  arch="$(kube get node "$KIND_NAME-control-plane" -o jsonpath='{.status.nodeInfo.architecture}')"
+  [[ "$arch" == arm64 || "$arch" == amd64 ]] || return 2
+  for image in "$@"; do
+    docker image save --platform "linux/$arch" "$image" \
+      | docker exec -i "$KIND_NAME-control-plane" ctr -n k8s.io images import --platform "linux/$arch" -
+  done
+}
+
+# Image pulls and imports leave hundreds of MiB of file cache in the nested runtime.
+# Only ask our own private node cgroup for inactive file pages, never change VM-wide settings.
+release_compact_cache() {
+  local node="$KIND_NAME-control-plane"
+  [[ "${KIND_COMPACT:-false}" == true ]] || return 0
+  [[ "$(docker inspect -f '{{.HostConfig.CgroupnsMode}} {{index .Config.Labels "io.releasecontroller.compact"}}' "$node")" == "private $KIND_NAME" ]] || return 0
+  docker exec "$node" sh -ec '
+    cd /sys/fs/cgroup
+    test -w memory.reclaim || exit 0
+    inactive=$(awk "/^inactive_file / {print int(\$2/1048576)}" memory.stat)
+    test "$inactive" -gt 384 || exit 0
+    mb=$((inactive - 256))
+    if [ "$mb" -gt 900 ]; then mb=900; fi
+    echo "${mb}M swappiness=0" > memory.reclaim
+  ' || echo "Node does not support targeted cache reclaim, continuing." >&2
 }

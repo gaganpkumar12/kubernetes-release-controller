@@ -1,0 +1,47 @@
+groups:
+  - name: release-health
+    interval: 5s
+    rules:
+      - record: release:probe_success:ratio
+        expr: |
+          (release_probe_window_completed / release_probe_window_attempts)
+          and (release_probe_window_attempts >= 100)
+          and (time() - release_probe_window_end_seconds < 60)
+          and (time() >= release_probe_window_end_seconds)
+      - record: release:probe_burn:ratio
+        expr: (1 - release:probe_success:ratio) / 0.01
+      - alert: FulfillmentDeadlineMissed
+        expr: release:probe_success:ratio < 0.99
+        for: 10s
+        labels: {severity: warning}
+        annotations:
+          summary: "Fewer than 99% of a sampled cohort met the fulfillment deadline"
+      - alert: ReleaseTelemetryUnavailable
+        expr: up{job="release-cell"} == 0 or absent(up{job="release-cell"})
+        for: 30s
+        labels: {severity: warning}
+        annotations:
+          summary: "Check pod readiness and Prometheus discovery before promoting"
+      - alert: OrdersConnectionPoolWaiting
+        expr: hikaricp_connections_pending{app="orders"} > 0
+        for: 30s
+        labels: {severity: warning}
+        annotations:
+          summary: "Inspect SQL lock waits and pool acquisition latency"
+      # Samples are overlapping probe windows. Never sum them as distinct orders.
+      - record: release:probe_burn:mean1m
+        expr: |
+          avg_over_time(release:probe_burn:ratio[1m])
+          and (count_over_time(release:probe_burn:ratio[1m]) >= 12)
+          and release:probe_burn:ratio
+      - record: release:probe_burn:mean5m
+        expr: |
+          avg_over_time(release:probe_burn:ratio[5m])
+          and (count_over_time(release:probe_burn:ratio[5m]) >= 60)
+          and release:probe_burn:ratio
+      - alert: SustainedFulfillmentBudgetBurn
+        expr: release:probe_burn:mean1m > 6 and release:probe_burn:mean5m > 6
+        for: 10s
+        labels: {severity: warning}
+        annotations:
+          summary: 'Sampled fulfillment burn above 6x in both windows for {{ $labels.cohort }}'

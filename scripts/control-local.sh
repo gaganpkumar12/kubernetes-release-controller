@@ -2,7 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export JAVA_TOOL_OPTIONS="${JAVA_TOOL_OPTIONS:-} -XX:ActiveProcessorCount=${LOCAL_JAVA_PROCESSORS:-4}"
-tests='PolicyEvaluatorTest,EvidenceAdapterTest,ReleaseLedgerIT'
+tests='PolicyReplayTest,ReleaseSignalsTest,PolicyEvaluatorTest,EvidenceAdapterTest,ReleaseLedgerIT'
 if [[ -n "${BENCH_TARGETS:-}" ]]; then tests=ControlBenchIT; fi
 if [[ -n "${CONTROL_DB_URL:-}" ]]; then
   mvn -B -pl control-plane -Dtest="$tests" test "$@"

@@ -364,15 +364,94 @@ def concurrency_and_probes(test):
         "test", env=test.env)
 
 
+def mixed_recovery(test):
+    """Reconcile a known accepted set independently of the repair endpoint."""
+    test.start("orders", "orders", test.order_port, "stable")
+    test.start("worker", "fulfillment", test.worker_port, "worker")
+    test.start("fault-orders", "bad", test.second_order_port, "missing-work")
+    complete = [f"done-{i}" for i in range(5)]
+    delayed = [f"queued-{i}" for i in range(5)]
+    stranded = [f"missing-{i}" for i in range(10)]
+    for item in complete:
+        test.submit(item)
+    original = {item: test.wait_effect(item, "worker") for item in complete}
+    test.stop("worker")
+    for item in delayed:
+        test.submit(item)
+    for item in stranded:
+        ack = request(test.second_order_port, "/orders", payload=fixture("v1", item))
+        assert ack["status"] == "ACCEPTED"
+    test.stop("fault-orders")
+    start = time.monotonic()
+    preview = test.psql("-c", """
+        SELECT o.order_id FROM orders.orders o
+        LEFT JOIN orders.fulfillment_work w USING(order_id)
+        LEFT JOIN fulfillment.artifact a USING(order_id)
+        WHERE o.lane='live' AND w.work_id IS NULL AND a.order_id IS NULL ORDER BY o.order_id
+        """).splitlines()
+    assert set(preview) == set(stranded), preview
+    receipts = {}
+    def repair(item):
+        command = {"repair_id": str(uuid.uuid5(uuid.NAMESPACE_URL, "lab/" + item)),
+                   "reason": "Mixed recovery drill"}
+        return request(test.order_port, "/internal/repairs/orders/" + item, payload=command, headers=REPAIR_AUTH)
+
+    test.start("worker", "fulfillment", test.worker_port, "worker")
+    for item in preview[:5]:
+        receipts[item] = repair(item)
+    test.wait_effect(preview[0], "worker")
+    test.stop("worker")
+    test.start("worker", "fulfillment", test.worker_port, "worker")
+    for item in preview:
+        result = repair(item)
+        assert result == receipts.setdefault(item, result)
+    for item in complete + delayed + stranded:
+        test.wait_effect(item, "worker", deadline_seconds=30)
+    for item in preview:
+        assert repair(item) == receipts[item]
+    assert all(test.effect(item) == original[item] for item in complete)
+    counts = json.loads(test.psql("-c", """
+        SELECT json_build_object('accepted', count(*), 'work', count(w.work_id),
+            'completed', count(a.order_id), 'distinct_effects', count(distinct a.order_id),
+            'repairs', count(r.repair_id), 'linked_repairs', count(*) FILTER (WHERE r.new_work_id=a.work_id))
+        FROM orders.orders o LEFT JOIN orders.fulfillment_work w USING(order_id)
+        LEFT JOIN fulfillment.artifact a USING(order_id)
+        LEFT JOIN orders.repair_event r USING(order_id) WHERE o.lane='live'
+        """))
+    assert counts == dict(accepted=20, work=20, completed=20, distinct_effects=20, repairs=10, linked_repairs=10), counts
+    inventory = json.loads(test.psql("-c", """
+        SELECT json_agg(row_to_json(t) ORDER BY t.order_id) FROM (
+            SELECT o.order_id, o.acceptance_revision, a.revision AS worker_revision, a.completed_at,
+                   r.repair_id, a.work_id
+            FROM orders.orders o JOIN fulfillment.artifact a USING(order_id)
+            LEFT JOIN orders.repair_event r USING(order_id)
+            WHERE o.lane='live'
+        ) t
+        """))
+    for row in inventory:
+        item = row["order_id"]
+        if item in receipts:
+            assert row["acceptance_revision"] == "missing-work"
+            assert row["repair_id"] == str(uuid.uuid5(uuid.NAMESPACE_URL, "lab/" + item))
+        else:
+            assert row["acceptance_revision"] == "stable" and row["repair_id"] is None
+    print(json.dumps({"scenario": "mixed-recovery", "inventory": inventory, "previously_complete": len(complete),
+                      "queued": len(delayed), "repair_preview": preview, "worker_restarts_mid_batch": 1,
+                      "repair_requests": 25, "verified": counts,
+                      "preview_to_verified_seconds": round(time.monotonic() - start, 3)}))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("scenario", choices=["demo-good", "demo-silent-failure", "test-compat", "test"])
+    parser.add_argument("scenario", choices=["mixed-recovery", "demo-good", "demo-silent-failure", "test-compat", "test"])
     args = parser.parse_args()
     with tempfile.TemporaryDirectory(prefix="release-data-", dir="/tmp") as scratch:
-        build(Path(scratch), args.scenario in {"test", "demo-silent-failure"}, args.scenario == "test-compat")
+        build(Path(scratch), args.scenario in {"test", "mixed-recovery", "demo-silent-failure"}, args.scenario == "test-compat")
         test = Scenario(scratch)
         try:
             test.start_database()
+            if args.scenario == "mixed-recovery":
+                mixed_recovery(test)
             if args.scenario == "test-compat":
                 compatibility(test)
             if args.scenario in {"test", "demo-good"}:

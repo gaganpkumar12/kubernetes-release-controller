@@ -2,6 +2,32 @@
 
 A Java 21 and Spring Boot project that detects an order workflow regression even when requests keep returning HTTP 200. PostgreSQL records the order and its fulfillment separately. A release earns promotion by producing durable fulfillment on the expected revisions and meeting HTTP reliability and latency gates.
 
+## Diagnose a stalled release
+
+Start with the [incident lab and troubleshooting guide](runbooks/incident-lab.md) and [measured results](evidence/diagnostics/README.md). The driver separates scheduling delays, full in-flight slots and HTTP time. The release policy still uses revision-specific Prometheus observations and durable fulfillment.
+
+~~~bash
+make test-diagnostics          # Replay saved gate evidence and check load accounting
+make compare-poll              # Compare 50 ms and 10 ms worker polling in six native trials
+make drill-mixed               # Recover a mixed order batch across a worker restart
+make test-alerts               # Run Prometheus rule fixtures with promtool
+mvn -B -pl control-plane -Dtest=PolicyReplayTest test  # Replay audits offline
+~~~
+
+For the disposable Kubernetes lab use a separate cluster name. It needs Docker, kind, kubectl, Git and Python. The command builds two service images and provisions a local database inside the test namespace.
+
+~~~bash
+export KIND_NAME=release-controller-incident
+make drill-incidents
+make kind-down
+~~~
+
+## Measure Linux network failures on an 8 GB Mac
+
+Run `make drill-network` for three rounds of DNS isolation, client socket exhaustion, TCP packet loss and Service endpoint removal in a disposable Kubernetes cluster. Use `NETWORK_ENGINE=kind make drill-network` with a cached kind node. Each repair must pass three health checks and complete a new order with one durable fulfillment artifact. No rollout or production access is required.
+
+Read the [network drill guide](runbooks/network-drill.md) and [measured timings](evidence/network/README.md). Run `make test-network` to check saved measurements offline.
+
 ## Run the local proof
 
 Install Java 21, Maven, Python 3.9 or later, and PostgreSQL client and server binaries. The native demos create disposable PostgreSQL clusters on loopback and start the actual Spring Boot services.
@@ -26,6 +52,12 @@ make down
 ```
 
 The second call can initially show `ACCEPTED` while the worker claims the work. `COMPLETED` includes the persisted completion time and worker revision.
+
+## Run the healthy rollout on an 8 GB Mac
+
+[Verified 5% → 25% → 100% → STABLE on an 8 GB Mac](evidence/compact/README.md). The saved audits cover a latency rollback followed by a successful release under the same standard policy. Replay both offline or inspect the nine passing windows and the client, router and database counts.
+
+Use `make rollout-compact` for the [single-node K3s lab](runbooks/compact-rollout.md). It builds fresh local images and checks the stable service before submitting a release. The controller, traffic weights and standard policy remain the same. After collecting evidence run `make compact-down` to remove this lab.
 
 ## Run GitOps on one machine
 

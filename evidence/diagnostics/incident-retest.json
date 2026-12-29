@@ -1,0 +1,78 @@
+{
+  "scope": "isolated kind namespace, synthetic orders",
+  "baseline": "baseline",
+  "dns": {
+    "observed": "NXDOMAIN",
+    "known_service_resolves": true,
+    "first_failure_utc": "2026-12-26T15:23:50.385131+00:00",
+    "fault_commit": "fb0d6d3ea2da4292e46aa8b2f8073cc132568981",
+    "revert_commit": "d7b446c50d35f45f5484ae2b2812962fade24c46",
+    "route_restored_utc": "2026-12-26T15:23:50.683478+00:00",
+    "repository": "temporary client fixture",
+    "recovery_order": "dns",
+    "effect_verified_utc": "2026-12-26T15:23:51.299954+00:00",
+    "drill_seconds_including_checks": 1.27
+  },
+  "selector": {
+    "ready_endpoints_during_fault": 0,
+    "direct_pod_healthy": true,
+    "listening_port": 8080,
+    "service_failed": true,
+    "first_failure_utc": "2026-12-26T15:23:51.667373+00:00",
+    "route_restored_utc": "2026-12-26T15:23:53.214753+00:00",
+    "recovery_order": "selector",
+    "effect_verified_utc": "2026-12-26T15:23:53.826417+00:00",
+    "drill_seconds_including_checks": 2.46
+  },
+  "port": {
+    "ready_endpoints_during_fault": 1,
+    "direct_pod_healthy": true,
+    "listening_port": 8080,
+    "service_failed": true,
+    "first_failure_utc": "2026-12-26T15:23:54.113837+00:00",
+    "route_restored_utc": "2026-12-26T15:23:55.582490+00:00",
+    "recovery_order": "port",
+    "effect_verified_utc": "2026-12-26T15:23:55.865063+00:00",
+    "drill_seconds_including_checks": 2.04
+  },
+  "cpu": {
+    "compression_32_mib": [
+      {
+        "limit": "1",
+        "throttled_periods": 1,
+        "throttled_us": 94,
+        "elapsed_s": 0.36
+      },
+      {
+        "limit": "100m",
+        "throttled_periods": 45,
+        "throttled_us": 2096803,
+        "elapsed_s": 4.5
+      },
+      {
+        "limit": "1",
+        "throttled_periods": 3,
+        "throttled_us": 24329,
+        "elapsed_s": 0.38
+      }
+    ],
+    "linux_pressure": [
+      "some avg10=10.49 avg60=12.86 avg300=8.22 total=587496080",
+      "full avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+      "some avg10=0.22 avg60=1.74 avg300=2.28 total=135270767",
+      "full avg10=0.05 avg60=1.27 avg300=1.14 total=49210668"
+    ],
+    "recovery_order": "cpu",
+    "effect_verified_utc": "2026-12-26T15:24:15.623859+00:00",
+    "drill_seconds_including_checks": 19.76
+  },
+  "pool": {
+    "postgres_lock_waiters": 3,
+    "hikari_pending": 4.0,
+    "recovered_reads": 6,
+    "recovery_order": "pool",
+    "effect_verified_utc": "2026-12-26T15:24:28.486434+00:00",
+    "drill_seconds_including_checks": 12.86
+  },
+  "finished_utc": "2026-12-26T15:24:28.487110+00:00"
+}
