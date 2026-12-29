@@ -1,0 +1,64 @@
+{
+  "stage": 5,
+  "drivers": [
+    {
+      "prefix": "bench-32da70c5-ec57-46f3-9028-2c5589551a2d-",
+      "offered": 16800,
+      "posted": 719,
+      "dropped": 16081,
+      "late": 0,
+      "inflight_full": 16081,
+      "client_http_codes": {
+        "0": 700,
+        "200": 19
+      },
+      "capacity_stop": false,
+      "p95_client_ms": 8225
+    }
+  ],
+  "posted": 719,
+  "offered": 16800,
+  "expected_route_rps_for_500_candidates": 333.33,
+  "router_observed": 719,
+  "dispatch_minus_router": 0,
+  "candidate_share_pct": 4.868,
+  "windows": [
+    {
+      "end": "2026-12-26T15:08:30Z",
+      "decision": "WAIT",
+      "reasons": [
+        "STALE_EVIDENCE"
+      ],
+      "canary_count": null,
+      "stable_count": null,
+      "canary_p95_ms": null,
+      "stable_p95_ms": null,
+      "both_counts_sufficient": false,
+      "candidate_gap": null
+    }
+  ],
+  "router_http_codes": {
+    "499": 697,
+    "200": 22
+  },
+  "router_windows": [
+    {
+      "start": "2026-12-26T15:07:30Z",
+      "routed": 240,
+      "candidate": 12,
+      "expected_candidate_at_weight": 12.0
+    },
+    {
+      "start": "2026-12-26T15:08:00Z",
+      "routed": 387,
+      "candidate": 19,
+      "expected_candidate_at_weight": 19.35
+    },
+    {
+      "start": "2026-12-26T15:08:30Z",
+      "routed": 92,
+      "candidate": 4,
+      "expected_candidate_at_weight": 4.6
+    }
+  ]
+}

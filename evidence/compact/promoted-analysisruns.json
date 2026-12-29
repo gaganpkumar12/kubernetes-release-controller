@@ -1,0 +1,139 @@
+{
+  "items": [
+    {
+      "metadata": {
+        "uid": "eb47a263-0764-4523-954f-f10493498f2a",
+        "name": "orders-65f5b759c8-4-2",
+        "namespace": "release-system",
+        "generation": 20,
+        "creationTimestamp": "2026-12-27T14:11:10Z"
+      },
+      "spec": {
+        "args": [
+          {
+            "name": "release-id",
+            "value": "77069406-c639-47bd-95bf-5ef408b89354"
+          },
+          {
+            "name": "stage",
+            "value": "5"
+          },
+          {
+            "name": "application",
+            "value": "orders"
+          },
+          {
+            "name": "rollout-uid",
+            "value": "aa26103e-aa7d-4810-8019-6e4ad040a3c0"
+          },
+          {
+            "name": "rollout-generation",
+            "value": "4"
+          },
+          {
+            "name": "stable-hash",
+            "value": "6d849d7f48"
+          },
+          {
+            "name": "candidate-hash",
+            "value": "65f5b759c8"
+          }
+        ]
+      },
+      "status": {
+        "phase": "Successful",
+        "startedAt": "2026-12-27T14:11:11Z"
+      }
+    },
+    {
+      "metadata": {
+        "uid": "7e905584-705e-4418-a4f1-a6dde84eed84",
+        "name": "orders-65f5b759c8-4-4",
+        "namespace": "release-system",
+        "generation": 23,
+        "creationTimestamp": "2026-12-27T14:13:29Z"
+      },
+      "spec": {
+        "args": [
+          {
+            "name": "release-id",
+            "value": "77069406-c639-47bd-95bf-5ef408b89354"
+          },
+          {
+            "name": "stage",
+            "value": "25"
+          },
+          {
+            "name": "application",
+            "value": "orders"
+          },
+          {
+            "name": "rollout-uid",
+            "value": "aa26103e-aa7d-4810-8019-6e4ad040a3c0"
+          },
+          {
+            "name": "rollout-generation",
+            "value": "4"
+          },
+          {
+            "name": "stable-hash",
+            "value": "6d849d7f48"
+          },
+          {
+            "name": "candidate-hash",
+            "value": "65f5b759c8"
+          }
+        ]
+      },
+      "status": {
+        "phase": "Successful",
+        "startedAt": "2026-12-27T14:13:29Z"
+      }
+    },
+    {
+      "metadata": {
+        "uid": "88154376-cd01-40b1-9ad1-8d1c5bfed30e",
+        "name": "orders-65f5b759c8-4-6",
+        "namespace": "release-system",
+        "generation": 21,
+        "creationTimestamp": "2026-12-27T14:16:53Z"
+      },
+      "spec": {
+        "args": [
+          {
+            "name": "release-id",
+            "value": "77069406-c639-47bd-95bf-5ef408b89354"
+          },
+          {
+            "name": "stage",
+            "value": "100"
+          },
+          {
+            "name": "application",
+            "value": "orders"
+          },
+          {
+            "name": "rollout-uid",
+            "value": "aa26103e-aa7d-4810-8019-6e4ad040a3c0"
+          },
+          {
+            "name": "rollout-generation",
+            "value": "4"
+          },
+          {
+            "name": "stable-hash",
+            "value": "6d849d7f48"
+          },
+          {
+            "name": "candidate-hash",
+            "value": "65f5b759c8"
+          }
+        ]
+      },
+      "status": {
+        "phase": "Successful",
+        "startedAt": "2026-12-27T14:16:53Z"
+      }
+    }
+  ]
+}

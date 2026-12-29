@@ -1,0 +1,81 @@
+{
+  "stage": 100,
+  "drivers": [
+    {
+      "prefix": "bench-e935912f-19cf-4423-8bca-be59a5e63ec0-",
+      "offered": 6970,
+      "posted": 6872,
+      "dropped": 98,
+      "late": 6,
+      "inflight_full": 92,
+      "client_http_codes": {
+        "200": 6872
+      },
+      "capacity_stop": false,
+      "p95_client_ms": 29
+    }
+  ],
+  "posted": 6872,
+  "offered": 6970,
+  "expected_route_rps_for_500_candidates": 16.67,
+  "router_observed": 6872,
+  "dispatch_minus_router": 0,
+  "candidate_share_pct": 100.0,
+  "windows": [
+    {
+      "end": "2026-12-27T14:09:00Z",
+      "decision": "WAIT",
+      "reasons": [
+        "LATENCY_BREACH"
+      ],
+      "canary_count": 2548,
+      "stable_count": 2796,
+      "canary_p95_ms": 18.953125000000007,
+      "stable_p95_ms": 8.725961538461535,
+      "both_counts_sufficient": true,
+      "candidate_gap": 0
+    },
+    {
+      "end": "2026-12-27T14:09:30Z",
+      "decision": "FAIL",
+      "reasons": [
+        "LATENCY_BREACH"
+      ],
+      "canary_count": 2523,
+      "stable_count": 2796,
+      "canary_p95_ms": 21.15693430656933,
+      "stable_p95_ms": 8.725961538461535,
+      "both_counts_sufficient": true,
+      "candidate_gap": 0
+    }
+  ],
+  "router_http_codes": {
+    "200": 6872
+  },
+  "router_windows": [
+    {
+      "start": "2026-12-27T14:08:00Z",
+      "routed": 234,
+      "candidate": 234,
+      "expected_candidate_at_weight": 234.0
+    },
+    {
+      "start": "2026-12-27T14:08:30Z",
+      "routed": 2550,
+      "candidate": 2550,
+      "expected_candidate_at_weight": 2550.0
+    },
+    {
+      "start": "2026-12-27T14:09:00Z",
+      "routed": 2527,
+      "candidate": 2527,
+      "expected_candidate_at_weight": 2527.0
+    },
+    {
+      "start": "2026-12-27T14:09:30Z",
+      "routed": 1561,
+      "candidate": 1561,
+      "expected_candidate_at_weight": 1561.0
+    }
+  ]
+}

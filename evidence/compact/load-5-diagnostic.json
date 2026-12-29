@@ -1,0 +1,107 @@
+{
+  "stage": 5,
+  "drivers": [
+    {
+      "prefix": "bench-3c09204b-d25e-49dc-9109-39f48b7a87d3-",
+      "offered": 52930,
+      "posted": 46520,
+      "dropped": 6410,
+      "late": 510,
+      "inflight_full": 5900,
+      "client_http_codes": {
+        "0": 1,
+        "200": 46519
+      },
+      "capacity_stop": false,
+      "p95_client_ms": 94
+    }
+  ],
+  "posted": 46520,
+  "offered": 52930,
+  "expected_route_rps_for_500_candidates": 333.33,
+  "router_observed": 46520,
+  "dispatch_minus_router": 0,
+  "candidate_share_pct": 5.258,
+  "windows": [
+    {
+      "end": "2026-12-27T14:12:00Z",
+      "decision": "WAIT",
+      "reasons": [
+        "COLLECTING_PASSING_WINDOWS"
+      ],
+      "canary_count": 527,
+      "stable_count": 9876,
+      "canary_p95_ms": 45.61274509803919,
+      "stable_p95_ms": 62.071240105540916,
+      "both_counts_sufficient": true,
+      "candidate_gap": 0
+    },
+    {
+      "end": "2026-12-27T14:12:30Z",
+      "decision": "WAIT",
+      "reasons": [
+        "COLLECTING_PASSING_WINDOWS"
+      ],
+      "canary_count": 522,
+      "stable_count": 9792,
+      "canary_p95_ms": 41.85185185185178,
+      "stable_p95_ms": 52.48550724637674,
+      "both_counts_sufficient": true,
+      "candidate_gap": 0
+    },
+    {
+      "end": "2026-12-27T14:13:00Z",
+      "decision": "PASS",
+      "reasons": [
+        "POLICY_PASS"
+      ],
+      "canary_count": 548,
+      "stable_count": 10420,
+      "canary_p95_ms": 42.09821428571425,
+      "stable_p95_ms": 46.766547406082275,
+      "both_counts_sufficient": true,
+      "candidate_gap": 0
+    }
+  ],
+  "router_http_codes": {
+    "200": 46520
+  },
+  "router_windows": [
+    {
+      "start": "2026-12-27T14:11:00Z",
+      "routed": 4521,
+      "candidate": 226,
+      "expected_candidate_at_weight": 226.05
+    },
+    {
+      "start": "2026-12-27T14:11:30Z",
+      "routed": 10474,
+      "candidate": 523,
+      "expected_candidate_at_weight": 523.7
+    },
+    {
+      "start": "2026-12-27T14:12:00Z",
+      "routed": 10456,
+      "candidate": 523,
+      "expected_candidate_at_weight": 522.8
+    },
+    {
+      "start": "2026-12-27T14:12:30Z",
+      "routed": 10791,
+      "candidate": 540,
+      "expected_candidate_at_weight": 539.55
+    },
+    {
+      "start": "2026-12-27T14:13:00Z",
+      "routed": 9885,
+      "candidate": 536,
+      "expected_candidate_at_weight": 494.25
+    },
+    {
+      "start": "2026-12-27T14:13:30Z",
+      "routed": 393,
+      "candidate": 98,
+      "expected_candidate_at_weight": 19.65
+    }
+  ]
+}

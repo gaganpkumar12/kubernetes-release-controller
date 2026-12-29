@@ -1,0 +1,10 @@
+{
+  "status": "WAIT",
+  "reasons": [
+    "STALE_ANALYSIS_RUN"
+  ],
+  "windowEnd": null,
+  "passStreak": 0,
+  "breachStreaks": {},
+  "unavailable": true
+}

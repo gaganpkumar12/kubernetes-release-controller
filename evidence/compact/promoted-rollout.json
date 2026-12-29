@@ -1,0 +1,14 @@
+{
+  "metadata": {
+    "uid": "aa26103e-aa7d-4810-8019-6e4ad040a3c0",
+    "name": "orders",
+    "namespace": "release-system",
+    "generation": 4,
+    "creationTimestamp": "2026-12-27T13:21:56Z"
+  },
+  "status": {
+    "phase": "Healthy",
+    "stableRS": "65f5b759c8",
+    "currentPodHash": "65f5b759c8"
+  }
+}

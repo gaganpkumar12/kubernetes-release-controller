@@ -9,13 +9,26 @@ The default `student` profile uses two private worker AZs, one NAT gateway, smal
 1. Choose the account, billing limit, region, cell CIDR, EKS bootstrap IAM role, hosted zone, and source repository. Reserve a nonoverlapping CIDR for every cell. Check public ALB addresses, VPC L-IP/ENI capacity, target-group count, EC2 limits, ECR storage, and RDS I/O headroom.
 2. Copy `infra/terraform/sandbox.tfvars.example` to an operator-owned location. Obtain the account's GitHub OIDC provider ARN for `token.actions.githubusercontent.com` and the `sts.amazonaws.com` audience. Set `publish_repositories=true` for exactly one cell per environment/account.
 3. Choose encrypted shared state and locking for team operation. This root defaults to local state, so a local trial needs a protected state directory and a single state owner. Make and review a saved plan before applying. The student plan still incurs EKS, EC2, NAT, database and storage charges. For a first AWS drill, provision a single student cell and record the full teardown.
-4. Review the resource changes and expected cost, then apply that exact plan in the authorized account.
 
 ```sh
 terraform -chdir=infra/terraform init
 terraform -chdir=infra/terraform validate
 terraform -chdir=infra/terraform plan -var-file=/secure/cell.tfvars -out=/secure/cell.tfplan
 terraform -chdir=infra/terraform show /secure/cell.tfplan
+```
+
+4. For the initial student sandbox only, run the optional offline check below. Review the resource changes, cost, deletion protection and teardown path separately before applying the exact plan in an authorized account.
+
+~~~bash
+set -o pipefail
+terraform -chdir=infra/terraform show -json /secure/cell.tfplan | python3 scripts/sandbox_plan.py
+~~~
+
+The check expects one EKS cluster, one VPC, one NAT gateway and two private encrypted PostgreSQL databases with backups and deletion protection. It rejects replacement, updates, deletion, deferred changes and the other profiles. It reads the plan from stdin and prints aggregate counts and findings only. Keep plan files, state and raw JSON off Git. Passing does not establish AWS account access, cost or live deployment. Use the existing operator procedures for subsequent updates or teardown.
+
+Only after approval of this exact plan, run the apply step.
+
+```sh
 terraform -chdir=infra/terraform apply /secure/cell.tfplan
 ```
 

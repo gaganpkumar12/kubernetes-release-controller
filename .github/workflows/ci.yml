@@ -24,7 +24,12 @@ jobs:
           sudo apt-get -y install postgresql-16
           echo "$(pg_config --bindir)" >> "$GITHUB_PATH"
           sudo systemctl stop postgresql || true
-      - run: make test test-compat test-telemetry
+      - run: make test test-compat test-telemetry drill-mixed
+      - name: Check SLO alerts against the silent-failure fixture
+        run: |
+          docker run --rm --entrypoint /bin/promtool \
+            -v "$PWD/deploy/charts/observability/rules:/rules:ro" \
+            prom/prometheus:v3.17.0 test rules /rules/test.yml
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         if: always()
         with:

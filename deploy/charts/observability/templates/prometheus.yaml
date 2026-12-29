@@ -27,7 +27,10 @@ kind: ConfigMap
 metadata:
   name: prometheus
 data:
+  release.yml: |
+    {{- .Files.Get "rules/release.yml" | nindent 4 }}
   prometheus.yml: |
+    rule_files: [/etc/prometheus/release.yml]
     global:
       scrape_interval: 5s
       evaluation_interval: 5s
@@ -83,7 +86,7 @@ spec:
     metadata:
       labels: {app.kubernetes.io/name: prometheus}
       annotations:
-        configuration-checksum: {{ toJson .Values | sha256sum }}
+        configuration-checksum: {{ printf "%s%s" (toJson .Values) (.Files.Get "rules/release.yml") | sha256sum }}
     spec:
       serviceAccountName: prometheus
       securityContext:

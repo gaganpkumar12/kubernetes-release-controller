@@ -1,0 +1,18 @@
+[
+  {
+    "name": "release-system-orders-traffic@kubernetescrd",
+    "status": "enabled",
+    "weighted": {
+      "services": [
+        {
+          "name": "release-system-orders-stable-8080",
+          "weight": 75
+        },
+        {
+          "name": "release-system-orders-canary-8080",
+          "weight": 25
+        }
+      ]
+    }
+  }
+]

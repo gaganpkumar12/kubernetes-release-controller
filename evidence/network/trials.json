@@ -1,0 +1,1016 @@
+{
+  "scope": "single-node Kubernetes, isolated Linux client pod, synthetic orders",
+  "engine": "kind",
+  "kubernetes": "v1.37.0",
+  "started_utc": "2026-12-28T09:51:11.882764+00:00",
+  "kernel": "7.0.14-linuxkit",
+  "filter": "iptables v1.8.13 (nf_tables)",
+  "probe_interval_ms": 200,
+  "socket_timeout_ms": 600,
+  "baseline_order": "baseline",
+  "trials": [
+    {
+      "case": "dns",
+      "started_utc": "2026-12-28T09:51:14.196745+00:00",
+      "verified_us": 3787113,
+      "injected_us": 447407,
+      "detected_us": 2634142,
+      "repair_us": 2761566,
+      "recovered_us": 3197608,
+      "evidence": {
+        "service_ip_healthy": true,
+        "drops": {
+          "udp": 4,
+          "tcp": 0
+        },
+        "rules_restored": true,
+        "ready_during": 1,
+        "ready_after": 1
+      },
+      "samples": [
+        {
+          "phase": "baseline",
+          "start_us": 29846,
+          "end_us": 49248,
+          "result": "ok"
+        },
+        {
+          "phase": "baseline",
+          "start_us": 229944,
+          "end_us": 240099,
+          "result": "ok"
+        },
+        {
+          "phase": "baseline",
+          "start_us": 430221,
+          "end_us": 447402,
+          "result": "ok"
+        },
+        {
+          "phase": "fault",
+          "start_us": 630365,
+          "end_us": 1632586,
+          "result": "dns_error"
+        },
+        {
+          "phase": "fault",
+          "start_us": 1632669,
+          "end_us": 2634142,
+          "result": "dns_error"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 2784595,
+          "end_us": 2792440,
+          "result": "ok"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 2984818,
+          "end_us": 2989951,
+          "result": "ok"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 3187132,
+          "end_us": 3197608,
+          "result": "ok"
+        }
+      ],
+      "order": "incident-353e1be0b8-dns-1",
+      "order_status": "COMPLETED",
+      "artifact_count": 1,
+      "verified_utc": "2026-12-28T09:51:18.053678+00:00"
+    },
+    {
+      "case": "connections",
+      "started_utc": "2026-12-28T09:51:18.318568+00:00",
+      "verified_us": 1965473,
+      "injected_us": 421702,
+      "detected_us": 817769,
+      "repair_us": 1036043,
+      "recovered_us": 1443534,
+      "evidence": {
+        "soft_limit": 16,
+        "connected_sockets": 13,
+        "limit_restored": true,
+        "ready_during": 1,
+        "ready_after": 1,
+        "other_process_healthy": true
+      },
+      "samples": [
+        {
+          "phase": "baseline",
+          "start_us": 15445,
+          "end_us": 33888,
+          "result": "ok"
+        },
+        {
+          "phase": "baseline",
+          "start_us": 215571,
+          "end_us": 221486,
+          "result": "ok"
+        },
+        {
+          "phase": "baseline",
+          "start_us": 415888,
+          "end_us": 421689,
+          "result": "ok"
+        },
+        {
+          "phase": "fault",
+          "start_us": 617170,
+          "end_us": 617542,
+          "result": "EMFILE"
+        },
+        {
+          "phase": "fault",
+          "start_us": 817461,
+          "end_us": 817769,
+          "result": "EMFILE"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 1036498,
+          "end_us": 1040855,
+          "result": "ok"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 1237231,
+          "end_us": 1243578,
+          "result": "ok"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 1437830,
+          "end_us": 1443534,
+          "result": "ok"
+        }
+      ],
+      "order": "incident-353e1be0b8-connections-1",
+      "order_status": "COMPLETED",
+      "artifact_count": 1,
+      "verified_utc": "2026-12-28T09:51:20.348691+00:00"
+    },
+    {
+      "case": "loss",
+      "started_utc": "2026-12-28T09:51:20.694202+00:00",
+      "verified_us": 2986347,
+      "injected_us": 418697,
+      "detected_us": 1815950,
+      "repair_us": 1983933,
+      "recovered_us": 2408753,
+      "evidence": {
+        "dns_healthy": true,
+        "direct_pod_healthy": true,
+        "drops": {
+          "tcp": 2
+        },
+        "rules_restored": true,
+        "ready_during": 1,
+        "ready_after": 1
+      },
+      "samples": [
+        {
+          "phase": "baseline",
+          "start_us": 8213,
+          "end_us": 22192,
+          "result": "ok"
+        },
+        {
+          "phase": "baseline",
+          "start_us": 208970,
+          "end_us": 216840,
+          "result": "ok"
+        },
+        {
+          "phase": "baseline",
+          "start_us": 409191,
+          "end_us": 418644,
+          "result": "ok"
+        },
+        {
+          "phase": "fault",
+          "start_us": 610624,
+          "end_us": 1213490,
+          "result": "timeout"
+        },
+        {
+          "phase": "fault",
+          "start_us": 1213636,
+          "end_us": 1815950,
+          "result": "timeout"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 1995736,
+          "end_us": 2000761,
+          "result": "ok"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 2196943,
+          "end_us": 2203888,
+          "result": "ok"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 2397265,
+          "end_us": 2408753,
+          "result": "ok"
+        }
+      ],
+      "order": "incident-353e1be0b8-loss-1",
+      "order_status": "COMPLETED",
+      "artifact_count": 1,
+      "verified_utc": "2026-12-28T09:51:23.750321+00:00"
+    },
+    {
+      "case": "endpoints",
+      "started_utc": "2026-12-28T09:51:24.027782+00:00",
+      "verified_us": 2609067,
+      "injected_us": 419183,
+      "detected_us": 813277,
+      "repair_us": 938177,
+      "recovered_us": 2023425,
+      "evidence": {
+        "dns_healthy": true,
+        "direct_pod_healthy": true,
+        "ready_during": 0,
+        "ready_after": 1
+      },
+      "samples": [
+        {
+          "phase": "baseline",
+          "start_us": 10426,
+          "end_us": 16225,
+          "result": "ok"
+        },
+        {
+          "phase": "baseline",
+          "start_us": 211150,
+          "end_us": 215040,
+          "result": "ok"
+        },
+        {
+          "phase": "baseline",
+          "start_us": 411520,
+          "end_us": 419178,
+          "result": "ok"
+        },
+        {
+          "phase": "fault",
+          "start_us": 611788,
+          "end_us": 614233,
+          "result": "refused"
+        },
+        {
+          "phase": "fault",
+          "start_us": 811923,
+          "end_us": 813277,
+          "result": "refused"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 1012499,
+          "end_us": 1013695,
+          "result": "refused"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 1212743,
+          "end_us": 1213922,
+          "result": "refused"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 1413113,
+          "end_us": 1414590,
+          "result": "refused"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 1613255,
+          "end_us": 1626606,
+          "result": "ok"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 1813919,
+          "end_us": 1823749,
+          "result": "ok"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 2014796,
+          "end_us": 2023425,
+          "result": "ok"
+        }
+      ],
+      "order": "incident-353e1be0b8-endpoints-1",
+      "order_status": "COMPLETED",
+      "artifact_count": 1,
+      "verified_utc": "2026-12-28T09:51:26.705516+00:00"
+    },
+    {
+      "case": "dns",
+      "started_utc": "2026-12-28T09:51:27.003927+00:00",
+      "verified_us": 3818549,
+      "injected_us": 426082,
+      "detected_us": 2626869,
+      "repair_us": 2773217,
+      "recovered_us": 3199313,
+      "evidence": {
+        "service_ip_healthy": true,
+        "drops": {
+          "udp": 4,
+          "tcp": 0
+        },
+        "rules_restored": true,
+        "ready_during": 1,
+        "ready_after": 1
+      },
+      "samples": [
+        {
+          "phase": "baseline",
+          "start_us": 16202,
+          "end_us": 33982,
+          "result": "ok"
+        },
+        {
+          "phase": "baseline",
+          "start_us": 216712,
+          "end_us": 231433,
+          "result": "ok"
+        },
+        {
+          "phase": "baseline",
+          "start_us": 417073,
+          "end_us": 426077,
+          "result": "ok"
+        },
+        {
+          "phase": "fault",
+          "start_us": 617225,
+          "end_us": 1622620,
+          "result": "dns_error"
+        },
+        {
+          "phase": "fault",
+          "start_us": 1622819,
+          "end_us": 2626869,
+          "result": "dns_error"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 2793586,
+          "end_us": 2800447,
+          "result": "ok"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 2993821,
+          "end_us": 3002437,
+          "result": "ok"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 3194202,
+          "end_us": 3199313,
+          "result": "ok"
+        }
+      ],
+      "order": "incident-353e1be0b8-dns-2",
+      "order_status": "COMPLETED",
+      "artifact_count": 1,
+      "verified_utc": "2026-12-28T09:51:30.894944+00:00"
+    },
+    {
+      "case": "connections",
+      "started_utc": "2026-12-28T09:51:31.236343+00:00",
+      "verified_us": 2099960,
+      "injected_us": 416142,
+      "detected_us": 814215,
+      "repair_us": 1081556,
+      "recovered_us": 1492337,
+      "evidence": {
+        "soft_limit": 16,
+        "connected_sockets": 13,
+        "limit_restored": true,
+        "ready_during": 1,
+        "ready_after": 1,
+        "other_process_healthy": true
+      },
+      "samples": [
+        {
+          "phase": "baseline",
+          "start_us": 8478,
+          "end_us": 13106,
+          "result": "ok"
+        },
+        {
+          "phase": "baseline",
+          "start_us": 209384,
+          "end_us": 216376,
+          "result": "ok"
+        },
+        {
+          "phase": "baseline",
+          "start_us": 410286,
+          "end_us": 416136,
+          "result": "ok"
+        },
+        {
+          "phase": "fault",
+          "start_us": 611213,
+          "end_us": 611425,
+          "result": "EMFILE"
+        },
+        {
+          "phase": "fault",
+          "start_us": 813197,
+          "end_us": 814215,
+          "result": "EMFILE"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 1082181,
+          "end_us": 1088530,
+          "result": "ok"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 1285490,
+          "end_us": 1291760,
+          "result": "ok"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 1485681,
+          "end_us": 1492337,
+          "result": "ok"
+        }
+      ],
+      "order": "incident-353e1be0b8-connections-2",
+      "order_status": "COMPLETED",
+      "artifact_count": 1,
+      "verified_utc": "2026-12-28T09:51:33.370479+00:00"
+    },
+    {
+      "case": "loss",
+      "started_utc": "2026-12-28T09:51:33.623919+00:00",
+      "verified_us": 3478981,
+      "injected_us": 423481,
+      "detected_us": 1820828,
+      "repair_us": 1973394,
+      "recovered_us": 2399318,
+      "evidence": {
+        "dns_healthy": true,
+        "direct_pod_healthy": true,
+        "drops": {
+          "tcp": 2
+        },
+        "rules_restored": true,
+        "ready_during": 1,
+        "ready_after": 1
+      },
+      "samples": [
+        {
+          "phase": "baseline",
+          "start_us": 10409,
+          "end_us": 14792,
+          "result": "ok"
+        },
+        {
+          "phase": "baseline",
+          "start_us": 212927,
+          "end_us": 217622,
+          "result": "ok"
+        },
+        {
+          "phase": "baseline",
+          "start_us": 413242,
+          "end_us": 423474,
+          "result": "ok"
+        },
+        {
+          "phase": "fault",
+          "start_us": 613464,
+          "end_us": 1216039,
+          "result": "timeout"
+        },
+        {
+          "phase": "fault",
+          "start_us": 1216167,
+          "end_us": 1820828,
+          "result": "timeout"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 1988545,
+          "end_us": 1997964,
+          "result": "ok"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 2188973,
+          "end_us": 2195934,
+          "result": "ok"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 2390499,
+          "end_us": 2399318,
+          "result": "ok"
+        }
+      ],
+      "order": "incident-353e1be0b8-loss-2",
+      "order_status": "COMPLETED",
+      "artifact_count": 1,
+      "verified_utc": "2026-12-28T09:51:37.139443+00:00"
+    },
+    {
+      "case": "endpoints",
+      "started_utc": "2026-12-28T09:51:37.526073+00:00",
+      "verified_us": 2566083,
+      "injected_us": 417516,
+      "detected_us": 813543,
+      "repair_us": 918067,
+      "recovered_us": 2018820,
+      "evidence": {
+        "dns_healthy": true,
+        "direct_pod_healthy": true,
+        "ready_during": 0,
+        "ready_after": 1
+      },
+      "samples": [
+        {
+          "phase": "baseline",
+          "start_us": 9884,
+          "end_us": 21106,
+          "result": "ok"
+        },
+        {
+          "phase": "baseline",
+          "start_us": 210048,
+          "end_us": 215070,
+          "result": "ok"
+        },
+        {
+          "phase": "baseline",
+          "start_us": 411033,
+          "end_us": 417510,
+          "result": "ok"
+        },
+        {
+          "phase": "fault",
+          "start_us": 611138,
+          "end_us": 613444,
+          "result": "refused"
+        },
+        {
+          "phase": "fault",
+          "start_us": 811403,
+          "end_us": 813543,
+          "result": "refused"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 1011622,
+          "end_us": 1018635,
+          "result": "refused"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 1211739,
+          "end_us": 1212540,
+          "result": "refused"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 1412506,
+          "end_us": 1414994,
+          "result": "refused"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 1612596,
+          "end_us": 1627095,
+          "result": "ok"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 1812951,
+          "end_us": 1820707,
+          "result": "ok"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 2013379,
+          "end_us": 2018820,
+          "result": "ok"
+        }
+      ],
+      "order": "incident-353e1be0b8-endpoints-2",
+      "order_status": "COMPLETED",
+      "artifact_count": 1,
+      "verified_utc": "2026-12-28T09:51:40.116422+00:00"
+    },
+    {
+      "case": "dns",
+      "started_utc": "2026-12-28T09:51:40.399935+00:00",
+      "verified_us": 3472713,
+      "injected_us": 416497,
+      "detected_us": 2618447,
+      "repair_us": 2757078,
+      "recovered_us": 3182850,
+      "evidence": {
+        "service_ip_healthy": true,
+        "drops": {
+          "udp": 4,
+          "tcp": 0
+        },
+        "rules_restored": true,
+        "ready_during": 1,
+        "ready_after": 1
+      },
+      "samples": [
+        {
+          "phase": "baseline",
+          "start_us": 9167,
+          "end_us": 13515,
+          "result": "ok"
+        },
+        {
+          "phase": "baseline",
+          "start_us": 209377,
+          "end_us": 213558,
+          "result": "ok"
+        },
+        {
+          "phase": "baseline",
+          "start_us": 413011,
+          "end_us": 416493,
+          "result": "ok"
+        },
+        {
+          "phase": "fault",
+          "start_us": 613200,
+          "end_us": 1614711,
+          "result": "dns_error"
+        },
+        {
+          "phase": "fault",
+          "start_us": 1615090,
+          "end_us": 2618447,
+          "result": "dns_error"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 2775289,
+          "end_us": 2783790,
+          "result": "ok"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 2975787,
+          "end_us": 2982353,
+          "result": "ok"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 3176882,
+          "end_us": 3182850,
+          "result": "ok"
+        }
+      ],
+      "order": "incident-353e1be0b8-dns-3",
+      "order_status": "COMPLETED",
+      "artifact_count": 1,
+      "verified_utc": "2026-12-28T09:51:43.902861+00:00"
+    },
+    {
+      "case": "connections",
+      "started_utc": "2026-12-28T09:51:44.192860+00:00",
+      "verified_us": 1989626,
+      "injected_us": 413860,
+      "detected_us": 809570,
+      "repair_us": 1025697,
+      "recovered_us": 1432138,
+      "evidence": {
+        "soft_limit": 16,
+        "connected_sockets": 13,
+        "limit_restored": true,
+        "ready_during": 1,
+        "ready_after": 1,
+        "other_process_healthy": true
+      },
+      "samples": [
+        {
+          "phase": "baseline",
+          "start_us": 7517,
+          "end_us": 10675,
+          "result": "ok"
+        },
+        {
+          "phase": "baseline",
+          "start_us": 208281,
+          "end_us": 211939,
+          "result": "ok"
+        },
+        {
+          "phase": "baseline",
+          "start_us": 408845,
+          "end_us": 413856,
+          "result": "ok"
+        },
+        {
+          "phase": "fault",
+          "start_us": 609040,
+          "end_us": 609514,
+          "result": "EMFILE"
+        },
+        {
+          "phase": "fault",
+          "start_us": 809227,
+          "end_us": 809570,
+          "result": "EMFILE"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 1026480,
+          "end_us": 1028828,
+          "result": "ok"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 1227507,
+          "end_us": 1238886,
+          "result": "ok"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 1427726,
+          "end_us": 1432138,
+          "result": "ok"
+        }
+      ],
+      "order": "incident-353e1be0b8-connections-3",
+      "order_status": "COMPLETED",
+      "artifact_count": 1,
+      "verified_utc": "2026-12-28T09:51:46.210863+00:00"
+    },
+    {
+      "case": "loss",
+      "started_utc": "2026-12-28T09:51:46.507606+00:00",
+      "verified_us": 2928958,
+      "injected_us": 418866,
+      "detected_us": 1817397,
+      "repair_us": 1949940,
+      "recovered_us": 2367671,
+      "evidence": {
+        "dns_healthy": true,
+        "direct_pod_healthy": true,
+        "drops": {
+          "tcp": 2
+        },
+        "rules_restored": true,
+        "ready_during": 1,
+        "ready_after": 1
+      },
+      "samples": [
+        {
+          "phase": "baseline",
+          "start_us": 9509,
+          "end_us": 12792,
+          "result": "ok"
+        },
+        {
+          "phase": "baseline",
+          "start_us": 209683,
+          "end_us": 215502,
+          "result": "ok"
+        },
+        {
+          "phase": "baseline",
+          "start_us": 411808,
+          "end_us": 418859,
+          "result": "ok"
+        },
+        {
+          "phase": "fault",
+          "start_us": 612796,
+          "end_us": 1215585,
+          "result": "timeout"
+        },
+        {
+          "phase": "fault",
+          "start_us": 1215718,
+          "end_us": 1817397,
+          "result": "timeout"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 1960729,
+          "end_us": 1965796,
+          "result": "ok"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 2161179,
+          "end_us": 2169712,
+          "result": "ok"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 2361874,
+          "end_us": 2367671,
+          "result": "ok"
+        }
+      ],
+      "order": "incident-353e1be0b8-loss-3",
+      "order_status": "COMPLETED",
+      "artifact_count": 1,
+      "verified_utc": "2026-12-28T09:51:49.469680+00:00"
+    },
+    {
+      "case": "endpoints",
+      "started_utc": "2026-12-28T09:51:49.788704+00:00",
+      "verified_us": 2553223,
+      "injected_us": 413789,
+      "detected_us": 812614,
+      "repair_us": 926729,
+      "recovered_us": 2017061,
+      "evidence": {
+        "dns_healthy": true,
+        "direct_pod_healthy": true,
+        "ready_during": 0,
+        "ready_after": 1
+      },
+      "samples": [
+        {
+          "phase": "baseline",
+          "start_us": 8010,
+          "end_us": 23087,
+          "result": "ok"
+        },
+        {
+          "phase": "baseline",
+          "start_us": 208124,
+          "end_us": 213133,
+          "result": "ok"
+        },
+        {
+          "phase": "baseline",
+          "start_us": 409158,
+          "end_us": 413785,
+          "result": "ok"
+        },
+        {
+          "phase": "fault",
+          "start_us": 609570,
+          "end_us": 610724,
+          "result": "refused"
+        },
+        {
+          "phase": "fault",
+          "start_us": 809959,
+          "end_us": 812614,
+          "result": "refused"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 1010121,
+          "end_us": 1010720,
+          "result": "refused"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 1210275,
+          "end_us": 1211554,
+          "result": "refused"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 1410971,
+          "end_us": 1412542,
+          "result": "refused"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 1611353,
+          "end_us": 1618604,
+          "result": "ok"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 1811803,
+          "end_us": 1815968,
+          "result": "ok"
+        },
+        {
+          "phase": "recovery",
+          "start_us": 2012385,
+          "end_us": 2017061,
+          "result": "ok"
+        }
+      ],
+      "order": "incident-353e1be0b8-endpoints-3",
+      "order_status": "COMPLETED",
+      "artifact_count": 1,
+      "verified_utc": "2026-12-28T09:51:52.366534+00:00"
+    }
+  ],
+  "summary": {
+    "dns": {
+      "detect_ms": {
+        "median": 2200.787,
+        "minimum": 2186.735,
+        "maximum": 2201.95
+      },
+      "repair_to_healthy_ms": {
+        "median": 426.096,
+        "minimum": 425.772,
+        "maximum": 436.042
+      },
+      "inject_to_healthy_ms": {
+        "median": 2766.353,
+        "minimum": 2750.201,
+        "maximum": 2773.231
+      },
+      "repair_to_verified_ms": {
+        "median": 1025.547,
+        "minimum": 715.635,
+        "maximum": 1045.332
+      }
+    },
+    "connections": {
+      "detect_ms": {
+        "median": 396.067,
+        "minimum": 395.71,
+        "maximum": 398.073
+      },
+      "repair_to_healthy_ms": {
+        "median": 407.491,
+        "minimum": 406.441,
+        "maximum": 410.781
+      },
+      "inject_to_healthy_ms": {
+        "median": 1021.832,
+        "minimum": 1018.278,
+        "maximum": 1076.195
+      },
+      "repair_to_verified_ms": {
+        "median": 963.929,
+        "minimum": 929.43,
+        "maximum": 1018.404
+      }
+    },
+    "loss": {
+      "detect_ms": {
+        "median": 1397.347,
+        "minimum": 1397.253,
+        "maximum": 1398.531
+      },
+      "repair_to_healthy_ms": {
+        "median": 424.82,
+        "minimum": 417.731,
+        "maximum": 425.924
+      },
+      "inject_to_healthy_ms": {
+        "median": 1975.837,
+        "minimum": 1948.805,
+        "maximum": 1990.056
+      },
+      "repair_to_verified_ms": {
+        "median": 1002.414,
+        "minimum": 979.018,
+        "maximum": 1505.587
+      }
+    },
+    "endpoints": {
+      "detect_ms": {
+        "median": 396.027,
+        "minimum": 394.094,
+        "maximum": 398.825
+      },
+      "repair_to_healthy_ms": {
+        "median": 1090.332,
+        "minimum": 1085.248,
+        "maximum": 1100.753
+      },
+      "inject_to_healthy_ms": {
+        "median": 1603.272,
+        "minimum": 1601.304,
+        "maximum": 1604.242
+      },
+      "repair_to_verified_ms": {
+        "median": 1648.016,
+        "minimum": 1626.494,
+        "maximum": 1670.89
+      }
+    }
+  },
+  "finished_utc": "2026-12-28T09:51:52.367541+00:00"
+}

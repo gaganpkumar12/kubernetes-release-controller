@@ -1,0 +1,190 @@
+{
+  "scenario": "mixed-recovery",
+  "inventory": [
+    {
+      "order_id": "done-0",
+      "acceptance_revision": "stable",
+      "worker_revision": "worker",
+      "completed_at": "2026-12-26T20:55:06.984837+05:30",
+      "repair_id": null,
+      "work_id": "5af48542-b18f-47dc-ab12-a0bb89aeb1bc"
+    },
+    {
+      "order_id": "done-1",
+      "acceptance_revision": "stable",
+      "worker_revision": "worker",
+      "completed_at": "2026-12-26T20:55:07.042545+05:30",
+      "repair_id": null,
+      "work_id": "f20cc0d8-cdde-4313-9c7c-503c10123986"
+    },
+    {
+      "order_id": "done-2",
+      "acceptance_revision": "stable",
+      "worker_revision": "worker",
+      "completed_at": "2026-12-26T20:55:07.042638+05:30",
+      "repair_id": null,
+      "work_id": "d1a99b0f-51d5-49e5-9ae6-a522a403178b"
+    },
+    {
+      "order_id": "done-3",
+      "acceptance_revision": "stable",
+      "worker_revision": "worker",
+      "completed_at": "2026-12-26T20:55:07.042652+05:30",
+      "repair_id": null,
+      "work_id": "56daf9b3-19e5-4718-8555-ed3821151585"
+    },
+    {
+      "order_id": "done-4",
+      "acceptance_revision": "stable",
+      "worker_revision": "worker",
+      "completed_at": "2026-12-26T20:55:07.042663+05:30",
+      "repair_id": null,
+      "work_id": "1d93acdb-d11f-48d5-90dc-6181c5754b78"
+    },
+    {
+      "order_id": "missing-0",
+      "acceptance_revision": "missing-work",
+      "worker_revision": "worker",
+      "completed_at": "2026-12-26T20:55:10.324228+05:30",
+      "repair_id": "719deaa5-08ac-5c83-a546-bbd117203f99",
+      "work_id": "8c96ea2c-4d36-4f77-9baf-88568c73c95a"
+    },
+    {
+      "order_id": "missing-1",
+      "acceptance_revision": "missing-work",
+      "worker_revision": "worker",
+      "completed_at": "2026-12-26T20:55:10.324304+05:30",
+      "repair_id": "1f8df8a6-2511-5500-978e-af08a21b98d5",
+      "work_id": "244970cf-5aca-4d05-8a71-1764114fc060"
+    },
+    {
+      "order_id": "missing-2",
+      "acceptance_revision": "missing-work",
+      "worker_revision": "worker",
+      "completed_at": "2026-12-26T20:55:10.324319+05:30",
+      "repair_id": "2a0b6b5f-9ff8-5e62-be1b-f17859f0ac88",
+      "work_id": "23f414ba-3800-4015-bd9f-c009d061e1a9"
+    },
+    {
+      "order_id": "missing-3",
+      "acceptance_revision": "missing-work",
+      "worker_revision": "worker",
+      "completed_at": "2026-12-26T20:55:10.32433+05:30",
+      "repair_id": "32b58253-bf7f-55e2-90bb-a141b95c5d23",
+      "work_id": "88ae9fb5-700c-464a-bfbb-bf775e00f994"
+    },
+    {
+      "order_id": "missing-4",
+      "acceptance_revision": "missing-work",
+      "worker_revision": "worker",
+      "completed_at": "2026-12-26T20:55:10.324341+05:30",
+      "repair_id": "3c012745-8d05-58e8-9870-43d0e38b77d4",
+      "work_id": "3e004fff-62ae-4db7-995f-cc46a8f59203"
+    },
+    {
+      "order_id": "missing-5",
+      "acceptance_revision": "missing-work",
+      "worker_revision": "worker",
+      "completed_at": "2026-12-26T20:55:13.17799+05:30",
+      "repair_id": "1499ac94-8979-557e-9be6-e0013f5d551b",
+      "work_id": "f7438869-2886-47b3-bed2-3fb7ee9c4269"
+    },
+    {
+      "order_id": "missing-6",
+      "acceptance_revision": "missing-work",
+      "worker_revision": "worker",
+      "completed_at": "2026-12-26T20:55:13.178176+05:30",
+      "repair_id": "30b176a9-b77a-5f8f-a969-bf24849de3d1",
+      "work_id": "bda0ea1c-44f4-4c9c-bb71-62f31fd30ccf"
+    },
+    {
+      "order_id": "missing-7",
+      "acceptance_revision": "missing-work",
+      "worker_revision": "worker",
+      "completed_at": "2026-12-26T20:55:13.178193+05:30",
+      "repair_id": "5951f9e1-e525-53da-8ab4-efe90bebd565",
+      "work_id": "5d5497bd-ec6c-4b6e-a0da-cb43c58fafca"
+    },
+    {
+      "order_id": "missing-8",
+      "acceptance_revision": "missing-work",
+      "worker_revision": "worker",
+      "completed_at": "2026-12-26T20:55:13.178205+05:30",
+      "repair_id": "188da7aa-179f-5965-a13a-08fd3298a0c0",
+      "work_id": "77aa4a07-7178-419c-904b-90189cd6c5af"
+    },
+    {
+      "order_id": "missing-9",
+      "acceptance_revision": "missing-work",
+      "worker_revision": "worker",
+      "completed_at": "2026-12-26T20:55:13.178215+05:30",
+      "repair_id": "60508253-e12c-59c8-85d7-4e6d8923f375",
+      "work_id": "7761ab9f-f87c-4eee-a0d6-419f8cbd9b81"
+    },
+    {
+      "order_id": "queued-0",
+      "acceptance_revision": "stable",
+      "worker_revision": "worker",
+      "completed_at": "2026-12-26T20:55:10.214229+05:30",
+      "repair_id": null,
+      "work_id": "8b45fadf-113a-4651-bd7e-d5d41d4cbe7a"
+    },
+    {
+      "order_id": "queued-1",
+      "acceptance_revision": "stable",
+      "worker_revision": "worker",
+      "completed_at": "2026-12-26T20:55:10.21442+05:30",
+      "repair_id": null,
+      "work_id": "3ee9fc24-0ccb-4db3-a46c-3cb86361f3e1"
+    },
+    {
+      "order_id": "queued-2",
+      "acceptance_revision": "stable",
+      "worker_revision": "worker",
+      "completed_at": "2026-12-26T20:55:10.214436+05:30",
+      "repair_id": null,
+      "work_id": "66ecfb5b-7cb5-4739-ae5b-f79abf673f09"
+    },
+    {
+      "order_id": "queued-3",
+      "acceptance_revision": "stable",
+      "worker_revision": "worker",
+      "completed_at": "2026-12-26T20:55:10.214447+05:30",
+      "repair_id": null,
+      "work_id": "c6653862-7ad9-4fae-bbcc-1218f63d5e75"
+    },
+    {
+      "order_id": "queued-4",
+      "acceptance_revision": "stable",
+      "worker_revision": "worker",
+      "completed_at": "2026-12-26T20:55:10.214457+05:30",
+      "repair_id": null,
+      "work_id": "955f424a-3eb5-441b-84b9-3ab875c89986"
+    }
+  ],
+  "previously_complete": 5,
+  "queued": 5,
+  "repair_preview": [
+    "missing-0",
+    "missing-1",
+    "missing-2",
+    "missing-3",
+    "missing-4",
+    "missing-5",
+    "missing-6",
+    "missing-7",
+    "missing-8",
+    "missing-9"
+  ],
+  "worker_restarts_mid_batch": 1,
+  "repair_requests": 25,
+  "verified": {
+    "accepted": 20,
+    "work": 20,
+    "completed": 20,
+    "distinct_effects": 20,
+    "repairs": 10,
+    "linked_repairs": 10
+  },
+  "preview_to_verified_seconds": 6.077
+}

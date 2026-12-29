@@ -1,0 +1,100 @@
+{
+  "version": 2,
+  "prefix": "bench-c176f534-cb02-486f-b0b8-6ed1d0bb1e55-",
+  "start": "2026-12-27T14:13:36.540014375Z",
+  "end": "2026-12-27T14:16:55.540014375Z",
+  "rate": 340,
+  "seconds": 199,
+  "offered": 67660,
+  "max_inflight": 22,
+  "preconnected": false,
+  "min_dispatch_pct": 22,
+  "capacity_stop": false,
+  "dropped_before_dispatch": 8144,
+  "dropped_late": 224,
+  "dropped_inflight_full": 7920,
+  "windows": [
+    {
+      "start": "2026-12-27T14:13:30Z",
+      "offered": 7977,
+      "posted": 5845,
+      "http_200": 5845,
+      "late": 30,
+      "inflight_full": 2102,
+      "p95_dispatch_delay_ms": 10,
+      "p95_http_ms": 173
+    },
+    {
+      "start": "2026-12-27T14:14:00Z",
+      "offered": 10200,
+      "posted": 9050,
+      "http_200": 9050,
+      "late": 0,
+      "inflight_full": 1150,
+      "p95_dispatch_delay_ms": 5,
+      "p95_http_ms": 102
+    },
+    {
+      "start": "2026-12-27T14:14:30Z",
+      "offered": 10200,
+      "posted": 8710,
+      "http_200": 8709,
+      "late": 10,
+      "inflight_full": 1480,
+      "p95_dispatch_delay_ms": 6,
+      "p95_http_ms": 116
+    },
+    {
+      "start": "2026-12-27T14:15:00Z",
+      "offered": 10200,
+      "posted": 9558,
+      "http_200": 9558,
+      "late": 42,
+      "inflight_full": 600,
+      "p95_dispatch_delay_ms": 4,
+      "p95_http_ms": 79
+    },
+    {
+      "start": "2026-12-27T14:15:30Z",
+      "offered": 10200,
+      "posted": 9766,
+      "http_200": 9765,
+      "late": 111,
+      "inflight_full": 323,
+      "p95_dispatch_delay_ms": 2,
+      "p95_http_ms": 58
+    },
+    {
+      "start": "2026-12-27T14:16:00Z",
+      "offered": 10200,
+      "posted": 9521,
+      "http_200": 9521,
+      "late": 31,
+      "inflight_full": 648,
+      "p95_dispatch_delay_ms": 3,
+      "p95_http_ms": 72
+    },
+    {
+      "start": "2026-12-27T14:16:30Z",
+      "offered": 8683,
+      "posted": 7066,
+      "http_200": 7065,
+      "late": 0,
+      "inflight_full": 1617,
+      "p95_dispatch_delay_ms": 5,
+      "p95_http_ms": 138
+    }
+  ],
+  "p95_client_millis": 110,
+  "http_codes": {
+    "0": 3,
+    "200": 59513
+  },
+  "cells": [
+    {
+      "cell": "cell-01",
+      "posted": 59516,
+      "acknowledged": 59513
+    }
+  ]
+}

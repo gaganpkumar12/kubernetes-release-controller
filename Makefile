@@ -18,7 +18,15 @@ help:
 	  '  make bench-cell RATE=15                 measure independent durable completions' \
 	  '  make bench-control BENCH_TARGETS=128     measure ledger and policy transactions' \
 	  '  make drill-recovery                      restore order and audit DBs from archived WAL' \
+	  '  make compare-poll                       run six native trials at two worker intervals' \
+	  '  make test-diagnostics                   verify dispatch accounting and saved gate evidence' \
+	  '  make drill-mixed                        reconcile a mixed batch after a restart' \
 	  'Local Kubernetes' \
+	  '  make drill-incidents                    isolate DNS, selector, port, CPU and pool failures' \
+	  '  make drill-network                      measure four Linux network faults on local Kubernetes' \
+	  '  make test-network                       replay network incident evidence offline' \
+	  '  make rollout-compact                    run a healthy release on single-node K3s' \
+	  '  make compact-down                       remove the isolated K3s node' \
 	  '  make test-rollout-kind                   exercise bad and good rollouts' \
 	  '  make demo-low-samples                    hold then abort at the pinned Job deadline' \
 	  '  make kind-down                           delete the local experiment cluster' \
@@ -33,7 +41,7 @@ up:
 down:
 	./scripts/compose-local.sh down
 
-test: test-policy test-data test-wave-fencing
+test: test-policy test-data test-wave-fencing test-diagnostics test-compact test-network
 
 test-policy:
 	./scripts/control-local.sh
@@ -99,3 +107,38 @@ bench-fleet:
 verify-bundle:
 	./scripts/verify-source.sh
 	$(MAKE) test test-compat drill-recovery
+
+.PHONY: test-diagnostics compare-poll drill-mixed drill-incidents test-alerts
+test-diagnostics:
+	python3 bench/test-diagnostics.py
+	python3 scripts/test_sandbox_plan.py
+
+compare-poll:
+	python3 bench/compare.py --output .local/poll-$$(date +%Y%m%d-%H%M%S)
+
+drill-mixed:
+	python3 scripts/data-local.py mixed-recovery
+
+drill-incidents:
+	./scripts/incident-up.sh
+	python3 scripts/kind-incidents.py
+
+test-alerts:
+	promtool test rules deploy/charts/observability/rules/test.yml
+
+.PHONY: rollout-compact compact-down test-compact
+rollout-compact:
+	./scripts/compact-rollout.sh run
+
+compact-down:
+	./scripts/compact-rollout.sh down
+
+test-compact:
+	python3 bench/test-compact.py
+
+.PHONY: drill-network test-network
+drill-network:
+	./scripts/network-drill.sh
+
+test-network:
+	python3 -m unittest scripts.network.test_report

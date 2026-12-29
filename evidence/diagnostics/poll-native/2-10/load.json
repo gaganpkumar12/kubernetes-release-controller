@@ -1,0 +1,5 @@
+{"version":2,"prefix":"bench-55bfb0c2-a3aa-4434-a2f8-62b6fb8cfd51-","start":"2026-12-26T15:11:31.588049Z","end":"2026-12-26T15:12:01.588049Z","rate":400,"seconds":30,"offered":12000,
+"max_inflight":120,"dropped_before_dispatch":0,"dropped_late":0,"dropped_inflight_full":0,
+"windows":[{"start":"2026-12-26T15:11:30Z","offered":11365,"posted":11365,"http_200":11365,"late":0,"inflight_full":0,
+"p95_dispatch_delay_ms":0,"p95_http_ms":2},{"start":"2026-12-26T15:12:00Z","offered":635,"posted":635,"http_200":635,"late":0,"inflight_full":0,
+"p95_dispatch_delay_ms":0,"p95_http_ms":1}],"p95_client_millis":2,"http_codes":{"200":12000},"cells":[{"cell":"local","posted":12000,"acknowledged":12000}]}

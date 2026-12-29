@@ -1,0 +1,119 @@
+{
+  "stage": 100,
+  "drivers": [
+    {
+      "prefix": "bench-78536fbc-71bc-4cf0-89e3-18e9b69b2fa1-",
+      "offered": 12495,
+      "posted": 12373,
+      "dropped": 122,
+      "late": 5,
+      "inflight_full": 117,
+      "client_http_codes": {
+        "200": 12373
+      },
+      "capacity_stop": false,
+      "p95_client_ms": 32
+    }
+  ],
+  "posted": 12373,
+  "offered": 12495,
+  "expected_route_rps_for_500_candidates": 16.67,
+  "router_observed": 12373,
+  "dispatch_minus_router": 0,
+  "candidate_share_pct": 96.735,
+  "windows": [
+    {
+      "end": "2026-12-27T14:17:30Z",
+      "decision": "WAIT",
+      "reasons": [
+        "INSUFFICIENT_SAMPLES"
+      ],
+      "canary_count": 2494,
+      "stable_count": 7117,
+      "canary_p95_ms": 31.96808510638319,
+      "stable_p95_ms": 45.59073107049605,
+      "both_counts_sufficient": true,
+      "candidate_gap": 0
+    },
+    {
+      "end": "2026-12-27T14:18:00Z",
+      "decision": "WAIT",
+      "reasons": [
+        "COLLECTING_PASSING_WINDOWS"
+      ],
+      "canary_count": 2551,
+      "stable_count": 7117,
+      "canary_p95_ms": 11.438775510204142,
+      "stable_p95_ms": 45.59073107049605,
+      "both_counts_sufficient": true,
+      "candidate_gap": 0
+    },
+    {
+      "end": "2026-12-27T14:18:30Z",
+      "decision": "WAIT",
+      "reasons": [
+        "COLLECTING_PASSING_WINDOWS"
+      ],
+      "canary_count": 2510,
+      "stable_count": 7117,
+      "canary_p95_ms": 20.247999999999973,
+      "stable_p95_ms": 45.59073107049605,
+      "both_counts_sufficient": true,
+      "candidate_gap": 0
+    },
+    {
+      "end": "2026-12-27T14:19:00Z",
+      "decision": "PASS",
+      "reasons": [
+        "POLICY_PASS"
+      ],
+      "canary_count": 2520,
+      "stable_count": 7117,
+      "canary_p95_ms": 9.50757575757576,
+      "stable_p95_ms": 45.59073107049605,
+      "both_counts_sufficient": true,
+      "candidate_gap": 0
+    }
+  ],
+  "router_http_codes": {
+    "200": 12373
+  },
+  "router_windows": [
+    {
+      "start": "2026-12-27T14:16:30Z",
+      "routed": 120,
+      "candidate": 120,
+      "expected_candidate_at_weight": 120.0
+    },
+    {
+      "start": "2026-12-27T14:17:00Z",
+      "routed": 2504,
+      "candidate": 2504,
+      "expected_candidate_at_weight": 2504.0
+    },
+    {
+      "start": "2026-12-27T14:17:30Z",
+      "routed": 2549,
+      "candidate": 2549,
+      "expected_candidate_at_weight": 2549.0
+    },
+    {
+      "start": "2026-12-27T14:18:00Z",
+      "routed": 2516,
+      "candidate": 2516,
+      "expected_candidate_at_weight": 2516.0
+    },
+    {
+      "start": "2026-12-27T14:18:30Z",
+      "routed": 2524,
+      "candidate": 2524,
+      "expected_candidate_at_weight": 2524.0
+    },
+    {
+      "start": "2026-12-27T14:19:00Z",
+      "routed": 2160,
+      "candidate": 1756,
+      "expected_candidate_at_weight": 2160.0
+    }
+  ]
+}

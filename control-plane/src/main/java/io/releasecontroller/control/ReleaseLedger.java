@@ -9,6 +9,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionSynchronization;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.sql.ResultSet;
@@ -31,6 +33,7 @@ class ReleaseLedger {
     private final ObjectMapper json;
     private final Clock clock;
     private final MeterRegistry metrics;
+    private final ReleaseSignals signals;
     private final PolicyEvaluator evaluator = new PolicyEvaluator();
 
     ReleaseLedger(JdbcTemplate db, ObjectMapper json, Clock clock, MeterRegistry metrics) {
@@ -38,6 +41,7 @@ class ReleaseLedger {
         this.json = json;
         this.clock = clock;
         this.metrics = metrics;
+        this.signals = new ReleaseSignals(metrics);
     }
 
     @Transactional
@@ -231,11 +235,15 @@ class ReleaseLedger {
         };
         transition(id, next, true, now);
         audit(id, "policy", result.status().name(), Map.of("stage", weight, "binding", stage.binding(),
-                "policyVersion", release.intent().policyVersion(), "decision", result,
+                "policyVersion", release.intent().policyVersion(), "decision", result, "context", context,
                 "evidence", window == null ? Map.of() : window), now);
-        metrics.counter("release.gate.decisions", "application", release.intent().application(),
-                "state", result.status().name(), "cell", release.intent().cellId(),
-                "environment", release.intent().environment()).increment();
+        TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+            @Override
+            public void afterCommit() {
+                signals.record(release.intent().cellId(), release.intent().application(),
+                        release.intent().environment(), result, window);
+            }
+        });
         return Optional.of(result);
     }
 

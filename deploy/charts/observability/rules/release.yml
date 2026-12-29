@@ -1,0 +1,30 @@
+groups:
+  - name: release-health
+    interval: 5s
+    rules:
+      - record: release:probe_success:ratio
+        expr: |
+          (release_probe_window_completed / release_probe_window_attempts)
+          and (release_probe_window_attempts >= 100)
+          and (time() - release_probe_window_end_seconds < 60)
+          and (time() >= release_probe_window_end_seconds)
+      - record: release:probe_burn:ratio
+        expr: (1 - release:probe_success:ratio) / 0.01
+      - alert: FulfillmentDeadlineMissed
+        expr: release:probe_success:ratio < 0.99
+        for: 10s
+        labels: {severity: warning}
+        annotations:
+          summary: "Fewer than 99% of a sampled cohort met the fulfillment deadline"
+      - alert: ReleaseTelemetryUnavailable
+        expr: up{job="release-cell"} == 0 or absent(up{job="release-cell"})
+        for: 30s
+        labels: {severity: warning}
+        annotations:
+          summary: "Check pod readiness and Prometheus discovery before promoting"
+      - alert: OrdersConnectionPoolWaiting
+        expr: hikaricp_connections_pending{app="orders"} > 0
+        for: 30s
+        labels: {severity: warning}
+        annotations:
+          summary: "Inspect SQL lock waits and pool acquisition latency"

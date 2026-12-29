@@ -1,0 +1,26 @@
+{
+  "passes": false,
+  "completed_per_second": 380.3666666666667,
+  "seconds": 30.0,
+  "target": 0,
+  "min_duration": 30,
+  "cohorts": [
+    {
+      "accepted": 11437,
+      "enqueued": 11437,
+      "completed": 11437,
+      "completed_during_offer": 11411,
+      "completed_within_deadline": 11437,
+      "p99_completion_seconds": 1.0527317599999997,
+      "backlog_at_midpoint": 23,
+      "backlog_at_end": 24,
+      "cell": "local",
+      "known_acknowledged": 11437,
+      "posted": 11437,
+      "driver_p95_millis": 184,
+      "prefix": "bench-99214857-f853-4f9f-ad08-1699c4b8b4b5-",
+      "completed_per_second": 380.3666666666667,
+      "passes": false
+    }
+  ]
+}

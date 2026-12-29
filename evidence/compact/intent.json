@@ -1,0 +1,15 @@
+{
+  "releaseId": "77069406-c639-47bd-95bf-5ef408b89354",
+  "environment": "kind",
+  "cellId": "cell-01",
+  "application": "orders",
+  "candidateDigest": "sha256:103367c9de9934fe72e2fcec7e51ca721798fc8b2b602b32717bbf56f676387a",
+  "previousDigest": "sha256:761320ee38bce8f9e9797a8082e3230f6ad75919042e75de1593eb5f980bbb53",
+  "rollbackDigest": "sha256:761320ee38bce8f9e9797a8082e3230f6ad75919042e75de1593eb5f980bbb53",
+  "gitopsSha": "0355f71a457460d64d8bfdd45aa4516fa3826d1d",
+  "previousGitopsSha": "c816f8c654700f75a67bbaa7b3563c292741e0ed",
+  "schemaMin": 1,
+  "schemaMax": 2,
+  "policyVersion": "standard-v1",
+  "correlationId": "77069406-c639-47bd-95bf-5ef408b89354"
+}
