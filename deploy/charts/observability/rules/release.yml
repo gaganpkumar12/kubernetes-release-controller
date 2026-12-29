@@ -28,3 +28,20 @@ groups:
         labels: {severity: warning}
         annotations:
           summary: "Inspect SQL lock waits and pool acquisition latency"
+      # Samples are overlapping probe windows. Never sum them as distinct orders.
+      - record: release:probe_burn:mean1m
+        expr: |
+          avg_over_time(release:probe_burn:ratio[1m])
+          and (count_over_time(release:probe_burn:ratio[1m]) >= 12)
+          and release:probe_burn:ratio
+      - record: release:probe_burn:mean5m
+        expr: |
+          avg_over_time(release:probe_burn:ratio[5m])
+          and (count_over_time(release:probe_burn:ratio[5m]) >= 60)
+          and release:probe_burn:ratio
+      - alert: SustainedFulfillmentBudgetBurn
+        expr: release:probe_burn:mean1m > 6 and release:probe_burn:mean5m > 6
+        for: 10s
+        labels: {severity: warning}
+        annotations:
+          summary: 'Sampled fulfillment burn above 6x in both windows for {{ $labels.cohort }}'

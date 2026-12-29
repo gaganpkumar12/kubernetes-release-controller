@@ -29,6 +29,13 @@ if [[ "${KIND_BUILD_IMAGES:-true}" == true ]]; then
 fi
 docker image inspect postgres:18.2-alpine >/dev/null 2>&1 || docker pull postgres:18.2-alpine
 docker build -t release-controller/network-probe:local scripts/network
+if [[ "${NETWORK_ALERTS:-false}" == true ]]; then
+  prom="${PROM_IMAGE:-prom/prometheus:v3.17.0}"
+  docker image inspect "$prom" >/dev/null 2>&1 || docker pull "$prom"
+  id="$(docker image inspect "$prom" --format '{{.Id}}')"
+  export DRILL_PROM_IMAGE="release-controller/drill-prometheus:${id:7:12}"
+  docker tag "$prom" "$DRILL_PROM_IMAGE"
+fi
 trap 'exit 130' INT TERM
 if [[ "$NETWORK_ENGINE" == kind ]]; then
   # A preloaded kind node also contains its sandbox, CNI and CoreDNS images.
@@ -42,6 +49,7 @@ else
 fi
 load_local_images postgres:18.2-alpine release-controller/orders:compact \
   release-controller/fulfillment:compact release-controller/network-probe:local
+if [[ "${NETWORK_ALERTS:-false}" == true ]]; then load_local_images "$DRILL_PROM_IMAGE"; fi
 release_compact_cache
 kube -n kube-system rollout status deployment/coredns --timeout=180s
 python3 scripts/kind-incidents.py --network

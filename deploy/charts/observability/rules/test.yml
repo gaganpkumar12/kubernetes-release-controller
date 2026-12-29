@@ -41,3 +41,30 @@ tests:
             value: 100
           - labels: 'release:probe_burn:ratio{cohort="stable"}'
             value: 0
+  - interval: 5s
+    input_series:
+      - series: 'release_probe_window_attempts{cohort="canary"}'
+        values: '100+0x85'
+      - series: 'release_probe_window_completed{cohort="canary"}'
+        values: '90+0x62 100+0x22'
+      - series: 'release_probe_window_end_seconds{cohort="canary"}'
+        values: '0+5x85'
+      - series: 'release_probe_window_attempts{cohort="stable"}'
+        values: '100+0x85'
+      - series: 'release_probe_window_completed{cohort="stable"}'
+        values: '100+0x55 90+0x29'
+      - series: 'release_probe_window_end_seconds{cohort="stable"}'
+        values: '0+5x85'
+    alert_rule_test:
+      - eval_time: 290s
+        alertname: SustainedFulfillmentBudgetBurn
+        exp_alerts: []
+      - eval_time: 310s
+        alertname: SustainedFulfillmentBudgetBurn
+        exp_alerts:
+          - exp_labels: {cohort: canary, severity: warning}
+            exp_annotations:
+              summary: 'Sampled fulfillment burn above 6x in both windows for canary'
+      - eval_time: 380s
+        alertname: SustainedFulfillmentBudgetBurn
+        exp_alerts: []

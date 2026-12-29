@@ -124,7 +124,7 @@ drill-incidents:
 	python3 scripts/kind-incidents.py
 
 test-alerts:
-	promtool test rules deploy/charts/observability/rules/test.yml
+	promtool test rules deploy/charts/observability/rules/test.yml deploy/charts/observability/rules/network-test.yml
 
 .PHONY: rollout-compact compact-down test-compact
 rollout-compact:
@@ -142,3 +142,7 @@ drill-network:
 
 test-network:
 	python3 -m unittest scripts.network.test_report
+
+.PHONY: drill-network-alerts
+drill-network-alerts:
+	NETWORK_ALERTS=true ./scripts/network-drill.sh

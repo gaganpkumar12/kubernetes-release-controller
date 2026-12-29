@@ -168,9 +168,10 @@ def selector(old, new):
     kube("patch", "service/orders", "--type=json", "-p", json.dumps(patch), timeout=12)
 
 
-def network_trial(case, addresses, number):
+def network_trial(case, addresses, number, monitor):
     args = command("--request-timeout=80s", "exec", "-i", "client", "--",
                    "python", "-u", "/probe.py", case, *addresses)
+    alerts = {}
     detached = False
     during = result = order = None
     with subprocess.Popen(args, text=True, stdin=subprocess.PIPE, stdout=subprocess.PIPE) as child:
@@ -189,6 +190,9 @@ def network_trial(case, addresses, number):
                     during = ready_endpoints()
                     if case == "connections":
                         shell("client", "curl -fsS --max-time 3 http://orders:8080/actuator/health/readiness")
+                    if monitor:
+                        monitor.detected(case)
+                        alerts["firing_observed_utc"] = utc()
                     child.stdin.write("ok\n")
                     child.stdin.flush()
                 elif action == "verify":
@@ -210,6 +214,10 @@ def network_trial(case, addresses, number):
         result["evidence"]["other_process_healthy"] = True
     result.update(order)
     result["verified_utc"] = utc()
+    if monitor:
+        monitor.verified(result)
+        alerts["resolved_observed_utc"] = utc()
+        result["prometheus"] = alerts
     return result
 
 
@@ -229,9 +237,13 @@ def network_exercise():
               "filter": shell("client", "iptables --version"),
               "probe_interval_ms": int(INTERVAL * 1000), "socket_timeout_ms": int(TIMEOUT * 1000),
               "baseline_order": verify_order("baseline")["order"], "trials": []}
+    monitor = None
+    if os.getenv("NETWORK_ALERTS") == "true":
+        from network.monitor import Monitor
+        monitor = Monitor(kube, shell)
     for repeat in range(1, 4):
         for case in CASES:
-            result = network_trial(case, (service_ip, pod_ip, dns, host), repeat)
+            result = network_trial(case, (service_ip, pod_ip, dns, host), repeat, monitor)
             report["trials"].append(result)
             print(repeat, case, "detection ms", (result["detected_us"] - result["injected_us"]) / 1000,
                   "recovery ms", (result["recovered_us"] - result["repair_us"]) / 1000, flush=True)
@@ -354,7 +366,13 @@ def main():
         out.parent.mkdir(exist_ok=True)
         out.write_text(json.dumps(report, indent=2) + "\n")
         print(out)
+        if NETWORK and os.getenv("NETWORK_ALERTS") == "true":
+            from network.timeline import timeline
+            out.with_suffix(".md").write_text(timeline(report) + "\n")
+            print(out.with_suffix(".md"))
     except subprocess.CalledProcessError as exc:
+        if os.getenv("NETWORK_ALERTS") == "true":
+            print(kube("logs","monitor","-c","prometheus","--tail=8",check=False).stdout,flush=True)
         print(exc.stderr, flush=True)
         print(read("get", "pods", "-o", "wide"), flush=True)
         raise

@@ -6,6 +6,8 @@ import unittest
 from unittest.mock import patch
 
 from . import probe
+from .monitor import Monitor
+from .timeline import timeline
 from .report import summarize, verify_trial, verify_route
 
 
@@ -23,6 +25,36 @@ class NetworkEvidenceTest(unittest.TestCase):
             times = verify_trial(row)
             self.assertGreater(times["repair_to_verified_ms"], times["repair_to_healthy_ms"])
             self.assertGreater(times["inject_to_healthy_ms"], times["detect_ms"])
+
+    def test_monitor_rejects_silent_or_stale_scrape(self):
+        # A stale series or a failed scrape must never stand in for recovery.
+        monitor = Monitor.__new__(Monitor)
+        monitor.totals = {"loss": [1, 1]}
+        series = [{"metric": {"__name__": "up"}, "value": [0, "1"]}]
+        for name, value in [("unresolved", 0), ("detected_total", 1), ("verified_total", 1)]:
+            series.append({"metric": {"__name__": "network_drill_" + name, "fault": "loss"},
+                           "value": [0, str(value)]})
+        monitor.shell = lambda *_: json.dumps({"data": {"result": series}})
+        self.assertTrue(monitor.observed(None))
+        series[0]["value"][1] = "0"
+        self.assertFalse(monitor.observed(None))
+        series[0]["value"][1] = "1"
+        series[-1]["value"][1] = "0"
+        self.assertFalse(monitor.observed(None))
+        series.pop()
+        self.assertFalse(monitor.observed(None))
+
+    def test_alerts_cover_business_recovery(self):
+        folder = Path(__file__).resolve().parents[2] / "evidence/network"
+        monitored = json.loads((folder / "alerts.json").read_text())
+        self.assertEqual(timeline(monitored) + "\n", (folder / "timeline.md").read_text())
+        row = monitored["trials"][0]
+        row["prometheus"]["resolved_observed_utc"] = row["verified_utc"]
+        with self.assertRaisesRegex(RuntimeError, "chronology"):
+            timeline(monitored)
+        del row["prometheus"]
+        with self.assertRaisesRegex(RuntimeError, "Missing alert"):
+            timeline(monitored)
 
     def test_initial_k3s_route_timings(self):
         path = Path(__file__).resolve().parents[2] / "evidence/network/initial-k3s.json"

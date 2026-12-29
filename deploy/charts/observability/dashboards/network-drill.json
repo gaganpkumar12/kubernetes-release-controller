@@ -1,0 +1,136 @@
+{
+  "title": "Network drill · verified recovery",
+  "uid": "network-drill",
+  "schemaVersion": 40,
+  "refresh": "5s",
+  "time": {
+    "from": "now-5m",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Awaiting a completed order",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "release-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 9
+      },
+      "fieldConfig": {
+        "defaults": {
+          "min": 0,
+          "decimals": 0,
+          "custom": {
+            "lineInterpolation": "stepAfter"
+          }
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "network_drill_unresolved{job=\"network-drill\"}",
+          "legendFormat": "{{fault}}"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Faults detected",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "release-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 9
+      },
+      "fieldConfig": {
+        "defaults": {
+          "min": 0,
+          "decimals": 0,
+          "custom": {
+            "lineInterpolation": "stepAfter"
+          }
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "network_drill_detected_total{job=\"network-drill\"}",
+          "legendFormat": "{{fault}}"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Orders verified",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "release-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 9,
+        "w": 12,
+        "h": 9
+      },
+      "fieldConfig": {
+        "defaults": {
+          "min": 0,
+          "decimals": 0,
+          "custom": {
+            "lineInterpolation": "stepAfter"
+          }
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "network_drill_verified_total{job=\"network-drill\"}",
+          "legendFormat": "{{fault}}"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Prometheus scrape health",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "release-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 9,
+        "w": 12,
+        "h": 9
+      },
+      "fieldConfig": {
+        "defaults": {
+          "min": 0,
+          "decimals": 0,
+          "custom": {
+            "lineInterpolation": "stepAfter"
+          }
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "up{job=\"network-drill\"}",
+          "legendFormat": "metrics exporter"
+        }
+      ]
+    }
+  ]
+}

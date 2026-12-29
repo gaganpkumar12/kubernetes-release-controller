@@ -44,3 +44,34 @@ python3 scripts/network/report.py evidence/network/trials.json
 ~~~
 
 The second command also accepts the JSON path printed by a fresh run. It recomputes median, minimum and maximum in milliseconds across three rounds. Inspect the per-probe timestamps, symptoms and controls in the JSON before attributing an outage. For a real incident, start with read-only checks from the [incident runbook](incident-lab.md).
+
+## Observe recovery with Prometheus
+
+Run `NETWORK_ENGINE=kind make drill-network-alerts` to add an isolated Prometheus instance to the disposable lab. The default image is the chart version. Set `PROM_IMAGE` for a compatible cached local image. The monitored fixture used Prometheus 3.13.5. This drill adds monitoring only. The release policy remains unchanged.
+
+The client confirms the fault using the same probes as the base drill. The harness publishes the confirmed fault and waits for Prometheus to show a firing `NetworkRecoveryPending` for that fault. It repairs the route, verifies one freshly completed order and one fulfillment artifact, then clears the fault. The observer checks that the scrape succeeded and that Prometheus has the current detected and verified counters. A failed scrape has its own alert after three seconds. Detection measures the client probe. The time spent waiting for the observer is part of the experiment and external paging is outside its scope.
+
+A successful run prints both the JSON and a generated Markdown timeline. To verify the archived run without a cluster, use the following commands.
+
+~~~sh
+make test-network
+python3 -m scripts.network.timeline evidence/network/alerts.json
+make test-alerts
+~~~
+
+The last command requires promtool. During a live run, use the printed lab and namespace names in another shell with `kubectl --kubeconfig .kind/<lab-name>/kubeconfig -n <namespace> port-forward pod/monitor 9090:9090`. Import [the drill dashboard](../deploy/charts/observability/dashboards/network-drill.json) in a local Grafana with a Prometheus data source named by UID `release-prometheus` pointing at that forwarded endpoint. The drill stores no Grafana credentials. Both the endpoint and the time series disappear during teardown.
+
+The normal release dashboard now shows 1-minute and 5-minute means of the sampled 99% fulfillment error-budget burn. An advisory warning requires both means above 6× for 10 seconds, with full five-second sample coverage and a current valid sample. This is a local warning threshold. The underlying probe windows overlap, so the means cannot count unique failed customer orders. The synthetic network incident metrics stay separate from the release SLO.
+
+### Archived monitored run
+
+The [incident timeline](../evidence/network/timeline.md) comes from one complete run with three observations per fault. The following figures are medians in milliseconds.
+
+| Injection | Detect | Repair to healthy route | Repair to verified order |
+|---|---:|---:|---:|
+| DNS | 2,191.9 | 434.8 | 1,050.0 |
+| Process connection exhaustion | 393.9 | 409.4 | 1,590.7 |
+| Targeted packet loss | 1,400.9 | 424.9 | 855.0 |
+| Missing endpoints | 394.1 | 611.9 | 1,231.0 |
+
+One earlier attempt failed when the endpoint test returned a timeout instead of a refusal. The run was excluded. The completed retry used the same 600 ms socket timeout, required signatures and sample counts. One complete local run cannot estimate production reliability.

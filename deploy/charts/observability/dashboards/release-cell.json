@@ -330,6 +330,33 @@
           "expr": "sum by (cell) (increase(release_gate_decisions_total{state=\"FAIL\"}[15m])) / sum by (cell) (increase(release_gate_decisions_total{state=~\"PASS|FAIL\"}[15m]))"
         }
       ]
+    },
+    {
+      "id": 13,
+      "title": "Sampled budget burn · 1 and 5 minute means",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "release-prometheus"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 48
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "release:probe_burn:mean1m",
+          "legendFormat": "{{cohort}} · 1m"
+        },
+        {
+          "refId": "B",
+          "expr": "release:probe_burn:mean5m",
+          "legendFormat": "{{cohort}} · 5m"
+        }
+      ]
     }
   ]
 }

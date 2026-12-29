@@ -1,0 +1,15 @@
+groups:
+  - name: network-drill
+    interval: 500ms
+    rules:
+      - alert: NetworkRecoveryPending
+        expr: network_drill_unresolved{job="network-drill"} == 1
+        labels: {severity: info}
+        annotations:
+          summary: 'Awaiting verified order recovery for {{ $labels.fault }}'
+      - alert: NetworkDrillScrapeFailed
+        expr: up{job="network-drill"} == 0
+        for: 3s
+        labels: {severity: warning}
+        annotations:
+          summary: 'Network probe results are unavailable'

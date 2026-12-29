@@ -1,0 +1,32 @@
+rule_files: [network.yml]
+evaluation_interval: 500ms
+tests:
+  - interval: 500ms
+    input_series:
+      - series: 'network_drill_unresolved{fault="dns",job="network-drill"}'
+        values: '0 1 1 1 0'
+      - series: 'up{job="network-drill"}'
+        values: '1 0+0x7 1'
+    alert_rule_test:
+      - eval_time: 0s
+        alertname: NetworkRecoveryPending
+        exp_alerts: []
+      - eval_time: 1500ms
+        alertname: NetworkRecoveryPending
+        exp_alerts:
+          - exp_labels: {job: network-drill, fault: dns, severity: info}
+            exp_annotations: {summary: Awaiting verified order recovery for dns}
+      - eval_time: 2s
+        alertname: NetworkRecoveryPending
+        exp_alerts: []
+      - eval_time: 3s
+        alertname: NetworkDrillScrapeFailed
+        exp_alerts: []
+      - eval_time: 4s
+        alertname: NetworkDrillScrapeFailed
+        exp_alerts:
+          - exp_labels: {job: network-drill, severity: warning}
+            exp_annotations: {summary: Network probe results are unavailable}
+      - eval_time: 5s
+        alertname: NetworkDrillScrapeFailed
+        exp_alerts: []
